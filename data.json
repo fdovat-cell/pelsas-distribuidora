@@ -50,7 +50,7 @@
       "logo": "img/logo-bebidasfiestasfrizz.webp",
       "activo": true,
       "sintacc": false,
-      "sinfoto": true,
+      "sinfoto": false,
       "subcats": [
         "Botella vidrio",
         "Botella pet"
