@@ -214,8 +214,9 @@ function build(d){
 }
 
 /* ---------- piezas de pantalla ---------- */
-window.phErr=function(i){var s=document.createElement('span');s.className='noph';s.textContent='Sin foto';if(i.parentNode)i.parentNode.replaceChild(s,i)};
-window.bErr=function(i){var s=document.createElement('span');s.textContent=i.getAttribute('data-e')||'📦';if(i.parentNode)i.parentNode.replaceChild(s,i)};
+/* si la foto falla, reintenta UNA vez con una URL nueva (evita el hueco guardado en la cache del iPad); recien despues muestra "Sin foto" */
+window.phErr=function(i){if(!i.getAttribute('data-r')){i.setAttribute('data-r','1');var u=i.getAttribute('src')||'';i.src=u+(u.indexOf('?')>-1?'&':'?')+'r='+new Date().getTime();return}var s=document.createElement('span');s.className='noph';s.textContent='Sin foto';if(i.parentNode)i.parentNode.replaceChild(s,i)};
+window.bErr=function(i){if(!i.getAttribute('data-r')){i.setAttribute('data-r','1');var u=i.getAttribute('src')||'';i.src=u+(u.indexOf('?')>-1?'&':'?')+'r='+new Date().getTime();return}var s=document.createElement('span');s.textContent=i.getAttribute('data-e')||'📦';if(i.parentNode)i.parentNode.replaceChild(s,i)};
 
 function stepper(id,q){
   return '<div class="stp"><button data-act="minus" data-id="'+esc(id)+'">−</button>'+
@@ -496,7 +497,7 @@ document.addEventListener('click',function(e){
   if(t){UI.cat=t.getAttribute('data-cat');UI.shown=PAGE;route(true);var cb=$('view').querySelector('.chips'),pv=cb&&cb.previousElementSibling;if(pv){var top=pv.offsetTop+pv.offsetHeight-6;if((window.pageYOffset||0)>top)window.scrollTo(0,Math.max(0,top))}return}
   t=up(e.target,'data-zoom');
   if(t){
-    $('zimg').src=IMG+seguro(t.getAttribute('data-zoom'))+'.jpg'+imgv(t.getAttribute('data-zoom'));
+    var th=t.querySelector('img');$('zimg').src=(th&&th.getAttribute('src'))?th.getAttribute('src'):IMG+seguro(t.getAttribute('data-zoom'))+'.jpg'+imgv(t.getAttribute('data-zoom'));
     $('zcap').textContent=t.getAttribute('data-name')||'';
     $('zoom').style.display='block';return;
   }
