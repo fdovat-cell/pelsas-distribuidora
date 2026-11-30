@@ -318,7 +318,7 @@
       "emoji": "📦",
       "desc": "Bombones",
       "logo": "img:logo/bombones.webp",
-      "activo": false
+      "activo": true
     },
     {
       "id": "papeleria",
@@ -3340,7 +3340,7 @@
         "present": "caja x 98u.",
         "emoji": "📦",
         "venta": 1,
-        "activo": false
+        "activo": true
       },
       {
         "id": "bombones_1782909639869",
