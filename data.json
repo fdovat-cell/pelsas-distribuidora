@@ -485,7 +485,7 @@
       "emoji": "🔌",
       "desc": "Linternas, candados, auriculares, cables y más",
       "logo": "img/logo-accesorios.webp",
-      "activo": false,
+      "activo": true,
       "sintacc": false,
       "sinfoto": false,
       "subcats": [
