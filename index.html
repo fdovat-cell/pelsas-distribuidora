@@ -1238,6 +1238,7 @@ const SECCIONES=[
   {id:'fumadores',label:'Papelería',emoji:'📎'},
   {id:'higiene',label:'Higiene',emoji:'🧴'},
   {id:'regalos',label:'Regalos',emoji:'🎁'},
+  {id:'accesorios',label:'Accesorios',emoji:'🔌'},
 ];
 const secInfo=sid=>SECCIONES.find(s=>s.id===sid)||{id:sid,label:sid,emoji:'🏷️'};
 function activeSecciones(){
@@ -1262,14 +1263,14 @@ function vidImgErr(img){
   if(img.dataset.logo&&!img.dataset.tried){img.dataset.tried='1';img.classList.add('contain');img.src=img.dataset.logo;return}
   const sp=document.createElement('span');sp.className='vid-emoji';sp.textContent=img.dataset.e||'🎁';img.replaceWith(sp);
 }
-function renderVidriera(){
-  const bs=brands.filter(b=>b.sid==='regalos'&&b.activo!==false);
+function renderVidriera(sid,sub){
+  const bs=brands.filter(b=>b.sid===sid&&b.activo!==false);
   if(!bs.length)return'';
-  const sc=secInfo('regalos');
+  const sc=secInfo(sid);
   return`<div class="vid-wrap">
       <div class="vid-head">
-        <div><div class="vid-title">${sc.emoji} ${sc.label}</div><div class="vid-sub">Regalería, bebés y peluches · se suman al mismo pedido</div></div>
-        <button class="vid-all" onclick="secFilter='regalos';goSection()">Ver todo →</button>
+        <div><div class="vid-title">${sc.emoji} ${sc.label}</div><div class="vid-sub">${sub}</div></div>
+        <button class="vid-all" onclick="secFilter='${sid}';goSection()">Ver todo →</button>
       </div>
       <div class="vid-grid">${bs.map(b=>{
         const n=(products[b.id]||[]).filter(p=>p.activo!==false).length;
@@ -1305,7 +1306,7 @@ function renderHome(){
       </div>
     </div>
 
-    ${renderVidriera()}
+    ${renderVidriera('regalos','Regalería, bebés y peluches · se suman al mismo pedido')}${renderVidriera('accesorios','Linternas, candados, auriculares, cables y más · se suman al mismo pedido')}
 
     <div class="home-mobile-only home-mobile-pago" style="background:var(--cream);border:1px solid var(--border);border-radius:14px;display:none;align-items:center;gap:14px;padding:14px 18px;margin-bottom:1.5rem;">
       <div class="home-banner-icon">💳</div>
