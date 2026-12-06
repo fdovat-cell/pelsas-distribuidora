@@ -38741,6 +38741,20 @@
         "activo": true,
         "destacado": false,
         "sintacc": false
+      },
+      {
+        "id": "accesorios_1796550231172",
+        "name": "Audifonos Utrapod Max",
+        "unit": 299,
+        "caja": 299,
+        "cat": "Auriculares",
+        "art": "9046",
+        "present": "Unidad",
+        "emoji": "📦",
+        "venta": 1,
+        "destacado": false,
+        "sintacc": false,
+        "activo": true
       }
     ]
   }
