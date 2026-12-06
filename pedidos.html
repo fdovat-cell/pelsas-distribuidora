@@ -219,6 +219,17 @@ function imagen(id){
   }
 }
 
+function mailPedido(id){
+  var p=null;for(var i=0;i<rows.length;i++)if(rows[i].id===id)p=rows[i];
+  if(!p)return;
+  var its=itemsDe(p),t=['Pedido PelSAS','Cliente: '+p.cliente,'Fecha: '+fecha(p.creado)];
+  if(p.nota)t.push('Nota: '+p.nota);
+  t.push('');
+  for(var k=0;k<its.length;k++){var it=its[k];t.push(it.qty+' x '+it.name+' (Art. '+it.art+(it.present?' · '+it.present:'')+') - '+fmt(it.sub))}
+  t.push('');t.push('Total: '+fmt(p.total));
+  location.href='mailto:?subject='+encodeURIComponent('Pedido PelSAS - '+p.cliente)+'&body='+encodeURIComponent(t.join('\n'));
+}
+
 /* ---- pantalla ---- */
 function card(p){
   var open=abiertos[p.id], its=itemsDe(p);
@@ -231,7 +242,7 @@ function card(p){
     ?'<button class="red" data-e="procesado" data-id="'+p.id+'">Marcar procesado</button><button class="ghost" data-e="anulado" data-id="'+p.id+'">Anular</button>'
     :'<button class="ghost" data-e="nuevo" data-id="'+p.id+'">Volver a “nuevo”</button>';
   return '<div class="card '+esc(p.estado)+(open?' open':'')+'"><div class="hd" data-t="'+p.id+'"><div class="c"><b>'+esc(p.cliente)+'</b><small>#'+p.id+' · '+fecha(p.creado)+' · '+its.length+' ítems</small></div><b>'+fmt(p.total)+'</b><span class="tag">'+esc(p.estado)+'</span></div>'+
-    '<div class="bd">'+(p.nota?'<p><b>Nota:</b> '+esc(p.nota)+'</p>':'')+'<table>'+it+'</table><div class="acts"><button data-i="'+p.id+'">Imagen del pedido</button>'+bt+'</div></div></div>';
+    '<div class="bd">'+(p.nota?'<p><b>Nota:</b> '+esc(p.nota)+'</p>':'')+'<table>'+it+'</table><div class="acts"><button data-i="'+p.id+'">Imagen del pedido</button><button class="ghost" data-m="'+p.id+'">Enviar por mail</button>'+bt+'</div></div></div>';
 }
 function render(){
   var m=$('m');
@@ -262,17 +273,18 @@ function render(){
 }
 function buscar(el){
   while(el&&el!==document){
-    if(el.getAttribute&&(el.getAttribute('data-f')!==null||el.getAttribute('data-t')!==null||el.getAttribute('data-e')!==null||el.getAttribute('data-i')!==null))return el;
+    if(el.getAttribute&&(el.getAttribute('data-f')!==null||el.getAttribute('data-t')!==null||el.getAttribute('data-e')!==null||el.getAttribute('data-i')!==null||el.getAttribute('data-m')!==null))return el;
     el=el.parentNode;
   }
   return null;
 }
 document.addEventListener('click',function(e){
   var t=buscar(e.target);if(!t)return;
-  var f=t.getAttribute('data-f'),tt=t.getAttribute('data-t'),ee=t.getAttribute('data-e'),ii=t.getAttribute('data-i');
+  var f=t.getAttribute('data-f'),tt=t.getAttribute('data-t'),ee=t.getAttribute('data-e'),ii=t.getAttribute('data-i'),mm=t.getAttribute('data-m');
   if(f!==null){filtro=f;render()}
   else if(ee!==null)estado(+t.getAttribute('data-id'),ee);
   else if(ii!==null)imagen(+ii);
+  else if(mm!==null)mailPedido(+mm);
   else if(tt!==null){abiertos[tt]=!abiertos[tt];render()}
 });
 $('out').onclick=logout;$('rf').onclick=cargar;
