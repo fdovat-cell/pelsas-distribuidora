@@ -38755,6 +38755,20 @@
         "destacado": false,
         "sintacc": false,
         "activo": true
+      },
+      {
+        "id": "accesorios_1796590989795",
+        "name": "Auriculares Kope 1.2m",
+        "unit": 58,
+        "caja": 58,
+        "cat": "Auriculares",
+        "art": "6960269",
+        "present": "",
+        "emoji": "📦",
+        "venta": 1,
+        "destacado": false,
+        "sintacc": false,
+        "activo": true
       }
     ]
   }
