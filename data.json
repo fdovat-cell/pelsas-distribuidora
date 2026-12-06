@@ -38769,6 +38769,20 @@
         "destacado": false,
         "sintacc": false,
         "activo": true
+      },
+      {
+        "id": "accesorios_1796592519039",
+        "name": "Auricular Tech",
+        "unit": 67,
+        "caja": 67,
+        "cat": "Auriculares",
+        "art": "667888190157",
+        "present": "",
+        "emoji": "📦",
+        "venta": 1,
+        "destacado": false,
+        "sintacc": false,
+        "activo": true
       }
     ]
   }
