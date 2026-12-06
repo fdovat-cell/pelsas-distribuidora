@@ -6,10 +6,11 @@
 <meta name="robots" content="noindex">
 <title>PelSAS · Pedidos del iPad</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#F5F0E8;color:#1A1A18;font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
-header{background:#1A1A18;color:#F5F0E8;padding:12px 18px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-header h1{font:bold 22px Georgia,serif;margin:0;flex:1}
+*{-webkit-box-sizing:border-box;box-sizing:border-box}
+body{margin:0;background:#F5F0E8;color:#1A1A18;font:16px/1.45 -apple-system,system-ui,"Segoe UI",Roboto,Arial,sans-serif}
+header{background:#1A1A18;color:#F5F0E8;padding:8px 12px;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-flex-wrap:wrap;flex-wrap:wrap}
+header>*{margin:4px 6px}
+header h1{font:bold 22px Georgia,serif;margin:4px 6px;-webkit-flex:1;flex:1}
 main{max-width:900px;margin:0 auto;padding:16px}
 button,.btn{font:inherit;border:0;border-radius:8px;padding:10px 16px;background:#1A1A18;color:#fff;cursor:pointer}
 button.red{background:#B02020}
@@ -19,8 +20,10 @@ input{font:inherit;width:100%;padding:12px;border:1px solid #C8C2B4;border-radiu
 .card.nuevo{border-left:6px solid #B02020}
 .card.procesado{border-left:6px solid #3B7D3B;opacity:.85}
 .card.anulado{border-left:6px solid #999;opacity:.6}
-.hd{padding:12px 14px;display:flex;gap:12px;align-items:center;cursor:pointer}
-.hd .c{flex:1;min-width:0}
+.hd{padding:12px 14px;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;cursor:pointer}
+.hd>*{margin-right:12px}
+.hd>*:last-child{margin-right:0}
+.hd .c{-webkit-flex:1;flex:1;min-width:0}
 .hd b{font-size:18px}
 .hd small{color:#7A7468;display:block}
 .tag{font-size:13px;padding:3px 10px;border-radius:12px;background:#F8EDED;color:#8A1818}
@@ -30,132 +33,247 @@ input{font:inherit;width:100%;padding:12px;border:1px solid #C8C2B4;border-radiu
 table{width:100%;border-collapse:collapse;margin:10px 0}
 td{padding:6px 4px;border-bottom:1px solid #EDE8DF;vertical-align:top}
 td:last-child{text-align:right;white-space:nowrap}
-.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
-.tabs{display:flex;gap:8px;margin:0 0 14px;flex-wrap:wrap}
+.acts{display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;margin-top:8px}
+.acts button{margin:0 8px 8px 0}
+.tabs{display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;margin:0 0 14px}
+.tabs button{margin:0 8px 8px 0}
 .msg{padding:12px;border-radius:8px;background:#F8EDED;color:#8A1818;margin-bottom:12px}
 .muted{color:#7A7468}
+#ov{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.85);z-index:10;overflow:auto;-webkit-overflow-scrolling:touch;text-align:center;padding:16px}
+#ov img{max-width:100%;height:auto;background:#fff;border-radius:6px}
+#ov p{color:#fff;margin:10px 0}
+#ov a,#ov button{display:inline-block;margin:6px;text-decoration:none}
 </style>
 </head>
 <body>
 <header><h1>Pedidos del iPad</h1><span id="who" class="muted"></span><button class="ghost" id="rf" style="display:none">Actualizar</button><button class="ghost" id="out" style="display:none">Salir</button></header>
 <main id="m"></main>
+<div id="ov"></div>
 <script>
+/* Compatible con iOS 9 (Safari viejo): sin async/await, fetch ni sintaxis moderna */
+window.onerror=function(m,u,l){
+  var el=document.getElementById('m');
+  if(el)el.innerHTML='<div class="msg">Error: '+String(m)+' (línea '+l+')</div>';
+};
+
 /* ===== CONFIGURACION ===== */
-const SUPA_URL='https://xxlgsipmocwizhafinwr.supabase.co';
-const SUPA_KEY='sb_publishable_tdrE1iMSnvMIMUGLnHz4wg_6r070C_H';   // la misma clave anon que en ipad.html
+var SUPA_URL='https://xxlgsipmocwizhafinwr.supabase.co';
+var SUPA_KEY='sb_publishable_tdrE1iMSnvMIMUGLnHz4wg_6r070C_H';   // la misma clave anon que en ipad.html
 /* ========================= */
-const SK='pelsas_pedidos_sesion';
-let ses=null, rows=[], filtro='nuevo', abiertos={}, msg='', timer=null;
-const $=id=>document.getElementById(id);
-const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const fmt=n=>'$'+Number(n).toLocaleString('es-UY',{minimumFractionDigits:2,maximumFractionDigits:2});
-const fecha=t=>new Date(t).toLocaleString('es-UY',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'});
+var SK='pelsas_pedidos_sesion';
+var ses=null, rows=[], filtro='nuevo', abiertos={}, msg='', timer=null;
 
-async function api(path,opt={},auth=true){
-  const h={apikey:SUPA_KEY,'Content-Type':'application/json',...(opt.headers||{})};
-  if(auth&&ses)h.Authorization='Bearer '+ses.access_token;
-  return fetch(SUPA_URL+path,{...opt,headers:h});
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function fmt(n){
+  var v=Number(n)||0, neg=v<0; v=Math.abs(v);
+  var s=v.toFixed(2).split('.');
+  return (neg?'-':'')+'$'+s[0].replace(/\B(?=(\d{3})+(?!\d))/g,'.')+','+s[1];
 }
-async function login(email,pass){
-  const r=await api('/auth/v1/token?grant_type=password',{method:'POST',body:JSON.stringify({email,password:pass})},false);
-  const j=await r.json();
-  if(!r.ok)throw new Error(j.error_description||j.msg||'No se pudo entrar');
-  ses={access_token:j.access_token,refresh_token:j.refresh_token,email:j.user&&j.user.email};
-  localStorage.setItem(SK,JSON.stringify(ses));
+function p2(n){return (n<10?'0':'')+n}
+function fecha(t){
+  var d=null, m=/^(\d{4})-(\d\d)-(\d\d)[T ](\d\d):(\d\d):(\d\d)(?:\.\d+)?(Z|[+-]\d\d(?::?\d\d)?)?$/.exec(String(t));
+  if(m){
+    var ms=Date.UTC(+m[1],+m[2]-1,+m[3],+m[4],+m[5],+m[6]);
+    if(m[7]&&m[7]!=='Z'){
+      var sg=m[7].charAt(0)==='-'?-1:1, hh=+m[7].substr(1,2), mm=+(m[7].replace(':','').substr(3,2)||0);
+      ms-=sg*(hh*60+mm)*60000;
+    }
+    d=new Date(ms);
+  }else d=new Date(t);
+  if(isNaN(d.getTime()))return String(t);
+  return p2(d.getDate())+'/'+p2(d.getMonth()+1)+'/'+d.getFullYear()+' '+p2(d.getHours())+':'+p2(d.getMinutes());
 }
-async function refresh(){
-  if(!ses)return false;
-  const r=await api('/auth/v1/token?grant_type=refresh_token',{method:'POST',body:JSON.stringify({refresh_token:ses.refresh_token})},false);
-  if(!r.ok)return false;
-  const j=await r.json();
-  ses={access_token:j.access_token,refresh_token:j.refresh_token,email:ses.email};
-  localStorage.setItem(SK,JSON.stringify(ses));return true;
+function itemsDe(p){
+  var it=p.items;
+  if(typeof it==='string'){try{it=JSON.parse(it)}catch(e){it=[]}}
+  return it instanceof Array?it:[];
 }
-async function call(path,opt){
-  let r=await api(path,opt);
-  if(r.status===401&&await refresh())r=await api(path,opt);
-  if(r.status===401){logout();throw new Error('La sesión venció. Entrá de nuevo.')}
-  return r;
-}
-function logout(){ses=null;localStorage.removeItem(SK);clearInterval(timer);render()}
+function guardar(){try{localStorage.setItem(SK,JSON.stringify(ses))}catch(e){}}
 
-async function cargar(){
-  try{
-    const r=await call('/rest/v1/pedidos_ipad?select=*&order=creado.desc&limit=200');
-    if(!r.ok)throw new Error('Error '+r.status);
-    rows=await r.json();msg='';
-  }catch(e){msg=e.message}
-  render();
+/* ---- red (XMLHttpRequest) ---- */
+function api(method,path,body,auth,cb){
+  var x=new XMLHttpRequest();
+  x.open(method,SUPA_URL+path,true);
+  x.setRequestHeader('apikey',SUPA_KEY);
+  x.setRequestHeader('Content-Type','application/json');
+  if(auth&&ses)x.setRequestHeader('Authorization','Bearer '+ses.access_token);
+  if(method==='PATCH')x.setRequestHeader('Prefer','return=minimal');
+  x.timeout=20000;
+  x.onreadystatechange=function(){
+    if(x.readyState!==4)return;
+    var j=null;
+    try{j=x.responseText?JSON.parse(x.responseText):null}catch(e){}
+    cb(x.status,j);
+  };
+  x.send(body?JSON.stringify(body):null);
 }
-async function estado(id,e){
-  try{
-    const r=await call('/rest/v1/pedidos_ipad?id=eq.'+id,{method:'PATCH',headers:{Prefer:'return=minimal'},body:JSON.stringify({estado:e})});
-    if(!r.ok)throw new Error('No se pudo actualizar ('+r.status+')');
-    const o=rows.find(x=>x.id===id);if(o)o.estado=e;msg='';
-  }catch(er){msg=er.message}
-  render();
+function login(email,pass,cb){
+  api('POST','/auth/v1/token?grant_type=password',{email:email,password:pass},false,function(st,j){
+    if(st<200||st>=300||!j||!j.access_token){cb((j&&(j.error_description||j.msg))||'No se pudo entrar');return}
+    ses={access_token:j.access_token,refresh_token:j.refresh_token,email:j.user&&j.user.email};
+    guardar();cb(null);
+  });
+}
+function refresh(cb){
+  if(!ses){cb(false);return}
+  api('POST','/auth/v1/token?grant_type=refresh_token',{refresh_token:ses.refresh_token},false,function(st,j){
+    if(st<200||st>=300||!j||!j.access_token){cb(false);return}
+    ses={access_token:j.access_token,refresh_token:j.refresh_token,email:ses.email};
+    guardar();cb(true);
+  });
+}
+var VENCIDA='La sesión venció. Entrá de nuevo.';
+function call(method,path,body,cb){
+  api(method,path,body,true,function(st,j){
+    if(st!==401){cb(st,j,null);return}
+    refresh(function(ok){
+      if(!ok){logout();cb(401,null,VENCIDA);return}
+      api(method,path,body,true,function(st2,j2){
+        if(st2===401){logout();cb(401,null,VENCIDA);return}
+        cb(st2,j2,null);
+      });
+    });
+  });
+}
+function logout(){ses=null;try{localStorage.removeItem(SK)}catch(e){}clearInterval(timer);render()}
+
+function cargar(){
+  call('GET','/rest/v1/pedidos_ipad?select=*&order=creado.desc&limit=200',null,function(st,j,err){
+    if(err)msg=err;
+    else if(st<200||st>=300||!(j instanceof Array))msg='Error '+st;
+    else{rows=j;msg=''}
+    render();
+  });
+}
+function estado(id,e){
+  call('PATCH','/rest/v1/pedidos_ipad?id=eq.'+id,{estado:e},function(st,j,err){
+    if(err)msg=err;
+    else if(st<200||st>=300)msg='No se pudo actualizar ('+st+')';
+    else{
+      for(var i=0;i<rows.length;i++)if(rows[i].id===id)rows[i].estado=e;
+      msg='';
+    }
+    render();
+  });
 }
 
+/* ---- imagen del pedido ---- */
 function lienzo(p){
-  const W=800,PAD=32,RH=58,n=p.items.length,H=230+n*RH+(p.nota?36:0);
-  const c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');
-  const cut=(t,w)=>{if(g.measureText(t).width<=w)return t;while(t.length>1&&g.measureText(t+'…').width>w)t=t.slice(0,-1);return t+'…'};
+  var W=800,PAD=32,RH=58,its=itemsDe(p),n=its.length,H=230+n*RH+(p.nota?36:0);
+  var c=document.createElement('canvas');c.width=W;c.height=H;var g=c.getContext('2d');
+  function cut(t,w){if(g.measureText(t).width<=w)return t;while(t.length>1&&g.measureText(t+'…').width>w)t=t.slice(0,-1);return t+'…'}
   g.fillStyle='#fff';g.fillRect(0,0,W,H);
   g.fillStyle='#1A1A18';g.font='bold 34px Georgia,serif';g.fillText('PelSAS · Pedido',PAD,58);
-  g.font='20px Helvetica,Arial,sans-serif';g.fillStyle='#3D3B36';let y=98;
+  g.font='20px Helvetica,Arial,sans-serif';g.fillStyle='#3D3B36';var y=98;
   g.fillText(cut('Cliente: '+p.cliente,W-2*PAD),PAD,y);y+=30;
   g.fillText('Fecha: '+fecha(p.creado),PAD,y);y+=30;
   if(p.nota){g.fillText(cut('Nota: '+p.nota,W-2*PAD),PAD,y);y+=30}
   y+=8;g.fillStyle='#1A1A18';g.fillRect(PAD,y,W-2*PAD,2);y+=30;
-  p.items.forEach(it=>{
+  its.forEach(function(it){
     g.font='20px Helvetica,Arial,sans-serif';g.fillStyle='#1A1A18';g.textAlign='left';
     g.fillText(cut(it.qty+' × '+it.name,W-2*PAD-150),PAD,y);g.textAlign='right';g.fillText(fmt(it.sub),W-PAD,y);
-    const d2=[];if(it.art)d2.push('Art. '+it.art);if(it.present)d2.push(it.present);
+    var d2=[];if(it.art)d2.push('Art. '+it.art);if(it.present)d2.push(it.present);
     if(d2.length){g.font='15px Helvetica,Arial,sans-serif';g.fillStyle='#7A7468';g.textAlign='left';g.fillText(cut(d2.join(' · '),W-2*PAD-150),PAD,y+21)}
-    y+=RH});
-  y+=2;g.fillRect(PAD,y-22,W-2*PAD,2);y+=22;
+    y+=RH;
+  });
+  y+=2;g.fillStyle='#1A1A18';g.fillRect(PAD,y-22,W-2*PAD,2);y+=22;
   g.font='bold 28px Georgia,serif';g.textAlign='right';g.fillText('Total '+fmt(p.total),W-PAD,y);
   return c;
 }
-async function imagen(id){
-  const p=rows.find(x=>x.id===id);if(!p)return;
-  const blob=await new Promise(r=>lienzo(p).toBlob(r,'image/png'));
-  const nombre='pedido-'+p.id+'-'+p.cliente.replace(/[^\w]+/g,'_')+'.png';
-  const f=new File([blob],nombre,{type:'image/png'});
-  if(navigator.canShare&&navigator.canShare({files:[f]})){
-    try{await navigator.share({files:[f],title:'Pedido '+p.cliente});return}catch(e){if(e.name==='AbortError')return}
+function verImagen(c,nombre){
+  var url=c.toDataURL('image/png');
+  var ov=$('ov');
+  ov.innerHTML='<p>Mantené apretada la imagen para guardarla</p><img src="'+url+'" alt="Pedido">'+
+    '<p><a class="btn" download="'+esc(nombre)+'" href="'+url+'">Descargar</a><button class="ghost" id="ovx">Cerrar</button></p>';
+  ov.style.display='block';
+  $('ovx').onclick=function(){ov.style.display='none';ov.innerHTML=''};
+}
+function bajar(blob,nombre){
+  var a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);a.download=nombre;a.click();
+}
+function imagen(id){
+  var p=null;for(var i=0;i<rows.length;i++)if(rows[i].id===id)p=rows[i];
+  if(!p)return;
+  var c=lienzo(p);
+  var nombre='pedido-'+p.id+'-'+String(p.cliente).replace(/[^\w]+/g,'_')+'.png';
+  var a=document.createElement('a');
+  if(c.toBlob&&('download' in a)&&window.File&&window.URL){
+    /* PC y celulares modernos: compartir o descargar directo */
+    c.toBlob(function(blob){
+      if(!blob){verImagen(c,nombre);return}
+      var f=null;try{f=new File([blob],nombre,{type:'image/png'})}catch(e){}
+      if(f&&navigator.canShare&&navigator.canShare({files:[f]})){
+        navigator.share({files:[f],title:'Pedido '+p.cliente}).then(function(){},function(e){
+          if(e&&e.name==='AbortError')return;
+          bajar(blob,nombre);
+        });
+        return;
+      }
+      bajar(blob,nombre);
+    },'image/png');
+  }else{
+    /* iPad viejo: mostrar la imagen para guardarla */
+    verImagen(c,nombre);
   }
-  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=nombre;a.click();
 }
 
+/* ---- pantalla ---- */
 function card(p){
-  const open=abiertos[p.id];
-  const it=p.items.map(i=>`<tr><td>${i.qty} × ${esc(i.name)}<br><small class="muted">Art. ${esc(i.art)} · ${esc(i.present||'')}</small></td><td>${fmt(i.sub)}</td></tr>`).join('');
-  const bt=p.estado==='nuevo'
-    ?`<button class="red" data-e="procesado" data-id="${p.id}">Marcar procesado</button><button class="ghost" data-e="anulado" data-id="${p.id}">Anular</button>`
-    :`<button class="ghost" data-e="nuevo" data-id="${p.id}">Volver a “nuevo”</button>`;
-  return `<div class="card ${p.estado}${open?' open':''}"><div class="hd" data-t="${p.id}"><div class="c"><b>${esc(p.cliente)}</b><small>#${p.id} · ${fecha(p.creado)} · ${p.items.length} ítems</small></div><b>${fmt(p.total)}</b><span class="tag">${p.estado}</span></div>
-  <div class="bd">${p.nota?`<p><b>Nota:</b> ${esc(p.nota)}</p>`:''}<table>${it}</table><div class="acts"><button data-i="${p.id}">Imagen del pedido</button>${bt}</div></div></div>`;
+  var open=abiertos[p.id], its=itemsDe(p);
+  var it='';
+  for(var i=0;i<its.length;i++){
+    var x=its[i];
+    it+='<tr><td>'+esc(x.qty)+' × '+esc(x.name)+'<br><small class="muted">Art. '+esc(x.art)+' · '+esc(x.present||'')+'</small></td><td>'+fmt(x.sub)+'</td></tr>';
+  }
+  var bt=p.estado==='nuevo'
+    ?'<button class="red" data-e="procesado" data-id="'+p.id+'">Marcar procesado</button><button class="ghost" data-e="anulado" data-id="'+p.id+'">Anular</button>'
+    :'<button class="ghost" data-e="nuevo" data-id="'+p.id+'">Volver a “nuevo”</button>';
+  return '<div class="card '+esc(p.estado)+(open?' open':'')+'"><div class="hd" data-t="'+p.id+'"><div class="c"><b>'+esc(p.cliente)+'</b><small>#'+p.id+' · '+fecha(p.creado)+' · '+its.length+' ítems</small></div><b>'+fmt(p.total)+'</b><span class="tag">'+esc(p.estado)+'</span></div>'+
+    '<div class="bd">'+(p.nota?'<p><b>Nota:</b> '+esc(p.nota)+'</p>':'')+'<table>'+it+'</table><div class="acts"><button data-i="'+p.id+'">Imagen del pedido</button>'+bt+'</div></div></div>';
 }
 function render(){
-  const m=$('m');$('who').textContent=ses?ses.email||'':'';$('out').style.display=$('rf').style.display=ses?'':'none';
-  if(SUPA_KEY.startsWith('PEGAR')){m.innerHTML='<div class="msg">Falta pegar la clave anon de Supabase dentro de pedidos.html.</div>';return}
+  var m=$('m');
+  $('who').textContent=ses?(ses.email||''):'';
+  $('out').style.display=$('rf').style.display=ses?'':'none';
+  if(SUPA_KEY.indexOf('PEGAR')===0){m.innerHTML='<div class="msg">Falta pegar la clave anon de Supabase dentro de pedidos.html.</div>';return}
   if(!ses){
-    m.innerHTML=`${msg?`<div class="msg">${esc(msg)}</div>`:''}<h2>Entrar</h2><input id="em" type="email" placeholder="Mail" autocomplete="username"><input id="pw" type="password" placeholder="Contraseña" autocomplete="current-password"><button class="red" id="go">Entrar</button>`;
-    $('go').onclick=async()=>{try{await login($('em').value.trim(),$('pw').value);msg='';await cargar();timer=setInterval(cargar,30000)}catch(e){msg=e.message;render()}};
+    m.innerHTML=(msg?'<div class="msg">'+esc(msg)+'</div>':'')+'<h2>Entrar</h2><input id="em" type="email" placeholder="Mail" autocomplete="username" autocapitalize="off" autocorrect="off"><input id="pw" type="password" placeholder="Contraseña" autocomplete="current-password"><button class="red" id="go">Entrar</button>';
+    var entrar=function(){
+      login($('em').value.replace(/^\s+|\s+$/g,''),$('pw').value,function(err){
+        if(err){msg=err;render();return}
+        msg='';clearInterval(timer);cargar();timer=setInterval(cargar,30000);
+      });
+    };
+    $('go').onclick=entrar;
+    $('pw').onkeydown=function(e){if(e.keyCode===13)entrar()};
     return;
   }
-  const n=e=>rows.filter(r=>r.estado===e).length;
-  const tabs=['nuevo','procesado','anulado','todos'].map(t=>`<button class="${filtro===t?'':'ghost'}" data-f="${t}">${t[0].toUpperCase()+t.slice(1)}${t==='todos'?'':' ('+n(t)+')'}</button>`).join('');
-  const lista=rows.filter(r=>filtro==='todos'||r.estado===filtro);
-  m.innerHTML=`${msg?`<div class="msg">${esc(msg)}</div>`:''}<div class="tabs">${tabs}</div>${lista.length?lista.map(card).join(''):'<p class="muted">No hay pedidos en esta lista.</p>'}`;
+  var tabs='',ts=['nuevo','procesado','anulado','todos'];
+  for(var i=0;i<ts.length;i++){
+    var t=ts[i],cnt=0;
+    for(var k=0;k<rows.length;k++)if(rows[k].estado===t)cnt++;
+    tabs+='<button class="'+(filtro===t?'':'ghost')+'" data-f="'+t+'">'+t.charAt(0).toUpperCase()+t.slice(1)+(t==='todos'?'':' ('+cnt+')')+'</button>';
+  }
+  var html='';
+  for(var j=0;j<rows.length;j++)if(filtro==='todos'||rows[j].estado===filtro)html+=card(rows[j]);
+  m.innerHTML=(msg?'<div class="msg">'+esc(msg)+'</div>':'')+'<div class="tabs">'+tabs+'</div>'+(html||'<p class="muted">No hay pedidos en esta lista.</p>');
 }
-document.addEventListener('click',e=>{
-  const t=e.target.closest('[data-f],[data-t],[data-e],[data-i]');if(!t)return;
-  if(t.dataset.f){filtro=t.dataset.f;render()}
-  else if(t.dataset.e)estado(+t.dataset.id,t.dataset.e);
-  else if(t.dataset.i)imagen(+t.dataset.i);
-  else if(t.dataset.t){abiertos[t.dataset.t]=!abiertos[t.dataset.t];render()}
+function buscar(el){
+  while(el&&el!==document){
+    if(el.getAttribute&&(el.getAttribute('data-f')!==null||el.getAttribute('data-t')!==null||el.getAttribute('data-e')!==null||el.getAttribute('data-i')!==null))return el;
+    el=el.parentNode;
+  }
+  return null;
+}
+document.addEventListener('click',function(e){
+  var t=buscar(e.target);if(!t)return;
+  var f=t.getAttribute('data-f'),tt=t.getAttribute('data-t'),ee=t.getAttribute('data-e'),ii=t.getAttribute('data-i');
+  if(f!==null){filtro=f;render()}
+  else if(ee!==null)estado(+t.getAttribute('data-id'),ee);
+  else if(ii!==null)imagen(+ii);
+  else if(tt!==null){abiertos[tt]=!abiertos[tt];render()}
 });
 $('out').onclick=logout;$('rf').onclick=cargar;
 try{ses=JSON.parse(localStorage.getItem(SK)||'null')}catch(e){}
