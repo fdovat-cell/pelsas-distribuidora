@@ -2486,11 +2486,13 @@
         "cat": "papas",
         "present": "Caja x 12u",
         "art": "5617",
-        "unit": 105,
-        "caja": 1260,
-        "emoji": "",
+        "unit": 119,
+        "caja": 1428,
+        "emoji": "📦",
         "venta": 2,
-        "activo": true
+        "activo": true,
+        "destacado": false,
+        "sintacc": false
       },
       {
         "id": "lz2",
@@ -2498,11 +2500,13 @@
         "cat": "papas",
         "present": "Caja x 12u",
         "art": "5618",
-        "unit": 105,
-        "caja": 1260,
-        "emoji": "",
+        "unit": 119,
+        "caja": 1428,
+        "emoji": "📦",
         "venta": 2,
-        "activo": true
+        "activo": true,
+        "destacado": false,
+        "sintacc": false
       },
       {
         "id": "lz3",
@@ -2510,11 +2514,13 @@
         "cat": "papas",
         "present": "Caja x 12u",
         "art": "5600",
-        "unit": 105,
-        "caja": 1260,
-        "emoji": "",
+        "unit": 119,
+        "caja": 1428,
+        "emoji": "📦",
         "venta": 2,
-        "activo": true
+        "activo": true,
+        "destacado": false,
+        "sintacc": false
       },
       {
         "id": "lz4",
@@ -2522,11 +2528,13 @@
         "cat": "papas",
         "present": "Caja x 12u",
         "art": "5624",
-        "unit": 105,
-        "caja": 1260,
-        "emoji": "",
+        "unit": 119,
+        "caja": 1428,
+        "emoji": "📦",
         "venta": 2,
-        "activo": true
+        "activo": true,
+        "destacado": false,
+        "sintacc": false
       },
       {
         "id": "lz5",
@@ -2534,11 +2542,13 @@
         "cat": "papas",
         "present": "Caja x 12u",
         "art": "5616",
-        "unit": 105,
-        "caja": 1260,
-        "emoji": "",
+        "unit": 119,
+        "caja": 1428,
+        "emoji": "📦",
         "venta": 2,
-        "activo": true
+        "activo": true,
+        "destacado": false,
+        "sintacc": false
       },
       {
         "id": "lz6",
@@ -2546,11 +2556,13 @@
         "cat": "papas",
         "present": "Caja x 12u",
         "art": "5693",
-        "unit": 105,
-        "caja": 1260,
-        "emoji": "",
+        "unit": 119,
+        "caja": 1428,
+        "emoji": "📦",
         "venta": 2,
-        "activo": true
+        "activo": true,
+        "destacado": false,
+        "sintacc": false
       },
       {
         "id": "lz7",
@@ -2558,11 +2570,13 @@
         "cat": "papas",
         "present": "Caja x 12u",
         "art": "5925",
-        "unit": 105,
-        "caja": 1260,
-        "emoji": "",
+        "unit": 119,
+        "caja": 1428,
+        "emoji": "📦",
         "venta": 2,
-        "activo": true
+        "activo": true,
+        "destacado": false,
+        "sintacc": false
       }
     ],
     "suavipan": [
