@@ -57,6 +57,24 @@
       ]
     },
     {
+      "id": "lorenz",
+      "sid": "alimentos",
+      "name": "Lorenz",
+      "emoji": "",
+      "desc": "Papas naturals artesanales",
+      "logo": "img/logo-lorenz.webp",
+      "activo": true
+    },
+    {
+      "id": "go",
+      "sid": "alimentos",
+      "name": "GO! Papas",
+      "emoji": "",
+      "desc": "Snacks a base de papas",
+      "logo": "img/logo-go.webp",
+      "activo": true
+    },
+    {
       "id": "golosinas",
       "sid": "alimentos",
       "name": "Golosinas",
@@ -128,24 +146,6 @@
       "activo": true,
       "sintacc": false,
       "sinfoto": false
-    },
-    {
-      "id": "lorenz",
-      "sid": "alimentos",
-      "name": "Lorenz",
-      "emoji": "",
-      "desc": "Papas naturals artesanales",
-      "logo": "img/logo-lorenz.webp",
-      "activo": true
-    },
-    {
-      "id": "go",
-      "sid": "alimentos",
-      "name": "GO! Papas",
-      "emoji": "",
-      "desc": "Snacks a base de papas",
-      "logo": "img/logo-go.webp",
-      "activo": true
     },
     {
       "id": "jugosbigc",
