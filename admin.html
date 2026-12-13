@@ -1028,6 +1028,7 @@ function v2Add() {
     n++;
   });
   v2Sel.clear();
+  ordenarPorPrecio(b.id);
   if (n) markUnsaved();
   let msg = 'Se agregaron ' + n + ' productos a "' + b.name + '".';
   if (skipped) msg += '\n' + skipped + ' ya estaban cargados y se omitieron.';
@@ -1059,6 +1060,7 @@ function v2Sync() {
   if (!changes.length) { alert(msg); return; }
   if (!confirm(msg + '\n\n¿Actualizar nombre, precio y foto de esos ' + changes.length + '?')) return;
   changes.forEach(c => { c.p.unit = c.price; c.p.caja = c.price; c.p.name = c.name; c.p.img = c.img; });
+  Object.keys(data.products).forEach(ordenarPorPrecio);
   markUnsaved();
   alert('Listo: ' + changes.length + ' actualizados. Apretá Guardar para publicarlos.');
 }
@@ -1958,6 +1960,23 @@ function closeModal() {
   editingId = null;
 }
 
+// ── Orden automático por precio ──────────────────────────────────────────────
+// Estas marcas se mantienen ordenadas de menor a mayor precio unitario dentro de
+// cada subcategoría (las subcategorías siguen el orden de "Gestionar subcategorías").
+// Se reordena al agregar/editar un producto o traer/actualizar desde V2.
+// Para sumar otra marca: agregar su id a la lista.
+const ORDEN_POR_PRECIO = ['accesorios'];
+function ordenarPorPrecio(bid) {
+  if (!ORDEN_POR_PRECIO.includes(bid)) return;
+  const arr = data.products[bid];
+  if (!Array.isArray(arr) || arr.length < 2) return;
+  const subs = getSubcats(bid);
+  const pos = new Map(subs.map((c, i) => [c, i]));
+  const rank = p => pos.has(p.cat || '') ? pos.get(p.cat || '') : subs.length;
+  const idx = new Map(arr.map((p, i) => [p, i]));
+  arr.sort((a, b) => (rank(a) - rank(b)) || ((+a.unit || 0) - (+b.unit || 0)) || (idx.get(a) - idx.get(b)));
+}
+
 function saveProduct() {
   const name = document.getElementById('f-name').value.trim();
   const unit = parseFloat(document.getElementById('f-unit').value);
@@ -1977,6 +1996,7 @@ function saveProduct() {
     return;
   }
 
+  let bidTocada = currentBrand;
   if (editingId) {
     // Editar existente
     for (const bid of Object.keys(data.products)) {
@@ -1984,6 +2004,7 @@ function saveProduct() {
       if (p) {
         Object.assign(p, { name, unit, caja, cat, art, present, emoji, venta, destacado, sintacc });
         if (extra.length) p.extra = extra; else delete p.extra;
+        bidTocada = bid;
         break;
       }
     }
@@ -1997,6 +2018,7 @@ function saveProduct() {
     data.products[currentBrand].push(np);
   }
 
+  ordenarPorPrecio(bidTocada);
   markUnsaved();
   closeModal();
   renderContent();
