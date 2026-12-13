@@ -371,6 +371,9 @@ body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--ink);m
 .prod-pu{font-size:22px;font-weight:500;color:var(--ink)}
 .prod-pu em{font-size:11px;font-style:normal;color:var(--light)}
 .prod-pc{font-size:13px;color:var(--ink2);font-weight:500;margin-top:2px}
+.modo-sel{display:flex;gap:6px;margin-top:6px}
+.modo-b{flex:1;font-family:inherit;font-size:12px;font-weight:500;padding:6px 4px;border:1px solid var(--border2);background:#fff;color:var(--ink2);border-radius:8px;cursor:pointer;white-space:nowrap}
+.modo-b.on{background:var(--ink);color:#fff;border-color:var(--ink)}
 .prod-unit-ref{font-size:13px;color:var(--ink2);font-weight:500;margin-top:3px}
 .qty-row{display:flex;align-items:center;gap:8px;margin-top:2px}
 .qbtn{
@@ -883,7 +886,7 @@ const DATA_URL = `https://raw.githubusercontent.com/${GH_OWNER}/${GH_REPO}/${GH_
 let brands = [];
 let products = {};
 
-let cart={},qtys={},view='home',curBrand=null,activeFilter='todos',checkout=false,done=false,pagoMethod='';
+let cart={},qtys={},modos={},view='home',curBrand=null,activeFilter='todos',checkout=false,done=false,pagoMethod='';
 let sending=false;
 let presentExtra=[],presentHidden=new Set();
 let pidToBrand={};
@@ -1007,8 +1010,7 @@ function renderCatContent(){
       </div>
       ${isSinFoto(b.id)?`<div class="prod-grid lista">${renderCardsGrouped(ps.filter(p=>p.activo!==false),b.id,renderCardsLista,'sub-hdr',true)}</div>`:`<div class="cat-prod-grid">${renderCardsGrouped(ps,b.id,(lst)=>lst.map(p=>{
         const free=isFree(b.id,p);
-        const k=p.id+'_'+(p.venta===1?'unit':'caja');
-        const inCart=cart[k]&&cart[k].qty>0;
+        const inCart=enCarrito(p);
         return`<div class="cat-prod-card${free?' free-highlight':''}">
           ${p.v2&&!p.img?noPhotoHTML:`<img class="cat-prod-img" src="${getProdImg(b.id,p.art)}" alt="${p.name}" onerror="noPhoto(this)" onclick="openLB('img/${p.art}.webp')">`}
           <div class="cat-prod-body">
@@ -1449,16 +1451,15 @@ function gridHtml(list,bid){
 function renderCardsLista(filtered,bid){
   if(!filtered.length)return'<div class="empty-g">Sin resultados</div>';
   return filtered.map(p=>{
-    const modo=p.venta===1?'unit':'caja';
-    const k=p.id+'_'+modo;
-    const inCart=cart[k]&&cart[k].qty>0;
+    const modo=modoDe(p);
+    const inCart=enCarrito(p);
     const precio=modo==='unit'?p.unit:p.caja;
     const sub=[p.art?'Art. '+p.art:'',p.present||''].filter(Boolean).join(' · ');
     return`<div class="prod-row" data-pid="${p.id}">
       <div class="pr-info"><div class="pr-name">${p.name}</div>${sub?`<div class="pr-sub">${sub}</div>`:''}</div>
       <div class="pr-price">
         <div class="pr-pu">${fmt(precio)}<em> / ${modo==='unit'?'unidad':'pack'}</em></div>
-        <div class="pr-pc">${modo==='unit'?`Pack: ${fmt(p.caja)}`:`Unidad: ${fmt(p.unit)}`}</div>
+        ${tienePack(p)?modoSel(p,modo):`<div class="pr-pc">${modo==='unit'?`Pack: ${fmt(p.caja)}`:`Unidad: ${fmt(p.unit)}`}</div>`}
       </div>
       <div class="qty-row pr-qty">
         <button class="qbtn" onclick="chQ('${p.id}',-1)">−</button>
@@ -1485,9 +1486,8 @@ function renderCardsGrouped(filtered,bid,cardsFn,hdrCls,withCount){
 function renderCards(filtered,bid){
   if(!filtered.length)return'<div class="empty-g">Sin resultados</div>';
   return filtered.map(p=>{
-    const modo=p.venta===1?'unit':'caja';
-    const cartKey=p.id+'_'+modo;
-    const inCart=cart[cartKey]>0;
+    const modo=modoDe(p);
+    const inCart=enCarrito(p);
     const isBaja=p.cat==='baja rotacion';
     const imgSrc=bid?getProdImg(bid,p.art):artImg(p.art);
     const genImg=bid&&brandGenImg[bid]?brandGenImg[bid]:'';
@@ -1502,7 +1502,7 @@ function renderCards(filtered,bid){
       <div class="prod-present">${p.present}</div>
       <div>
         <div class="prod-pu">${fmt(precioMostrado)}<em> / ${modo==='unit'?'unidad':'pack'}</em></div>
-        <div class="prod-pc">${modo==='unit'?`Pack: ${fmt(p.caja)}`:`Unidad: ${fmt(p.unit)}`}</div>
+        ${tienePack(p)?modoSel(p,modo):`<div class="prod-pc">${modo==='unit'?`Pack: ${fmt(p.caja)}`:`Unidad: ${fmt(p.unit)}`}</div>`}
       </div>
       <div class="qty-row">
         <button class="qbtn" onclick="chQ('${p.id}',-1)">−</button>
@@ -1537,9 +1537,14 @@ function goFumadores(){view='fumadores';render()}
 function goMarcas(){goSection()}
 function setF(f,btn){activeFilter=f;document.querySelectorAll('.fbtn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');reGrid()}
 function chQ(id,d){qtys[id]=Math.max(1,(qtys[id]||1)+d);document.querySelectorAll('[id="q'+id+'"]').forEach(el=>{el.textContent=qtys[id]})}
+const tienePack=p=>p.unit>0&&p.caja>0&&p.unit!==p.caja;
+const modoDe=p=>(tienePack(p)&&modos[p.id])?modos[p.id]:(p.venta===1?'unit':'caja');
+const enCarrito=p=>['unit','caja'].some(m=>cart[p.id+'_'+m]&&cart[p.id+'_'+m].qty>0);
+const modoSel=(p,modo)=>`<div class="modo-sel"><button class="modo-b${modo==='unit'?' on':''}" onclick="setModo('${p.id}','unit')">Unidad ${fmt(p.unit)}</button><button class="modo-b${modo==='caja'?' on':''}" onclick="setModo('${p.id}','caja')">Pack ${fmt(p.caja)}</button></div>`;
+function setModo(id,m){modos[id]=m;reGrid();if(view==='presentacion')refreshPresGrid()}
 function addC(id){
   const p=allP().find(x=>x.id===id);if(!p)return;
-  const modo=p.venta===1?'unit':'caja';
+  const modo=modoDe(p);
   const precio=modo==='unit'?p.unit:p.caja;
   const label=modo==='unit'?'unidad':'pack';
   const cartKey=id+'_'+modo;
