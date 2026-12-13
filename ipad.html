@@ -84,6 +84,9 @@ label{display:block;font-weight:bold;margin:4px 0 6px}
 .fpr b{font-size:26px}
 .fpr small{font-size:14px;color:#7A7468}
 .fsec{font-size:14px;color:#4A4740;margin-top:2px}
+.msel{font-size:0;margin-top:8px}
+.mb{display:inline-block;width:49%;margin:0 .5%;padding:10px 2px;font-size:13px;line-height:1.2;border:1px solid #C8C2B4;border-radius:8px;background:#fff;color:#3D3B36;cursor:pointer}
+.mb.on{background:#1A1A18;border-color:#1A1A18;color:#fff}
 .fci .stp{display:block;margin-top:12px;text-align:center}
 .fci .stp button{width:52px;height:52px}
 .fci .stp input{width:70px;height:52px}
@@ -118,7 +121,7 @@ var IMGX={};
 var SECCIONES=[['alimentos','Alimentos'],['fumadores','Papelería'],['regalos','Regalos'],['accesorios','Accesorios']];
 
 var brands=[], P={}, BYID={}, ALL=[];
-var order={cliente:'',nota:'',q:{},ids:[]};
+var order={cliente:'',nota:'',q:{},ids:[],m:{}};
 var UI={cat:'todos',shown:PAGE,q:'',brand:'',last:null,msg:null};
 var sending=false, timer=null;
 
@@ -147,7 +150,7 @@ function load(){
     if(r){
       var o=JSON.parse(r);
       if(o&&o.q){
-        order.cliente=o.cliente||'';order.nota=o.nota||'';order.q=o.q;
+        order.cliente=o.cliente||'';order.nota=o.nota||'';order.q=o.q;order.m=o.m||{};
         order.ids=(o.ids&&o.ids.length)?o.ids:Object.keys(o.q);
       }
     }
@@ -164,7 +167,9 @@ function setQty(id,n){
   else{order.q[id]=n;if(i<0)order.ids.push(id)}
   save();
 }
-function unitPrice(p){return p.venta===1?p.unit:p.caja}
+function tienePack(p){return p.unit>0&&p.caja>0&&p.unit!==p.caja}
+function modoOf(p){var m=order.m[p.id];if(tienePack(p)&&(m==='unit'||m==='caja'))return m;return p.venta===1?'unit':'caja'}
+function unitPrice(p){return modoOf(p)==='unit'?p.unit:p.caja}
 function lines(){
   var out=[],total=0,count=0;
   order.ids.forEach(function(id){
@@ -173,7 +178,7 @@ function lines(){
     if(!p){out.push({id:id,missing:true,qty:q});return}
     var pr=unitPrice(p),sub=Math.round(pr*q*100)/100;
     total+=sub;count++;
-    out.push({id:id,p:p,qty:q,precio:pr,sub:sub,modo:p.venta===1?'unit':'caja'});
+    out.push({id:id,p:p,qty:q,precio:pr,sub:sub,modo:modoOf(p)});
   });
   return {list:out,total:Math.round(total*100)/100,count:count};
 }
@@ -231,16 +236,17 @@ function subline(p){
   return s.join(' · ');
 }
 function rowHtml(p){
-  var q=qtyOf(p.id),pr=unitPrice(p),modo=p.venta===1?'unidad':'pack';
+  var q=qtyOf(p.id),pr=unitPrice(p),mo=modoOf(p),modo=mo==='unit'?'unidad':'pack',tp=tienePack(p);
   var sec='';
-  if(p.caja!==p.unit)sec=p.venta===1?'Pack: '+fmt(p.caja):'Unidad: '+fmt(p.unit);
+  if(!tp&&p.caja!==p.unit)sec=p.venta===1?'Pack: '+fmt(p.caja):'Unidad: '+fmt(p.unit);
+  var msel=tp?'<div class="msel"><button class="mb'+(mo==='unit'?' on':'')+'" data-act="modo" data-m="unit" data-id="'+esc(p.id)+'">Unidad '+fmt(p.unit)+'</button><button class="mb'+(mo==='caja'?' on':'')+'" data-act="modo" data-m="caja" data-id="'+esc(p.id)+'">Pack '+fmt(p.caja)+'</button></div>':'';
   return '<div class="fc'+(q?' in':'')+'" data-row="'+esc(p.id)+'"><div class="fci">'+
     '<div class="fph" data-zoom="'+esc(p.art)+'" data-name="'+esc(p.name)+'"><img src="'+IMG+seguro(p.art)+'.jpg'+imgv(p.art)+'" alt="" onerror="phErr(this)"></div>'+
     (p.art?'<div class="fart">Art. '+esc(p.art)+'</div>':'')+
     '<div class="fnm">'+esc(p.name)+'</div>'+
     (p.present?'<div class="fpk">'+esc(p.present)+'</div>':'')+
     '<div class="fpr"><b>'+fmt(pr)+'</b> <small>/ '+modo+'</small></div>'+
-    (sec?'<div class="fsec">'+sec+'</div>':'')+
+    (sec?'<div class="fsec">'+sec+'</div>':'')+msel+
     stepper(p.id,q)+'</div></div>';
 }
 function listHtml(list){
@@ -411,7 +417,7 @@ function send(){
     if(x.readyState!==4)return;
     sending=false;
     if(x.status===201||x.status===204){
-      UI.last=pl;order={cliente:'',nota:'',q:{},ids:[]};save();
+      UI.last=pl;order={cliente:'',nota:'',q:{},ids:[],m:{}};save();
       if(location.hash==='#enviado')route();else location.hash='enviado';
     }else{
       UI.msg={t:'err',m:x.status?('No se pudo enviar (código '+x.status+'). El pedido sigue guardado en el iPad.'):'No se pudo enviar: revisá la conexión wifi. El pedido sigue guardado en el iPad.'};
@@ -458,6 +464,16 @@ function refreshRows(id){
     rows[i].className=(rows[i].className.indexOf('fc')===0?'fc':'row')+(q?' in':'');
   }
 }
+function refreshModo(id){
+  var p=BYID[id];if(!p)return;
+  var rows=document.querySelectorAll('[data-row]');
+  for(var i=0;i<rows.length;i++){
+    if(rows[i].getAttribute('data-row')!==id||rows[i].className.indexOf('fc')!==0)continue;
+    var d=document.createElement('div');d.innerHTML=rowHtml(p);
+    rows[i].parentNode.replaceChild(d.firstChild,rows[i]);
+  }
+  updateBar();
+}
 function changed(id){
   if(location.hash==='#pedido')route(true);
   else{refreshRows(id);updateBar()}
@@ -478,9 +494,10 @@ document.addEventListener('click',function(e){
     var a=t.getAttribute('data-act'),id=t.getAttribute('data-id');
     if(a==='plus'){setQty(id,qtyOf(id)+1);changed(id)}
     else if(a==='minus'){setQty(id,qtyOf(id)-1);changed(id)}
+    else if(a==='modo'){order.m[id]=t.getAttribute('data-m');save();refreshModo(id)}
     else if(a==='quitar'){setQty(id,0);route(true)}
     else if(a==='more'){UI.shown+=PAGE;route(true)}
-    else if(a==='vaciar'){if(confirm('¿Vaciar todo el pedido?')){order.q={};order.ids=[];order.cliente='';order.nota='';save();route(true)}}
+    else if(a==='vaciar'){if(confirm('¿Vaciar todo el pedido?')){order.q={};order.ids=[];order.m={};order.cliente='';order.nota='';save();route(true)}}
     else if(a==='revisar'){
       var pl=payload();
       if(!pl||!pl.cliente){UI.msg={t:'err',m:'Escribí el nombre del cliente para poder revisar el pedido.'};route(true)}
