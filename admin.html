@@ -473,7 +473,19 @@ async function loadFromGitHub() {
   try {
     const file = await ghFetch(DATA_PATH);
     GH_SHA = file.sha;
-    const json = JSON.parse(decodeURIComponent(escape(atob(file.content.replace(/\n/g,'')))));
+    let txt;
+    if (file.content) {
+      txt = decodeURIComponent(escape(atob(file.content.replace(/\n/g,''))));
+    } else {
+      // data.json pasó de 1 MB: la API no manda el contenido en el JSON, hay que pedirlo en formato raw
+      const r = await fetch(`https://api.github.com/repos/${GH_OWNER}/${GH_REPO}/contents/${DATA_PATH}`, {
+        cache: 'no-store',
+        headers: { 'Authorization': `token ${GH_TOKEN}`, 'Accept': 'application/vnd.github.raw+json' }
+      });
+      if (!r.ok) throw new Error(`GitHub ${r.status}: ${await r.text()}`);
+      txt = await r.text();
+    }
+    const json = JSON.parse(txt);
     data = json;
     document.getElementById('login-screen').style.display = 'none';
     document.getElementById('app').style.display = 'block';
