@@ -38140,7 +38140,7 @@
         "venta": 2,
         "destacado": false,
         "sintacc": false,
-        "activo": true
+        "activo": false
       },
       {
         "id": "accesorios_1796590989795",
@@ -38154,7 +38154,7 @@
         "venta": 2,
         "destacado": false,
         "sintacc": false,
-        "activo": true
+        "activo": false
       },
       {
         "id": "accesorios_9025",
