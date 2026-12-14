@@ -1246,10 +1246,14 @@ const SECCIONES=[
 ];
 const secInfo=sid=>SECCIONES.find(s=>s.id===sid)||{id:sid,label:sid,emoji:'🏷️'};
 function activeSecciones(){
-  const used=new Set(brands.filter(b=>b.activo!==false).map(b=>b.sid));
+  /* El orden de los rubros sale del orden de las marcas (herramienta "Orden de marcas" del admin):
+     cada rubro va en el lugar donde aparece su primera marca. */
+  const act=brands.filter(b=>b.activo!==false);
+  const used=new Set(act.map(b=>b.sid));
   const known=SECCIONES.filter(s=>used.has(s.id));
   const extra=[...used].filter(id=>id&&!SECCIONES.some(s=>s.id===id)).map(secInfo);
-  return known.concat(extra);
+  const first=id=>act.findIndex(b=>b.sid===id);
+  return known.concat(extra).sort((a,b)=>first(a.id)-first(b.id));
 }
 let secFilter='todas';
 
@@ -1280,9 +1284,19 @@ function renderVidriera(sid,sub){
         const n=(products[b.id]||[]).filter(p=>p.activo!==false).length;
         return`<div class="vid-card" onclick="goBrand('${b.id}')">
           <div class="vid-media"><img src="img/vid-${b.id}.webp" alt="${b.name}" loading="lazy" data-logo="${b.logo||''}" data-e="${b.emoji||'🎁'}" onerror="vidImgErr(this)"></div>
-          <div class="vid-body"><div><div class="vid-name">${b.name}</div><div class="vid-n">${n} producto${n===1?'':'s'}</div></div><span class="vid-arrow">→</span></div>
+          <div class="vid-body"><div><div class="vid-name">${b.name}</div><div class="vid-n">${b.url?'Ver catálogo ↗':n+' producto'+(n===1?'':'s')}</div></div><span class="vid-arrow">→</span></div>
         </div>`}).join('')}</div>
     </div>`;
+}
+
+/* Rubros que tienen vidriera en el home y su subtítulo. Para sumar uno: una línea acá. */
+const VIDRIERAS={
+  fumadores:'Papelería general y marcas con catálogo de fotos',
+  regalos:'Regalería, bebés y peluches · se suman al mismo pedido',
+  accesorios:'Linternas, candados, auriculares, cables y más · se suman al mismo pedido'
+};
+function renderVidrieras(){
+  return activeSecciones().filter(s=>VIDRIERAS[s.id]).map(s=>renderVidriera(s.id,VIDRIERAS[s.id])).join('');
 }
 
 function renderHome(){
@@ -1310,7 +1324,7 @@ function renderHome(){
       </div>
     </div>
 
-    ${renderVidriera('regalos','Regalería, bebés y peluches · se suman al mismo pedido')}${renderVidriera('accesorios','Linternas, candados, auriculares, cables y más · se suman al mismo pedido')}
+    ${renderVidrieras()}
 
     <div class="home-mobile-only home-mobile-pago" style="background:var(--cream);border:1px solid var(--border);border-radius:14px;display:none;align-items:center;gap:14px;padding:14px 18px;margin-bottom:1.5rem;">
       <div class="home-banner-icon">💳</div>
