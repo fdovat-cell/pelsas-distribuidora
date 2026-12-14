@@ -292,7 +292,7 @@
     },
     {
       "id": "encendedores",
-      "sid": "alimentos",
+      "sid": "fumadores",
       "name": "Encendedores.",
       "emoji": "📦",
       "desc": "Encendedores",
@@ -37808,12 +37808,12 @@
         "id": "phiphitoys_1795559134470",
         "name": "Selva 20 cm 6 modelos",
         "unit": 369,
-        "caja": 369,
+        "caja": 2200,
         "cat": "peluches",
         "art": "8301",
         "present": "6 modelos en caja exhibidora",
         "emoji": "📦",
-        "venta": 1,
+        "venta": 2,
         "activo": true,
         "destacado": false,
         "sintacc": false
