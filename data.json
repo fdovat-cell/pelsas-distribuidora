@@ -5847,7 +5847,13 @@
         "destacado": false,
         "sintacc": false,
         "v2": true,
-        "img": "https://xxlgsipmocwizhafinwr.supabase.co/storage/v1/object/public/fotos-productos/90608.webp"
+        "img": "https://xxlgsipmocwizhafinwr.supabase.co/storage/v1/object/public/fotos-productos/90608.webp",
+        "extra": [
+          {
+            "b": "basicos",
+            "cat": ""
+          }
+        ]
       },
       {
         "id": "v2_90874",
@@ -29408,7 +29414,7 @@
         "present": "Caja x 12 u.",
         "art": "BP1RT/12",
         "unit": 264.25,
-        "caja": 3171.0,
+        "caja": 3171,
         "emoji": "✏️",
         "venta": 2,
         "destacado": false,
@@ -29584,9 +29590,9 @@
         ],
         "foto": {
           "p": "img/pages/staedtler/pagina-035.webp",
-          "x": 0.0,
-          "y": 8.0,
-          "w": 100.0,
+          "x": 0,
+          "y": 8,
+          "w": 100,
           "h": 19.52
         }
       },
@@ -29612,9 +29618,9 @@
         ],
         "foto": {
           "p": "img/pages/staedtler/pagina-036.webp",
-          "x": 0.0,
-          "y": 8.0,
-          "w": 47.0,
+          "x": 0,
+          "y": 8,
+          "w": 47,
           "h": 22.77
         }
       },
@@ -29640,9 +29646,9 @@
         ],
         "foto": {
           "p": "img/pages/keyroad/pagina-012.webp",
-          "x": 0.0,
+          "x": 0,
           "y": 25.99,
-          "w": 100.0,
+          "w": 100,
           "h": 29.24
         }
       },
@@ -29696,9 +29702,9 @@
         ],
         "foto": {
           "p": "img/pages/staedtler/pagina-034.webp",
-          "x": 0.0,
-          "y": 8.0,
-          "w": 100.0,
+          "x": 0,
+          "y": 8,
+          "w": 100,
           "h": 85.7
         }
       },
@@ -29773,9 +29779,9 @@
         ],
         "foto": {
           "p": "img/pages/edding/pagina-062.webp",
-          "x": 0.0,
+          "x": 0,
           "y": 72.75,
-          "w": 100.0,
+          "w": 100,
           "h": 20.38
         }
       },
@@ -29801,9 +29807,9 @@
         ],
         "foto": {
           "p": "img/pages/edding/pagina-061.webp",
-          "x": 0.0,
+          "x": 0,
           "y": 46.9,
-          "w": 100.0,
+          "w": 100,
           "h": 26.24
         }
       },
@@ -29829,9 +29835,9 @@
         ],
         "foto": {
           "p": "img/pages/edding/pagina-061.webp",
-          "x": 0.0,
-          "y": 8.0,
-          "w": 100.0,
+          "x": 0,
+          "y": 8,
+          "w": 100,
           "h": 36.62
         }
       },
@@ -29927,8 +29933,8 @@
         ],
         "foto": {
           "p": "img/pages/kores/pagina-066.webp",
-          "x": 0.0,
-          "y": 8.0,
+          "x": 0,
+          "y": 8,
           "w": 50.25,
           "h": 25.81
         }
@@ -29956,7 +29962,7 @@
         "foto": {
           "p": "img/pages/kores/pagina-066.webp",
           "x": 50.25,
-          "y": 8.0,
+          "y": 8,
           "w": 49.75,
           "h": 25.81
         }
@@ -29983,9 +29989,9 @@
         ],
         "foto": {
           "p": "img/pages/keyroad/pagina-003.webp",
-          "x": 0.0,
+          "x": 0,
           "y": 77.75,
-          "w": 100.0,
+          "w": 100,
           "h": 22.25
         }
       },
@@ -30053,7 +30059,7 @@
         ],
         "foto": {
           "p": "img/pages/omega/pagina-081.webp",
-          "x": 0.0,
+          "x": 0,
           "y": 39.28,
           "w": 35.08,
           "h": 24.83
