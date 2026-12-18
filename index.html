@@ -406,6 +406,21 @@ body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--ink);m
 .pr-pc{font-size:11px;color:var(--mid);margin-top:1px;white-space:nowrap}
 .pr-qty{margin-top:0}
 .pr-qty .abtn{flex:none;padding:8px 14px}
+/* BÁSICOS: lista rápida con miniatura y precio destacado */
+.prod-grid.bas{grid-template-columns:1fr;gap:8px;max-width:780px}
+.bas-note{background:var(--red-light);color:var(--red-dark);border-radius:10px;padding:10px 14px;font-size:13px;line-height:1.45;margin:0 0 1rem;max-width:780px}
+.bas-note b{font-weight:700}
+.bas-row{flex-wrap:nowrap;padding:8px 12px;gap:12px}
+.bas-th{width:56px;height:56px;flex:none;border-radius:9px;overflow:hidden;background:var(--cream);display:flex;align-items:center;justify-content:center}
+.bas-th img{width:100%;height:100%;object-fit:cover;cursor:zoom-in}
+.bas-pu{font-family:'Playfair Display',serif;font-size:18px;font-weight:900;color:var(--red);white-space:nowrap;line-height:1.1}
+.bas-pu em{font-family:'DM Sans',sans-serif;font-size:10px;font-style:normal;font-weight:400;color:var(--light)}
+@media(max-width:560px){
+  .bas-row{flex-wrap:wrap}
+  .bas-row .pr-info{flex:1 1 0}
+  .bas-row .pr-price{text-align:left;min-width:0;flex:1 1 auto;padding-left:68px}
+  .bas-row .pr-qty{margin-left:auto}
+}
 @media(max-width:640px){
   .prod-grid.lista{grid-template-columns:1fr;gap:6px}
   .prod-row{padding:9px 11px}
@@ -998,7 +1013,7 @@ function isFree(bid,p){
 
 function renderCatContent(){
   const sid=catTab;
-  const blist=brands.filter(b=>b.sid===sid);
+  const blist=brands.filter(b=>b.sid===sid&&b.id!=='basicos');
   return blist.map(b=>{
     const ps=products[b.id]||[];
     if(!ps.length)return'';
@@ -1239,7 +1254,7 @@ function renderSintacc(){
    Para sumar un rubro nuevo: una línea más acá, y la misma línea en admin.html */
 const SECCIONES=[
   {id:'alimentos',label:'Alimentos &amp; Snacks',emoji:'🍬'},
-  {id:'fumadores',label:'Papelería',emoji:'📎'},
+  {id:'fumadores',label:'Papelería / Escolar',emoji:'📎'},
   {id:'higiene',label:'Higiene',emoji:'🧴'},
   {id:'regalos',label:'Regalos',emoji:'🎁'},
   {id:'accesorios',label:'Accesorios',emoji:'🔌'},
@@ -1291,7 +1306,7 @@ function renderVidriera(sid,sub){
 
 /* Rubros que tienen vidriera en el home y su subtítulo. Para sumar uno: una línea acá. */
 const VIDRIERAS={
-  fumadores:'Papelería general y marcas con catálogo de fotos',
+  fumadores:'Básicos para armar el pedido rápido, papelería general y marcas con catálogo de fotos',
   regalos:'Regalería, bebés y peluches · se suman al mismo pedido',
   accesorios:'Linternas, candados, auriculares, cables y más · se suman al mismo pedido'
 };
@@ -1408,6 +1423,7 @@ function renderBrandPage(){
     <div class="brand-header-logo"><img src="${b.logo}" alt="${b.name}" onerror="this.outerHTML='<div class=\'section-title\'>${bEmoji} ${bName}</div>'"></div>
     <div class="section-rule"></div>
     <div class="section-meta">${ps.filter(p=>p.activo!==false).length} productos · precios con IVA incluido</div>
+    ${b.id==='basicos'?'<div class="bas-note"><b>Lo que más sale.</b> Elegí la cantidad, tocá Agregar y listo: se suma al mismo pedido que el resto del catálogo.</div>':''}
     <div class="toolbar">
       <div class="search-wrap">
         <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><circle cx="7" cy="7" r="5" stroke="#B0AA9E" stroke-width="1.5"/><path d="m11 11 3 3" stroke="#B0AA9E" stroke-width="1.5" stroke-linecap="round"/></svg>
@@ -1450,9 +1466,9 @@ function getFiltered(ps){
 }
 
 const isSinFoto=bid=>!!(getBrand(bid)||{}).sinfoto;
-const cardsFor=bid=>isSinFoto(bid)?renderCardsLista:renderCards;
+const cardsFor=bid=>bid==='basicos'?renderCardsBasicos:(isSinFoto(bid)?renderCardsLista:renderCards);
 const WIDE_BRANDS=['bebes','peluches'];
-const gridCls=bid=>isSinFoto(bid)?'prod-grid lista':('prod-grid'+(WIDE_BRANDS.includes(bid)?' wide':''));
+const gridCls=bid=>bid==='basicos'?'prod-grid bas':isSinFoto(bid)?'prod-grid lista':('prod-grid'+(WIDE_BRANDS.includes(bid)?' wide':''));
 function gridHtml(list,bid){
   const fn=cardsFor(bid);
   if(brandManyCats(bid)){
@@ -1476,6 +1492,30 @@ function renderCardsLista(filtered,bid){
       <div class="pr-price">
         <div class="pr-pu">${fmt(precio)}<em> / ${modo==='unit'?'unidad':'pack'}</em></div>
         ${tienePack(p)?modoSel(p,modo):`<div class="pr-pc">${modo==='unit'?`Pack: ${fmt(p.caja)}`:`Unidad: ${fmt(p.unit)}`}</div>`}
+      </div>
+      <div class="qty-row pr-qty">
+        <button class="qbtn" onclick="chQ('${p.id}',-1)">−</button>
+        <span class="qnum" id="q${p.id}">${qtys[p.id]}</span>
+        <button class="qbtn" onclick="chQ('${p.id}',1)">+</button>
+        <button class="abtn${inCart?' added':''}" onclick="addC('${p.id}')">${inCart?'En pedido':'Agregar'}</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+function renderCardsBasicos(filtered,bid){
+  if(!filtered.length)return'<div class="empty-g">Sin resultados</div>';
+  return filtered.map(p=>{
+    const modo=modoDe(p);
+    const inCart=enCarrito(p);
+    const precio=modo==='unit'?p.unit:p.caja;
+    const sub=[p.art?'Art. '+p.art:'',p.present||''].filter(Boolean).join(' · ');
+    const thumb=(p.v2&&!p.img)?noPhotoHTML:`<img src="${getProdImg(bid,p.art)}" alt="" loading="lazy" onclick="openLB('${p.art}')" onerror="noPhoto(this)">`;
+    return`<div class="prod-row bas-row" data-pid="${p.id}">
+      <div class="bas-th">${thumb}</div>
+      <div class="pr-info"><div class="pr-name">${p.name}</div>${sub?`<div class="pr-sub">${sub}</div>`:''}</div>
+      <div class="pr-price">
+        <div class="bas-pu">${fmt(precio)}<em> / ${modo==='unit'?'unidad':'pack'}</em></div>
+        ${tienePack(p)?modoSel(p,modo):''}
       </div>
       <div class="qty-row pr-qty">
         <button class="qbtn" onclick="chQ('${p.id}',-1)">−</button>
@@ -1533,7 +1573,7 @@ function renderCards(filtered,bid){
 function renderFumadores(){
   return`<div class="section-wrap">
     <div class="breadcrumb" onclick="goHome()">← Inicio</div>
-    <div class="section-title">📎 Papelería</div>
+    <div class="section-title">📎 Papelería / Escolar</div>
     <div class="section-rule"></div>
     <div class="section-meta">${fumBrands().length} marcas · ${fumCount()} productos · precios con IVA incluido</div>
     <div class="brands-grid">
