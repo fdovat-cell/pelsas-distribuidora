@@ -258,6 +258,12 @@ body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--ink);m
 <div class="modal-bg" id="modal-bg">
   <div class="modal">
     <div class="modal-title" id="modal-title">Producto</div>
+    <div class="form-row" id="f-buscar-wrap" style="display:none">
+      <label>Buscar producto de la app (código o descripción)</label>
+      <input type="text" id="f-buscar" placeholder="Ej: 4521 o lapicera azul" oninput="basBuscar(this.value)" autocomplete="off">
+      <div id="f-buscar-res" style="max-height:230px;overflow-y:auto;margin-top:6px"></div>
+      <div class="extra-help">Al tocar un resultado se agrega a Básicos directo. Si no está en la app, completá la ficha de abajo.</div>
+    </div>
     <div class="form-row">
       <label>Nombre del producto</label>
       <input type="text" id="f-name" placeholder="Ej: Gomitas Deliket surtidas 700g">
@@ -1964,8 +1970,13 @@ function openModal(pid) {
     document.getElementById('f-destacado').checked = false;
     document.getElementById('f-sintacc').checked = false;
   }
+  const bw = document.getElementById('f-buscar-wrap');
+  const conBuscador = !pid && currentBrand === 'basicos';
+  bw.style.display = conBuscador ? '' : 'none';
+  document.getElementById('f-buscar').value = '';
+  document.getElementById('f-buscar-res').innerHTML = '';
   document.getElementById('modal-bg').classList.add('open');
-  document.getElementById('f-name').focus();
+  document.getElementById(conBuscador ? 'f-buscar' : 'f-name').focus();
 }
 
 function closeModal() {
@@ -2134,6 +2145,49 @@ function saveProduct() {
 }
 
 // ── Modal de elección ────────────────────────────────────────────────────────
+// ── Buscador para sumar a Básicos un producto que ya está en la app ──────────
+const basNorm = s => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+function basBuscar(q) {
+  const box = document.getElementById('f-buscar-res');
+  const nq = basNorm(q).trim();
+  if (nq.length < 2) { box.innerHTML = ''; return; }
+  const ws = nq.split(/\s+/);
+  const hits = [];
+  Object.keys(data.products).forEach(bid => {
+    if (bid === 'basicos') return;
+    (data.products[bid] || []).forEach(p => {
+      const txt = basNorm(String(p.art || '') + ' ' + (p.name || ''));
+      if (ws.every(w => txt.includes(w))) hits.push({ p, bid });
+    });
+  });
+  if (!hits.length) { box.innerHTML = '<div class="extra-help">No encontré nada en la app con eso.</div>'; return; }
+  const rows = hits.slice(0, 8).map(({ p, bid }) => {
+    const ya = (p.extra || []).some(e => e.b === 'basicos');
+    const marca = (data.brands.find(b => b.id === bid) || {}).name || bid;
+    const tag = (p.activo === false ? ' · inactivo' : '') + (ya ? ' · ya está en Básicos' : '');
+    return `<div ${ya ? '' : `onclick="basAgregar('${escAttr(p.id)}')"`} style="padding:8px 10px;border-bottom:1px solid var(--border);font-size:13px;${ya ? 'opacity:.45' : 'cursor:pointer'}">
+      <strong>${escHtml(p.art || '')}</strong> ${escHtml(p.name || '')}
+      <div class="extra-help">${escHtml(marca)} · $${escHtml(p.unit)}${tag}</div></div>`;
+  }).join('');
+  box.innerHTML = rows + (hits.length > 8 ? '<div class="extra-help">Hay más resultados, afiná la búsqueda.</div>' : '');
+}
+function basAgregar(pid) {
+  let p = null;
+  for (const bid of Object.keys(data.products)) {
+    if (bid === 'basicos') continue;
+    p = data.products[bid].find(x => x.id === pid);
+    if (p) break;
+  }
+  if (!p || (p.extra || []).some(e => e.b === 'basicos')) return;
+  const cat = (subFilter !== 'todos' && subFilter !== '__none__') ? subFilter : '';
+  p.extra = (p.extra || []).concat([{ b: 'basicos', cat }]);
+  markUnsaved();
+  closeModal();
+  renderContent();
+  renderSidebar();
+  toastMsg('✅ ' + (p.art || p.name) + ' agregado a Básicos' + (cat ? ' en ' + cat : ''));
+}
+
 function openAddChoice() {
   if (!currentBrand) { openModal(null); return; }
   document.getElementById('choice-modal-bg').classList.add('open');
