@@ -293,7 +293,7 @@
     {
       "id": "encendedores",
       "sid": "fumadores",
-      "name": "Encendedores.",
+      "name": "Encendedores",
       "emoji": "📦",
       "desc": "Encendedores",
       "logo": "img/logo-encendedores.webp",
@@ -321,9 +321,31 @@
       "activo": true
     },
     {
+      "id": "basicos",
+      "sid": "fumadores",
+      "name": "Básicos",
+      "emoji": "⭐",
+      "desc": "Lo que más sale de papelería, para armar el pedido rápido.",
+      "logo": "",
+      "activo": true,
+      "sintacc": false,
+      "sinfoto": false,
+      "subcats": [
+        "Escritura",
+        "Correctores y resaltadores",
+        "Marcadores y pizarra",
+        "Color y arte",
+        "Cuadernos y hojas",
+        "Papeles y goma eva",
+        "Pegar y cortar",
+        "Cintas adhesivas y embalaje",
+        "Útiles y organización"
+      ]
+    },
+    {
       "id": "papeleria",
       "sid": "fumadores",
-      "name": "Papelería General",
+      "name": "Papelería",
       "emoji": "📎",
       "desc": "Artículos de oficina y papelería.",
       "logo": "",
@@ -393,24 +415,11 @@
         "Tijeras",
         "Tintas",
         "Tizas",
-        "Cat Importador 3"
-      ]
-    },
-    {
-      "id": "valman",
-      "sid": "fumadores",
-      "name": "Papeleria",
-      "emoji": "📦",
-      "desc": "Papeleria",
-      "logo": "img/papeleria.webp",
-      "activo": true,
-      "sintacc": false,
-      "subcats": [
+        "Cat Importador 3",
         "rollos térmicos",
         "Papeleria",
         "biromes"
-      ],
-      "sinfoto": false
+      ]
     },
     {
       "id": "marcaspapeleria",
@@ -6110,7 +6119,13 @@
         "destacado": false,
         "sintacc": false,
         "v2": true,
-        "img": "https://xxlgsipmocwizhafinwr.supabase.co/storage/v1/object/public/fotos-productos/94008.webp"
+        "img": "https://xxlgsipmocwizhafinwr.supabase.co/storage/v1/object/public/fotos-productos/94008.webp",
+        "extra": [
+          {
+            "b": "basicos",
+            "cat": "Pegar y cortar"
+          }
+        ]
       },
       {
         "id": "v2_94021",
@@ -6126,7 +6141,13 @@
         "destacado": false,
         "sintacc": false,
         "v2": true,
-        "img": "https://xxlgsipmocwizhafinwr.supabase.co/storage/v1/object/public/fotos-productos/94021.webp"
+        "img": "https://xxlgsipmocwizhafinwr.supabase.co/storage/v1/object/public/fotos-productos/94021.webp",
+        "extra": [
+          {
+            "b": "basicos",
+            "cat": "Pegar y cortar"
+          }
+        ]
       },
       {
         "id": "v2_94036",
@@ -6286,7 +6307,13 @@
         "destacado": false,
         "sintacc": false,
         "v2": true,
-        "img": "https://xxlgsipmocwizhafinwr.supabase.co/storage/v1/object/public/fotos-productos/90344.webp"
+        "img": "https://xxlgsipmocwizhafinwr.supabase.co/storage/v1/object/public/fotos-productos/90344.webp",
+        "extra": [
+          {
+            "b": "basicos",
+            "cat": "Papeles y goma eva"
+          }
+        ]
       },
       {
         "id": "v2_90015",
@@ -6302,7 +6329,13 @@
         "destacado": false,
         "sintacc": false,
         "v2": true,
-        "img": "https://xxlgsipmocwizhafinwr.supabase.co/storage/v1/object/public/fotos-productos/90015.webp"
+        "img": "https://xxlgsipmocwizhafinwr.supabase.co/storage/v1/object/public/fotos-productos/90015.webp",
+        "extra": [
+          {
+            "b": "basicos",
+            "cat": "Escritura"
+          }
+        ]
       },
       {
         "id": "v2_90014",
@@ -6318,7 +6351,13 @@
         "destacado": false,
         "sintacc": false,
         "v2": true,
-        "img": "https://xxlgsipmocwizhafinwr.supabase.co/storage/v1/object/public/fotos-productos/90014.webp"
+        "img": "https://xxlgsipmocwizhafinwr.supabase.co/storage/v1/object/public/fotos-productos/90014.webp",
+        "extra": [
+          {
+            "b": "basicos",
+            "cat": "Escritura"
+          }
+        ]
       },
       {
         "id": "v2_90016",
@@ -6494,7 +6533,13 @@
         "destacado": false,
         "sintacc": false,
         "v2": true,
-        "img": "https://xxlgsipmocwizhafinwr.supabase.co/storage/v1/object/public/fotos-productos/90438.webp"
+        "img": "https://xxlgsipmocwizhafinwr.supabase.co/storage/v1/object/public/fotos-productos/90438.webp",
+        "extra": [
+          {
+            "b": "basicos",
+            "cat": "Útiles y organización"
+          }
+        ]
       },
       {
         "id": "v2_90108",
@@ -6510,7 +6555,13 @@
         "destacado": false,
         "sintacc": false,
         "v2": true,
-        "img": "https://xxlgsipmocwizhafinwr.supabase.co/storage/v1/object/public/fotos-productos/90108.webp"
+        "img": "https://xxlgsipmocwizhafinwr.supabase.co/storage/v1/object/public/fotos-productos/90108.webp",
+        "extra": [
+          {
+            "b": "basicos",
+            "cat": "Útiles y organización"
+          }
+        ]
       },
       {
         "id": "v2_90077",
@@ -6606,7 +6657,13 @@
         "destacado": false,
         "sintacc": false,
         "v2": true,
-        "img": "https://xxlgsipmocwizhafinwr.supabase.co/storage/v1/object/public/fotos-productos/90172.webp"
+        "img": "https://xxlgsipmocwizhafinwr.supabase.co/storage/v1/object/public/fotos-productos/90172.webp",
+        "extra": [
+          {
+            "b": "basicos",
+            "cat": "Útiles y organización"
+          }
+        ]
       },
       {
         "id": "v2_90439",
@@ -6766,7 +6823,13 @@
         "destacado": false,
         "sintacc": false,
         "v2": true,
-        "img": "https://xxlgsipmocwizhafinwr.supabase.co/storage/v1/object/public/fotos-productos/90281.webp"
+        "img": "https://xxlgsipmocwizhafinwr.supabase.co/storage/v1/object/public/fotos-productos/90281.webp",
+        "extra": [
+          {
+            "b": "basicos",
+            "cat": "Útiles y organización"
+          }
+        ]
       },
       {
         "id": "v2_90282",
@@ -6958,7 +7021,13 @@
         "destacado": false,
         "sintacc": false,
         "v2": true,
-        "img": "https://xxlgsipmocwizhafinwr.supabase.co/storage/v1/object/public/fotos-productos/90450.webp"
+        "img": "https://xxlgsipmocwizhafinwr.supabase.co/storage/v1/object/public/fotos-productos/90450.webp",
+        "extra": [
+          {
+            "b": "basicos",
+            "cat": "Correctores y resaltadores"
+          }
+        ]
       },
       {
         "id": "v2_90253",
@@ -6974,7 +7043,13 @@
         "destacado": false,
         "sintacc": false,
         "v2": true,
-        "img": "https://xxlgsipmocwizhafinwr.supabase.co/storage/v1/object/public/fotos-productos/90253.webp"
+        "img": "https://xxlgsipmocwizhafinwr.supabase.co/storage/v1/object/public/fotos-productos/90253.webp",
+        "extra": [
+          {
+            "b": "basicos",
+            "cat": "Correctores y resaltadores"
+          }
+        ]
       },
       {
         "id": "v2_90320",
@@ -7022,7 +7097,13 @@
         "destacado": false,
         "sintacc": false,
         "v2": true,
-        "img": "https://xxlgsipmocwizhafinwr.supabase.co/storage/v1/object/public/fotos-productos/91118.webp"
+        "img": "https://xxlgsipmocwizhafinwr.supabase.co/storage/v1/object/public/fotos-productos/91118.webp",
+        "extra": [
+          {
+            "b": "basicos",
+            "cat": "Cuadernos y hojas"
+          }
+        ]
       },
       {
         "id": "v2_90325",
@@ -7070,7 +7151,13 @@
         "destacado": false,
         "sintacc": false,
         "v2": true,
-        "img": "https://xxlgsipmocwizhafinwr.supabase.co/storage/v1/object/public/fotos-productos/90334.webp"
+        "img": "https://xxlgsipmocwizhafinwr.supabase.co/storage/v1/object/public/fotos-productos/90334.webp",
+        "extra": [
+          {
+            "b": "basicos",
+            "cat": "Color y arte"
+          }
+        ]
       },
       {
         "id": "v2_90465",
@@ -7134,7 +7221,13 @@
         "destacado": false,
         "sintacc": false,
         "v2": true,
-        "img": ""
+        "img": "",
+        "extra": [
+          {
+            "b": "basicos",
+            "cat": "Cuadernos y hojas"
+          }
+        ]
       },
       {
         "id": "v2_1721DES",
@@ -7166,7 +7259,13 @@
         "destacado": false,
         "sintacc": false,
         "v2": true,
-        "img": ""
+        "img": "",
+        "extra": [
+          {
+            "b": "basicos",
+            "cat": "Cuadernos y hojas"
+          }
+        ]
       },
       {
         "id": "v2_17115",
@@ -8446,7 +8545,13 @@
         "destacado": false,
         "sintacc": false,
         "v2": true,
-        "img": ""
+        "img": "",
+        "extra": [
+          {
+            "b": "basicos",
+            "cat": "Útiles y organización"
+          }
+        ]
       },
       {
         "id": "v2_90045",
@@ -10126,7 +10231,13 @@
         "destacado": false,
         "sintacc": false,
         "v2": true,
-        "img": ""
+        "img": "",
+        "extra": [
+          {
+            "b": "basicos",
+            "cat": "Cuadernos y hojas"
+          }
+        ]
       },
       {
         "id": "v2_60569",
@@ -10990,7 +11101,13 @@
         "destacado": false,
         "sintacc": false,
         "v2": true,
-        "img": "https://xxlgsipmocwizhafinwr.supabase.co/storage/v1/object/public/fotos-productos/10310.webp"
+        "img": "https://xxlgsipmocwizhafinwr.supabase.co/storage/v1/object/public/fotos-productos/10310.webp",
+        "extra": [
+          {
+            "b": "basicos",
+            "cat": "Escritura"
+          }
+        ]
       },
       {
         "id": "v2_10004",
@@ -14830,7 +14947,13 @@
         "destacado": false,
         "sintacc": false,
         "v2": true,
-        "img": "https://xxlgsipmocwizhafinwr.supabase.co/storage/v1/object/public/fotos-productos/80100.webp"
+        "img": "https://xxlgsipmocwizhafinwr.supabase.co/storage/v1/object/public/fotos-productos/80100.webp",
+        "extra": [
+          {
+            "b": "basicos",
+            "cat": "Papeles y goma eva"
+          }
+        ]
       },
       {
         "id": "v2_80871",
@@ -15054,7 +15177,13 @@
         "destacado": false,
         "sintacc": false,
         "v2": true,
-        "img": ""
+        "img": "",
+        "extra": [
+          {
+            "b": "basicos",
+            "cat": "Cintas adhesivas y embalaje"
+          }
+        ]
       },
       {
         "id": "v2_80104",
@@ -15086,7 +15215,13 @@
         "destacado": false,
         "sintacc": false,
         "v2": true,
-        "img": "https://xxlgsipmocwizhafinwr.supabase.co/storage/v1/object/public/fotos-productos/80105.webp"
+        "img": "https://xxlgsipmocwizhafinwr.supabase.co/storage/v1/object/public/fotos-productos/80105.webp",
+        "extra": [
+          {
+            "b": "basicos",
+            "cat": "Cintas adhesivas y embalaje"
+          }
+        ]
       },
       {
         "id": "v2_80106",
@@ -15358,7 +15493,13 @@
         "destacado": false,
         "sintacc": false,
         "v2": true,
-        "img": ""
+        "img": "",
+        "extra": [
+          {
+            "b": "basicos",
+            "cat": "Pegar y cortar"
+          }
+        ]
       },
       {
         "id": "v2_10038",
@@ -15454,7 +15595,13 @@
         "destacado": false,
         "sintacc": false,
         "v2": true,
-        "img": "https://xxlgsipmocwizhafinwr.supabase.co/storage/v1/object/public/fotos-productos/91901.webp"
+        "img": "https://xxlgsipmocwizhafinwr.supabase.co/storage/v1/object/public/fotos-productos/91901.webp",
+        "extra": [
+          {
+            "b": "basicos",
+            "cat": "Útiles y organización"
+          }
+        ]
       },
       {
         "id": "v2_91902",
@@ -18222,7 +18369,13 @@
         "destacado": false,
         "sintacc": false,
         "v2": true,
-        "img": ""
+        "img": "",
+        "extra": [
+          {
+            "b": "basicos",
+            "cat": "Escritura"
+          }
+        ]
       },
       {
         "id": "v2_11409",
@@ -18286,7 +18439,13 @@
         "destacado": false,
         "sintacc": false,
         "v2": true,
-        "img": ""
+        "img": "",
+        "extra": [
+          {
+            "b": "basicos",
+            "cat": "Escritura"
+          }
+        ]
       },
       {
         "id": "v2_90404",
@@ -18366,7 +18525,13 @@
         "destacado": false,
         "sintacc": false,
         "v2": true,
-        "img": "https://xxlgsipmocwizhafinwr.supabase.co/storage/v1/object/public/fotos-productos/81225.webp"
+        "img": "https://xxlgsipmocwizhafinwr.supabase.co/storage/v1/object/public/fotos-productos/81225.webp",
+        "extra": [
+          {
+            "b": "basicos",
+            "cat": "Papeles y goma eva"
+          }
+        ]
       },
       {
         "id": "v2_81226",
@@ -18382,7 +18547,13 @@
         "destacado": false,
         "sintacc": false,
         "v2": true,
-        "img": ""
+        "img": "",
+        "extra": [
+          {
+            "b": "basicos",
+            "cat": "Papeles y goma eva"
+          }
+        ]
       },
       {
         "id": "v2_82491",
@@ -19230,7 +19401,13 @@
         "destacado": false,
         "sintacc": false,
         "v2": true,
-        "img": ""
+        "img": "",
+        "extra": [
+          {
+            "b": "basicos",
+            "cat": "Cuadernos y hojas"
+          }
+        ]
       },
       {
         "id": "v2_11048",
@@ -19262,7 +19439,13 @@
         "destacado": false,
         "sintacc": false,
         "v2": true,
-        "img": ""
+        "img": "",
+        "extra": [
+          {
+            "b": "basicos",
+            "cat": "Cuadernos y hojas"
+          }
+        ]
       },
       {
         "id": "v2_11050",
@@ -19662,7 +19845,13 @@
         "destacado": false,
         "sintacc": false,
         "v2": true,
-        "img": "https://xxlgsipmocwizhafinwr.supabase.co/storage/v1/object/public/fotos-productos/90012.webp"
+        "img": "https://xxlgsipmocwizhafinwr.supabase.co/storage/v1/object/public/fotos-productos/90012.webp",
+        "extra": [
+          {
+            "b": "basicos",
+            "cat": "Útiles y organización"
+          }
+        ]
       },
       {
         "id": "v2_90013",
@@ -19854,7 +20043,13 @@
         "destacado": false,
         "sintacc": false,
         "v2": true,
-        "img": "https://xxlgsipmocwizhafinwr.supabase.co/storage/v1/object/public/fotos-productos/90480.webp"
+        "img": "https://xxlgsipmocwizhafinwr.supabase.co/storage/v1/object/public/fotos-productos/90480.webp",
+        "extra": [
+          {
+            "b": "basicos",
+            "cat": "Escritura"
+          }
+        ]
       },
       {
         "id": "v2_90481",
@@ -19918,7 +20113,13 @@
         "destacado": false,
         "sintacc": false,
         "v2": true,
-        "img": "https://xxlgsipmocwizhafinwr.supabase.co/storage/v1/object/public/fotos-productos/90482.webp"
+        "img": "https://xxlgsipmocwizhafinwr.supabase.co/storage/v1/object/public/fotos-productos/90482.webp",
+        "extra": [
+          {
+            "b": "basicos",
+            "cat": "Color y arte"
+          }
+        ]
       },
       {
         "id": "v2_90483",
@@ -19950,7 +20151,13 @@
         "destacado": false,
         "sintacc": false,
         "v2": true,
-        "img": "https://xxlgsipmocwizhafinwr.supabase.co/storage/v1/object/public/fotos-productos/90485.webp"
+        "img": "https://xxlgsipmocwizhafinwr.supabase.co/storage/v1/object/public/fotos-productos/90485.webp",
+        "extra": [
+          {
+            "b": "basicos",
+            "cat": "Color y arte"
+          }
+        ]
       },
       {
         "id": "v2_90488",
@@ -20830,7 +21037,13 @@
         "destacado": false,
         "sintacc": false,
         "v2": true,
-        "img": ""
+        "img": "",
+        "extra": [
+          {
+            "b": "basicos",
+            "cat": "Papeles y goma eva"
+          }
+        ]
       },
       {
         "id": "v2_90869",
@@ -20974,7 +21187,13 @@
         "destacado": false,
         "sintacc": false,
         "v2": true,
-        "img": "https://xxlgsipmocwizhafinwr.supabase.co/storage/v1/object/public/fotos-productos/90010.webp"
+        "img": "https://xxlgsipmocwizhafinwr.supabase.co/storage/v1/object/public/fotos-productos/90010.webp",
+        "extra": [
+          {
+            "b": "basicos",
+            "cat": "Marcadores y pizarra"
+          }
+        ]
       },
       {
         "id": "v2_93024",
@@ -20990,7 +21209,13 @@
         "destacado": false,
         "sintacc": false,
         "v2": true,
-        "img": "https://xxlgsipmocwizhafinwr.supabase.co/storage/v1/object/public/fotos-productos/93024.webp"
+        "img": "https://xxlgsipmocwizhafinwr.supabase.co/storage/v1/object/public/fotos-productos/93024.webp",
+        "extra": [
+          {
+            "b": "basicos",
+            "cat": "Marcadores y pizarra"
+          }
+        ]
       },
       {
         "id": "v2_90011",
@@ -21086,7 +21311,13 @@
         "destacado": false,
         "sintacc": false,
         "v2": true,
-        "img": "https://xxlgsipmocwizhafinwr.supabase.co/storage/v1/object/public/fotos-productos/85534.webp"
+        "img": "https://xxlgsipmocwizhafinwr.supabase.co/storage/v1/object/public/fotos-productos/85534.webp",
+        "extra": [
+          {
+            "b": "basicos",
+            "cat": "Marcadores y pizarra"
+          }
+        ]
       },
       {
         "id": "v2_85535",
@@ -21870,7 +22101,13 @@
         "destacado": false,
         "sintacc": false,
         "v2": true,
-        "img": "https://xxlgsipmocwizhafinwr.supabase.co/storage/v1/object/public/fotos-productos/90191.webp"
+        "img": "https://xxlgsipmocwizhafinwr.supabase.co/storage/v1/object/public/fotos-productos/90191.webp",
+        "extra": [
+          {
+            "b": "basicos",
+            "cat": "Color y arte"
+          }
+        ]
       },
       {
         "id": "v2_11009",
@@ -22814,7 +23051,13 @@
         "destacado": false,
         "sintacc": false,
         "v2": true,
-        "img": "https://xxlgsipmocwizhafinwr.supabase.co/storage/v1/object/public/fotos-productos/90575.webp"
+        "img": "https://xxlgsipmocwizhafinwr.supabase.co/storage/v1/object/public/fotos-productos/90575.webp",
+        "extra": [
+          {
+            "b": "basicos",
+            "cat": "Papeles y goma eva"
+          }
+        ]
       },
       {
         "id": "v2_90576",
@@ -25166,7 +25409,13 @@
         "destacado": false,
         "sintacc": false,
         "v2": true,
-        "img": "https://xxlgsipmocwizhafinwr.supabase.co/storage/v1/object/public/fotos-productos/90615.webp"
+        "img": "https://xxlgsipmocwizhafinwr.supabase.co/storage/v1/object/public/fotos-productos/90615.webp",
+        "extra": [
+          {
+            "b": "basicos",
+            "cat": "Color y arte"
+          }
+        ]
       },
       {
         "id": "v2_90616",
@@ -25214,7 +25463,13 @@
         "destacado": false,
         "sintacc": false,
         "v2": true,
-        "img": "https://xxlgsipmocwizhafinwr.supabase.co/storage/v1/object/public/fotos-productos/90618.webp"
+        "img": "https://xxlgsipmocwizhafinwr.supabase.co/storage/v1/object/public/fotos-productos/90618.webp",
+        "extra": [
+          {
+            "b": "basicos",
+            "cat": "Color y arte"
+          }
+        ]
       },
       {
         "id": "v2_90619",
@@ -26078,7 +26333,13 @@
         "destacado": false,
         "sintacc": false,
         "v2": true,
-        "img": "https://xxlgsipmocwizhafinwr.supabase.co/storage/v1/object/public/fotos-productos/90106.webp"
+        "img": "https://xxlgsipmocwizhafinwr.supabase.co/storage/v1/object/public/fotos-productos/90106.webp",
+        "extra": [
+          {
+            "b": "basicos",
+            "cat": "Color y arte"
+          }
+        ]
       },
       {
         "id": "v2_90107",
@@ -26542,7 +26803,13 @@
         "destacado": false,
         "sintacc": false,
         "v2": true,
-        "img": "https://xxlgsipmocwizhafinwr.supabase.co/storage/v1/object/public/fotos-productos/90660.webp"
+        "img": "https://xxlgsipmocwizhafinwr.supabase.co/storage/v1/object/public/fotos-productos/90660.webp",
+        "extra": [
+          {
+            "b": "basicos",
+            "cat": "Útiles y organización"
+          }
+        ]
       },
       {
         "id": "v2_90661",
@@ -26558,7 +26825,13 @@
         "destacado": false,
         "sintacc": false,
         "v2": true,
-        "img": ""
+        "img": "",
+        "extra": [
+          {
+            "b": "basicos",
+            "cat": "Útiles y organización"
+          }
+        ]
       },
       {
         "id": "v2_90662",
@@ -26638,7 +26911,13 @@
         "destacado": false,
         "sintacc": false,
         "v2": true,
-        "img": "https://xxlgsipmocwizhafinwr.supabase.co/storage/v1/object/public/fotos-productos/90072.webp"
+        "img": "https://xxlgsipmocwizhafinwr.supabase.co/storage/v1/object/public/fotos-productos/90072.webp",
+        "extra": [
+          {
+            "b": "basicos",
+            "cat": "Correctores y resaltadores"
+          }
+        ]
       },
       {
         "id": "v2_85007",
@@ -26862,7 +27141,13 @@
         "destacado": false,
         "sintacc": false,
         "v2": true,
-        "img": "https://xxlgsipmocwizhafinwr.supabase.co/storage/v1/object/public/fotos-productos/90692.webp"
+        "img": "https://xxlgsipmocwizhafinwr.supabase.co/storage/v1/object/public/fotos-productos/90692.webp",
+        "extra": [
+          {
+            "b": "basicos",
+            "cat": "Escritura"
+          }
+        ]
       },
       {
         "id": "v2_90693",
@@ -27038,7 +27323,13 @@
         "destacado": false,
         "sintacc": false,
         "v2": true,
-        "img": "https://xxlgsipmocwizhafinwr.supabase.co/storage/v1/object/public/fotos-productos/91030.webp"
+        "img": "https://xxlgsipmocwizhafinwr.supabase.co/storage/v1/object/public/fotos-productos/91030.webp",
+        "extra": [
+          {
+            "b": "basicos",
+            "cat": "Pegar y cortar"
+          }
+        ]
       },
       {
         "id": "v2_91100",
@@ -28382,7 +28673,13 @@
         "destacado": false,
         "sintacc": false,
         "v2": true,
-        "img": "https://xxlgsipmocwizhafinwr.supabase.co/storage/v1/object/public/fotos-productos/80620.webp"
+        "img": "https://xxlgsipmocwizhafinwr.supabase.co/storage/v1/object/public/fotos-productos/80620.webp",
+        "extra": [
+          {
+            "b": "basicos",
+            "cat": "Color y arte"
+          }
+        ]
       },
       {
         "id": "v2_80621",
@@ -28430,7 +28727,13 @@
         "destacado": false,
         "sintacc": false,
         "v2": true,
-        "img": ""
+        "img": "",
+        "extra": [
+          {
+            "b": "basicos",
+            "cat": "Color y arte"
+          }
+        ]
       },
       {
         "id": "v2_10642",
@@ -28510,7 +28813,13 @@
         "destacado": false,
         "sintacc": false,
         "v2": true,
-        "img": "https://xxlgsipmocwizhafinwr.supabase.co/storage/v1/object/public/fotos-productos/90139.webp"
+        "img": "https://xxlgsipmocwizhafinwr.supabase.co/storage/v1/object/public/fotos-productos/90139.webp",
+        "extra": [
+          {
+            "b": "basicos",
+            "cat": "Pegar y cortar"
+          }
+        ]
       },
       {
         "id": "v2_90140",
@@ -29007,6 +29316,608 @@
         "sintacc": false,
         "v2": true,
         "img": ""
+      },
+      {
+        "id": "valman_1791551255715",
+        "name": "Rollo térmico para POS 57mm",
+        "unit": 12.5,
+        "caja": 976,
+        "cat": "rollos térmicos",
+        "art": "900",
+        "present": "Caja x 80 u.",
+        "emoji": "📦",
+        "venta": 1,
+        "destacado": false,
+        "sintacc": false,
+        "activo": true
+      },
+      {
+        "id": "valman_1791551372808",
+        "name": "Rollo térmico para facturar 80mm",
+        "unit": 54.9,
+        "caja": 2196,
+        "cat": "rollos térmicos",
+        "art": "901",
+        "present": "Caja x 40 u.",
+        "emoji": "📦",
+        "venta": 1,
+        "destacado": false,
+        "sintacc": false,
+        "activo": true
+      },
+      {
+        "id": "valman_1791551475309",
+        "name": "Papel fotocopia Eclipse 75gr A4",
+        "unit": 215,
+        "caja": 1075,
+        "cat": "Papeleria",
+        "art": "910",
+        "present": "Caja x 5 u.",
+        "emoji": "📦",
+        "venta": 1,
+        "destacado": false,
+        "sintacc": false,
+        "activo": true
+      },
+      {
+        "id": "valman_1793636889214",
+        "name": "Boligrafos BIC X 50 u,",
+        "unit": 19.6,
+        "caja": 980,
+        "cat": "biromes",
+        "art": "P017",
+        "present": "Caja x 50u",
+        "emoji": "📦",
+        "venta": 2,
+        "destacado": false,
+        "sintacc": false,
+        "activo": false
+      },
+      {
+        "id": "mapa_bp1_12",
+        "name": "Pilot Bolígrafo BP-1 trazo medio 1.0 mm (3 colores)",
+        "cat": "Bolígrafos",
+        "present": "Caja x 12 u.",
+        "art": "BP1/12",
+        "unit": 189.93,
+        "caja": 189.93,
+        "emoji": "✏️",
+        "venta": 0,
+        "destacado": false,
+        "sintacc": false,
+        "activo": true,
+        "v2": true,
+        "extra": [
+          {
+            "b": "basicos",
+            "cat": "Escritura"
+          }
+        ]
+      },
+      {
+        "id": "mapa_bp1rt_12",
+        "name": "Pilot Bolígrafo BP-1 retráctil trazo medio",
+        "cat": "Bolígrafos",
+        "present": "Caja x 12 u.",
+        "art": "BP1RT/12",
+        "unit": 264.25,
+        "caja": 264.25,
+        "emoji": "✏️",
+        "venta": 0,
+        "destacado": false,
+        "sintacc": false,
+        "activo": true,
+        "v2": true,
+        "extra": [
+          {
+            "b": "basicos",
+            "cat": "Escritura"
+          }
+        ]
+      },
+      {
+        "id": "mapa_bpt_p_12",
+        "name": "Pilot Bolígrafo cuerpo transparente trazo medio",
+        "cat": "Bolígrafos",
+        "present": "Caja x 12 u.",
+        "art": "BPT-P/12",
+        "unit": 146.99,
+        "caja": 146.99,
+        "emoji": "✏️",
+        "venta": 0,
+        "destacado": false,
+        "sintacc": false,
+        "activo": true,
+        "v2": true,
+        "extra": [
+          {
+            "b": "basicos",
+            "cat": "Escritura"
+          }
+        ]
+      },
+      {
+        "id": "mapa_bpsgg",
+        "name": "Pilot Bolígrafo Supergrip G 1.0 mm",
+        "cat": "Bolígrafos",
+        "present": "por unidad",
+        "art": "BPSGG",
+        "unit": 46.79,
+        "caja": 46.79,
+        "emoji": "✏️",
+        "venta": 1,
+        "destacado": false,
+        "sintacc": false,
+        "activo": true,
+        "v2": true,
+        "extra": [
+          {
+            "b": "basicos",
+            "cat": "Escritura"
+          }
+        ]
+      },
+      {
+        "id": "mapa_bl_fr7",
+        "name": "Pilot Frixion 0.7 mm tinta borrable (8 colores)",
+        "cat": "Bolígrafos",
+        "present": "por unidad",
+        "art": "BL-FR7",
+        "unit": 122.49,
+        "caja": 122.49,
+        "emoji": "✏️",
+        "venta": 1,
+        "destacado": false,
+        "sintacc": false,
+        "activo": true,
+        "v2": true,
+        "extra": [
+          {
+            "b": "basicos",
+            "cat": "Escritura"
+          }
+        ]
+      },
+      {
+        "id": "mapa_v5",
+        "name": "Pilot V5 tinta líquida 0.5 mm",
+        "cat": "Bolígrafos",
+        "present": "por unidad",
+        "art": "V5",
+        "unit": 126.62,
+        "caja": 126.62,
+        "emoji": "✏️",
+        "venta": 1,
+        "destacado": false,
+        "sintacc": false,
+        "activo": true,
+        "v2": true,
+        "extra": [
+          {
+            "b": "basicos",
+            "cat": "Escritura"
+          }
+        ]
+      },
+      {
+        "id": "mapa_por125",
+        "name": "Pilot Portaminas H-125 Progrex 0.5 mm",
+        "cat": "Portaminas Y Minas",
+        "present": "por unidad",
+        "art": "POR125",
+        "unit": 79.83,
+        "caja": 79.83,
+        "emoji": "✏️",
+        "venta": 1,
+        "destacado": false,
+        "sintacc": false,
+        "activo": true,
+        "v2": true,
+        "extra": [
+          {
+            "b": "basicos",
+            "cat": "Escritura"
+          }
+        ]
+      },
+      {
+        "id": "mapa_lap120",
+        "name": "Staedtler Noris lápiz grafito (2H a B)",
+        "cat": "Lápices",
+        "present": "por unidad",
+        "art": "LAP120",
+        "unit": 37.16,
+        "caja": 37.16,
+        "emoji": "✏️",
+        "venta": 1,
+        "destacado": false,
+        "sintacc": false,
+        "activo": true,
+        "v2": true,
+        "extra": [
+          {
+            "b": "basicos",
+            "cat": "Escritura"
+          }
+        ]
+      },
+      {
+        "id": "mapa_526b30_30",
+        "name": "Staedtler Rasoplast goma de borrar 40x18 mm",
+        "cat": "Goma De Borrar",
+        "present": "Caja x 30 u.",
+        "art": "526B30/30",
+        "unit": 949.66,
+        "caja": 949.66,
+        "emoji": "✏️",
+        "venta": 0,
+        "destacado": false,
+        "sintacc": false,
+        "activo": true,
+        "v2": true,
+        "extra": [
+          {
+            "b": "basicos",
+            "cat": "Escritura"
+          }
+        ]
+      },
+      {
+        "id": "mapa_970972_24",
+        "name": "Keyroad Sacapuntas Star con depósito",
+        "cat": "Sacapuntas",
+        "present": "Exhibidor x 24 u.",
+        "art": "970972/24",
+        "unit": 528.5,
+        "caja": 528.5,
+        "emoji": "✏️",
+        "venta": 0,
+        "destacado": false,
+        "sintacc": false,
+        "activo": true,
+        "v2": true,
+        "extra": [
+          {
+            "b": "basicos",
+            "cat": "Escritura"
+          }
+        ]
+      },
+      {
+        "id": "mapa_sw_fl_s6",
+        "name": "Pilot Frixion resaltador borrable, colores clásicos",
+        "cat": "Resaltadores",
+        "present": "Estuche x 6 u.",
+        "art": "SW-FL-S6",
+        "unit": 330.31,
+        "caja": 330.31,
+        "emoji": "✏️",
+        "venta": 0,
+        "destacado": false,
+        "sintacc": false,
+        "activo": true,
+        "v2": true,
+        "extra": [
+          {
+            "b": "basicos",
+            "cat": "Correctores y resaltadores"
+          }
+        ]
+      },
+      {
+        "id": "mapa_mar364",
+        "name": "Staedtler Textsurfer 364 resaltador fluo (8 colores)",
+        "cat": "Resaltadores",
+        "present": "por unidad",
+        "art": "MAR364",
+        "unit": 81.2,
+        "caja": 81.2,
+        "emoji": "✏️",
+        "venta": 1,
+        "destacado": false,
+        "sintacc": false,
+        "activo": true,
+        "v2": true,
+        "extra": [
+          {
+            "b": "basicos",
+            "cat": "Correctores y resaltadores"
+          }
+        ]
+      },
+      {
+        "id": "mapa_e_7410",
+        "name": "Edding Cinta correctora 4.2 mm x 10 m",
+        "cat": "Correctores",
+        "present": "por unidad",
+        "art": "E-7410",
+        "unit": 103.22,
+        "caja": 103.22,
+        "emoji": "✏️",
+        "venta": 1,
+        "destacado": false,
+        "sintacc": false,
+        "activo": true,
+        "v2": true,
+        "extra": [
+          {
+            "b": "basicos",
+            "cat": "Correctores y resaltadores"
+          }
+        ]
+      },
+      {
+        "id": "mapa_marma",
+        "name": "Pilot Marcador para pizarra recargable",
+        "cat": "Marcadores",
+        "present": "por unidad",
+        "art": "MARMA",
+        "unit": 90.84,
+        "caja": 90.84,
+        "emoji": "✏️",
+        "venta": 1,
+        "destacado": false,
+        "sintacc": false,
+        "activo": true,
+        "v2": true,
+        "extra": [
+          {
+            "b": "basicos",
+            "cat": "Marcadores y pizarra"
+          }
+        ]
+      },
+      {
+        "id": "mapa_mar300",
+        "name": "Edding Marcador permanente punta redonda 1.5-3 mm",
+        "cat": "Marcadores",
+        "present": "por unidad",
+        "art": "MAR300",
+        "unit": 72.94,
+        "caja": 72.94,
+        "emoji": "✏️",
+        "venta": 1,
+        "destacado": false,
+        "sintacc": false,
+        "activo": true,
+        "v2": true,
+        "extra": [
+          {
+            "b": "basicos",
+            "cat": "Marcadores y pizarra"
+          }
+        ]
+      },
+      {
+        "id": "mapa_mar360",
+        "name": "Edding Marcador para pizarra punta redonda 1.5-3 mm",
+        "cat": "Marcadores",
+        "present": "por unidad",
+        "art": "MAR360",
+        "unit": 74.32,
+        "caja": 74.32,
+        "emoji": "✏️",
+        "venta": 1,
+        "destacado": false,
+        "sintacc": false,
+        "activo": true,
+        "v2": true,
+        "extra": [
+          {
+            "b": "basicos",
+            "cat": "Marcadores y pizarra"
+          }
+        ]
+      },
+      {
+        "id": "mapa_mar55",
+        "name": "Edding Fineliner escritura y dibujo 0.3 mm",
+        "cat": "Marcadores",
+        "present": "por unidad",
+        "art": "MAR55",
+        "unit": 71.57,
+        "caja": 71.57,
+        "emoji": "✏️",
+        "venta": 1,
+        "destacado": false,
+        "sintacc": false,
+        "activo": true,
+        "v2": true,
+        "extra": [
+          {
+            "b": "basicos",
+            "cat": "Marcadores y pizarra"
+          }
+        ]
+      },
+      {
+        "id": "mapa_143c12",
+        "name": "Staedtler Lápices de colores x12 con sacapuntas",
+        "cat": "Lápices De Colores",
+        "present": "por unidad",
+        "art": "143C12",
+        "unit": 130.75,
+        "caja": 130.75,
+        "emoji": "✏️",
+        "venta": 1,
+        "destacado": false,
+        "sintacc": false,
+        "activo": true,
+        "v2": true,
+        "extra": [
+          {
+            "b": "basicos",
+            "cat": "Color y arte"
+          }
+        ]
+      },
+      {
+        "id": "mapa_143c24",
+        "name": "Staedtler Lápices de colores x24 con sacapuntas",
+        "cat": "Lápices De Colores",
+        "present": "por unidad",
+        "art": "143C24",
+        "unit": 261.5,
+        "caja": 261.5,
+        "emoji": "✏️",
+        "venta": 1,
+        "destacado": false,
+        "sintacc": false,
+        "activo": true,
+        "v2": true,
+        "extra": [
+          {
+            "b": "basicos",
+            "cat": "Color y arte"
+          }
+        ]
+      },
+      {
+        "id": "mapa_972397",
+        "name": "Keyroad Lápices de colores x12 hexagonales",
+        "cat": "Lápices De Colores",
+        "present": "por unidad",
+        "art": "972397",
+        "unit": 67.44,
+        "caja": 67.44,
+        "emoji": "✏️",
+        "venta": 1,
+        "destacado": false,
+        "sintacc": false,
+        "activo": true,
+        "v2": true,
+        "extra": [
+          {
+            "b": "basicos",
+            "cat": "Color y arte"
+          }
+        ]
+      },
+      {
+        "id": "mapa_gom8",
+        "name": "Kores Barra adhesiva 8 g",
+        "cat": "Barras Adhesivas",
+        "present": "por unidad",
+        "art": "GOM8",
+        "unit": 36.47,
+        "caja": 36.47,
+        "emoji": "✏️",
+        "venta": 1,
+        "destacado": false,
+        "sintacc": false,
+        "activo": true,
+        "v2": true,
+        "extra": [
+          {
+            "b": "basicos",
+            "cat": "Pegar y cortar"
+          }
+        ]
+      },
+      {
+        "id": "mapa_gom20",
+        "name": "Kores Barra adhesiva 20 g",
+        "cat": "Barras Adhesivas",
+        "present": "por unidad",
+        "art": "GOM20",
+        "unit": 81.2,
+        "caja": 81.2,
+        "emoji": "✏️",
+        "venta": 1,
+        "destacado": false,
+        "sintacc": false,
+        "activo": true,
+        "v2": true,
+        "extra": [
+          {
+            "b": "basicos",
+            "cat": "Pegar y cortar"
+          }
+        ]
+      },
+      {
+        "id": "mapa_gom9k_30",
+        "name": "Keyroad Barra adhesiva 9 g",
+        "cat": "Barras Adhesivas",
+        "present": "Exhibidor x 30 u.",
+        "art": "GOM9K/30",
+        "unit": 591.81,
+        "caja": 591.81,
+        "emoji": "✏️",
+        "venta": 0,
+        "destacado": false,
+        "sintacc": false,
+        "activo": true,
+        "v2": true,
+        "extra": [
+          {
+            "b": "basicos",
+            "cat": "Pegar y cortar"
+          }
+        ]
+      },
+      {
+        "id": "mapa_jun30_24",
+        "name": "Junior Cola vinílica blanca 30 g",
+        "cat": "Cola/Goma De Pegar",
+        "present": "Exhibidor x 24 u.",
+        "art": "JUN30/24",
+        "unit": 396.38,
+        "caja": 396.38,
+        "emoji": "✏️",
+        "venta": 0,
+        "destacado": false,
+        "sintacc": false,
+        "activo": true,
+        "v2": true,
+        "extra": [
+          {
+            "b": "basicos",
+            "cat": "Pegar y cortar"
+          }
+        ]
+      },
+      {
+        "id": "mapa_jun60_24",
+        "name": "Junior Cola vinílica blanca 60 g",
+        "cat": "Cola/Goma De Pegar",
+        "present": "Exhibidor x 24 u.",
+        "art": "JUN60/24",
+        "unit": 525.75,
+        "caja": 525.75,
+        "emoji": "✏️",
+        "venta": 0,
+        "destacado": false,
+        "sintacc": false,
+        "activo": true,
+        "v2": true,
+        "extra": [
+          {
+            "b": "basicos",
+            "cat": "Pegar y cortar"
+          }
+        ]
+      },
+      {
+        "id": "mapa_sil30_24",
+        "name": "IBI Craft Silicona líquida 30 ml",
+        "cat": "Siliconas",
+        "present": "Exhibidor x 24 u.",
+        "art": "SIL30/24",
+        "unit": 660.63,
+        "caja": 660.63,
+        "emoji": "✏️",
+        "venta": 0,
+        "destacado": false,
+        "sintacc": false,
+        "activo": true,
+        "v2": true,
+        "extra": [
+          {
+            "b": "basicos",
+            "cat": "Pegar y cortar"
+          }
+        ]
       }
     ],
     "barquilandia": [
@@ -29093,64 +30004,6 @@
         "destacado": false,
         "sintacc": false,
         "activo": true
-      }
-    ],
-    "valman": [
-      {
-        "id": "valman_1791551255715",
-        "name": "Rollo térmico para POS 57mm",
-        "unit": 12.5,
-        "caja": 976,
-        "cat": "rollos térmicos",
-        "art": "900",
-        "present": "Caja x 80 u.",
-        "emoji": "📦",
-        "venta": 1,
-        "destacado": false,
-        "sintacc": false,
-        "activo": true
-      },
-      {
-        "id": "valman_1791551372808",
-        "name": "Rollo térmico para facturar 80mm",
-        "unit": 54.9,
-        "caja": 2196,
-        "cat": "rollos térmicos",
-        "art": "901",
-        "present": "Caja x 40 u.",
-        "emoji": "📦",
-        "venta": 1,
-        "destacado": false,
-        "sintacc": false,
-        "activo": true
-      },
-      {
-        "id": "valman_1791551475309",
-        "name": "Papel fotocopia Eclipse 75gr A4",
-        "unit": 215,
-        "caja": 1075,
-        "cat": "Papeleria",
-        "art": "910",
-        "present": "Caja x 5 u.",
-        "emoji": "📦",
-        "venta": 1,
-        "destacado": false,
-        "sintacc": false,
-        "activo": true
-      },
-      {
-        "id": "valman_1793636889214",
-        "name": "Boligrafos BIC X 50 u,",
-        "unit": 19.6,
-        "caja": 980,
-        "cat": "biromes",
-        "art": "P017",
-        "present": "Caja x 50u",
-        "emoji": "📦",
-        "venta": 2,
-        "destacado": false,
-        "sintacc": false,
-        "activo": false
       }
     ],
     "budinespanettonesturrones": [
@@ -40564,6 +41417,7 @@
         "destacado": false,
         "sintacc": false
       }
-    ]
+    ],
+    "basicos": []
   }
 }
