@@ -357,7 +357,7 @@ body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--ink);m
 .lb-btn:hover{background:rgba(255,255,255,.3)}
 .lb-hint{position:absolute;top:16px;left:50%;transform:translateX(-50%);color:#fff;font-size:11px;background:rgba(0,0,0,.5);padding:6px 14px;border-radius:20px;z-index:2;opacity:.85;letter-spacing:.05em;text-transform:uppercase;font-weight:500}
 
-.prod-art{font-size:10px;color:var(--light);letter-spacing:.06em;text-transform:uppercase}
+.prod-art{font-size:14px;font-weight:700;color:var(--ink);letter-spacing:.04em;text-transform:uppercase}
 .prod-name{font-family:'Playfair Display',serif;font-size:13px;font-weight:700;line-height:1.3;color:var(--ink)}
 .prod-present{font-size:11px;color:var(--mid)}
 .prices-row{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:2px 0}
@@ -399,7 +399,7 @@ body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--ink);m
 .prod-row.flash{border-color:var(--red);box-shadow:0 0 0 3px rgba(192,42,42,.18);animation:flashPulse 1.6s ease-out}
 .pr-info{flex:1 1 170px;min-width:0}
 .pr-name{font-family:'Playfair Display',serif;font-size:13px;font-weight:700;line-height:1.3;color:var(--ink)}
-.pr-sub{font-size:10px;color:var(--light);letter-spacing:.04em;margin-top:2px}
+.pr-sub{font-size:13px;font-weight:600;color:var(--mid);letter-spacing:.03em;margin-top:2px}
 .pr-price{text-align:right;min-width:92px}
 .pr-pu{font-size:16px;font-weight:500;color:var(--ink);white-space:nowrap}
 .pr-pu em{font-size:10px;font-style:normal;color:var(--light)}
@@ -596,7 +596,7 @@ body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--ink);m
   .prod-grid.wide{grid-template-columns:repeat(2,1fr)}
   .prod-grid.wide .prod-icon{height:auto;aspect-ratio:4/3}
   .prod-grid.wide .prod-icon img{object-fit:cover;transform:scale(1.12)}
-  .prod-art{font-size:9px}
+  .prod-art{font-size:13px}
   .prod-name{font-size:12px;line-height:1.25}
   .prod-present{font-size:10px}
   .prices-row{gap:4px;margin:0}
@@ -1466,9 +1466,9 @@ function getFiltered(ps){
 }
 
 const isSinFoto=bid=>!!(getBrand(bid)||{}).sinfoto;
-const cardsFor=bid=>bid==='basicos'?renderCardsBasicos:(isSinFoto(bid)?renderCardsLista:renderCards);
+const cardsFor=bid=>isSinFoto(bid)?renderCardsLista:renderCards;
 const WIDE_BRANDS=['bebes','peluches'];
-const gridCls=bid=>bid==='basicos'?'prod-grid bas':isSinFoto(bid)?'prod-grid lista':('prod-grid'+(WIDE_BRANDS.includes(bid)?' wide':''));
+const gridCls=bid=>isSinFoto(bid)?'prod-grid lista':('prod-grid'+(WIDE_BRANDS.includes(bid)?' wide':''));
 function gridHtml(list,bid){
   const fn=cardsFor(bid);
   if(brandManyCats(bid)){
