@@ -306,6 +306,9 @@ body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--ink);m
   overflow:hidden;
 }
 .prod-icon img{width:100%;height:100%;object-fit:contain;display:block;transform:scale(1.18);transform-origin:center;cursor:zoom-in}
+/* Foto recortada del catálogo de Papelería Marcas (se usa en Básicos cuando el artículo no tiene foto propia) */
+.prod-icon.crop{container-type:size}
+.marca-crop{width:min(100cqw,calc(100cqh * var(--a)));aspect-ratio:var(--a);background-repeat:no-repeat;background-color:#fff;cursor:zoom-in;border-radius:6px}
 /* Marcas con fotos apaisadas (Bebés, Peluches): tarjetas más anchas y foto más grande */
 .prod-grid.wide{grid-template-columns:repeat(auto-fill,minmax(270px,1fr))}
 .prod-grid.wide .prod-icon{height:auto;aspect-ratio:8/5}
@@ -1199,6 +1202,62 @@ function buildExtImg(){
   const local=new Set(all.filter(p=>!p.v2&&p.art).map(p=>String(p.art)));
   all.forEach(p=>{if(p.v2&&p.img&&p.art&&!local.has(String(p.art)))extImg[p.art]=p.img});
 }
+/* ===== Fotos de Papelería Marcas (Pilot, Staedtler, Omega, etc.) =====
+   Al cargar un artículo en Básicos con el código del catálogo de marcas, la foto se recorta
+   sola de la página del catálogo (repo pelsas-papeleria). Si el artículo tiene foto propia, se usa esa. */
+const MARCAS_SITE='https://pelsas-papeleria.pages.dev/';
+const MARCAS_RAW='https://raw.githubusercontent.com/fdovat-cell/pelsas-papeleria/main/';
+const MARCAS_FALLBACK=['pilot','staedtler','omega','keyroad','edding','kores','ibi','arte','varios'];
+const MARCAS_PAGE_RATIO=1416/1000; // alto/ancho de las páginas del catálogo
+let _marcasP=null;
+function loadMarcas(){
+  if(_marcasP)return _marcasP;
+  _marcasP=(async()=>{
+    const get=async path=>{
+      for(const base of [MARCAS_SITE,MARCAS_RAW]){
+        try{const r=await fetch(base+path);if(r.ok)return await r.json()}catch(e){}
+      }
+      return null;
+    };
+    const cats=await get('data/categories.json');
+    const keys=Array.isArray(cats)&&cats.length?cats.map(c=>c.key).filter(Boolean):MARCAS_FALLBACK;
+    const files=await Promise.all(keys.map(k=>get('data/'+k+'.json')));
+    const idx={},tokens=[];
+    files.forEach(j=>{
+      if(!j)return;
+      (j.paginas||[]).forEach(pg=>(pg.productos||[]).forEach(q=>{
+        const code=String(q.codigo||'').trim().toUpperCase();
+        if(!code||q.w==null||!pg.imagen)return;
+        const rec={img:MARCAS_SITE+pg.imagen,x:q.x,y:q.y,w:q.w,h:q.h};
+        if(!idx[code])idx[code]=rec;
+        code.split(/[\s,]+/).forEach(t=>{if(t&&t!==code)tokens.push([t,rec])});
+      }));
+    });
+    tokens.forEach(([t,rec])=>{if(!idx[t])idx[t]=rec}); // los códigos exactos tienen prioridad
+    return idx;
+  })();
+  return _marcasP;
+}
+async function marcaFoto(img){
+  const art=img.dataset.art||'';
+  img.onerror=null;img.onload=null;
+  let idx=null;
+  try{idx=await loadMarcas()}catch(e){}
+  const m=idx&&idx[String(art).trim().toUpperCase()];
+  if(!m){noPhoto(img);return}
+  const box=document.createElement('div');
+  box.className='marca-crop';
+  const a=(m.w*1)/(m.h*MARCAS_PAGE_RATIO);
+  box.style.setProperty('--a',a.toFixed(4));
+  box.style.backgroundImage=`url("${m.img}")`;
+  box.style.backgroundSize=(10000/m.w).toFixed(2)+'% auto';
+  const px=m.w>=100?0:m.x/(100-m.w)*100, py=m.h>=100?0:(m.y/(100-m.h))*100;
+  box.style.backgroundPosition=px.toFixed(2)+'% '+py.toFixed(2)+'%';
+  box.onclick=()=>openLBraw(m.img);
+  const wrap=img.parentElement;
+  if(wrap&&wrap.classList.contains('prod-icon'))wrap.classList.add('crop');
+  img.replaceWith(box);
+}
 function getProdImg(bid,art){
   if(extImg[art])return extImg[art];
   if(hasOwnPhoto.has(art))return`img/${art}.webp`;
@@ -1549,12 +1608,14 @@ function renderCards(filtered,bid){
     const isBaja=p.cat==='baja rotacion';
     const imgSrc=bid?getProdImg(bid,p.art):artImg(p.art);
     const genImg=bid&&brandGenImg[bid]?brandGenImg[bid]:'';
-    const onerrorFallback=genImg?`this.onerror=function(){noPhoto(this)};this.src='${genImg}'`:`noPhoto(this)`;
+    const artAttr=String(p.art).replace(/&/g,'&amp;').replace(/"/g,'&quot;');
+    const esBasicos=bid==='basicos';
+    const onerrorFallback=esBasicos?`marcaFoto(this)`:(genImg?`this.onerror=function(){noPhoto(this)};this.src='${genImg}'`:`noPhoto(this)`);
     const sinFotoV2=!!(p.v2&&!p.img);
     const precioMostrado=modo==='unit'?p.unit:p.caja;
     return`<div class="prod-card${isBaja?' baja-rot':''}" data-pid="${p.id}">
       ${isBaja?'<span class="baja-rot-tag">Consultar disponibilidad</span>':''}
-      <div class="prod-icon">${sinFotoV2?noPhotoHTML:`<img src="${imgSrc}" alt="${p.name}" loading="lazy" onclick="openLB('${p.art}')" onerror="${onerrorFallback}">`}</div>
+      <div class="prod-icon">${sinFotoV2?(esBasicos?`<img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="${p.name}" data-art="${artAttr}" onload="marcaFoto(this)">`:noPhotoHTML):`<img src="${imgSrc}" alt="${p.name}" loading="lazy" data-art="${artAttr}" onclick="openLB('${p.art}')" onerror="${onerrorFallback}">`}</div>
       <div class="prod-art">Art. ${p.art}</div>
       <div class="prod-name">${p.name}</div>
       <div class="prod-present">${p.present}</div>
