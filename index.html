@@ -936,6 +936,8 @@ async function initApp() {
   try {
     const data = await loadCatalogData();
     brands   = data.brands   || [];
+    /* Encendedores va en La Distribuidora (rubro alimentos), sin importar lo guardado en data.json */
+    brands.forEach(b=>{if(b.id==='encendedores')b.sid='alimentos'});
     products = data.products || {};
     // Artículos que aparecen en más de una categoría (p.extra = [{b:marca, cat:subcategoría}])
     Object.keys(products).forEach(bid=>{
