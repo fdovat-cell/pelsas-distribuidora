@@ -679,6 +679,7 @@ function renderContent() {
         <button class="toggle-inactive-btn${showInactive?' on':''}" onclick="toggleInactive()">
           ${showInactive ? 'Ocultar inactivos' : 'Ver inactivos'}
         </button>
+        ${currentBrand === 'basicos' ? '<button class="toggle-inactive-btn" onclick="buscarFotosBasicos()" title="Busca en el catálogo de marcas la foto de los artículos que todavía no tienen">🔎 Buscar fotos</button>' : ''}
         <button class="add-btn" onclick="openAddChoice()">+ Agregar</button>
       </div>
     </div>
@@ -730,7 +731,7 @@ function renderRow(p, bid) {
     ? p.extra.map(e => (data.brands.find(b => b.id === e.b) || {}).name).filter(Boolean).join(', ') : '';
   return `<tr class="${inactive}${isAlias ? ' alias-row' : ''}" id="row-${p.id}${isAlias ? '-' + bid : ''}"${isAlias ? '' : ` data-pid="${p.id}" ondragover="prodDragOver(event)" ondragleave="prodDragLeave(event)" ondrop="prodDrop(event)"`}>
     <td class="drag-cell">${isAlias ? '' : `<span class="grip" draggable="true" title="Arrastrá para cambiar el orden" ondragstart="prodDragStart(event,'${p.id}')" ondragend="prodDragEnd(event)">⋮⋮</span>`}</td>
-    ${brandSinFoto(bid) ? '' : (p.v2 && !p.img ? `<td><span style="font-size:24px">${p.emoji}</span></td>` : `<td><img class="prod-img" loading="lazy" src="${p.v2 ? escAttr(p.img) : 'img/' + p.art + '.webp'}" alt="" onerror="this.outerHTML='<span style=\\'font-size:24px\\'>${p.emoji}</span>'"></td>`)}
+    ${brandSinFoto(bid) ? '' : (p.foto && !p.img ? `<td>${fotoThumb(p.foto)}</td>` : p.v2 && !p.img ? `<td><span style="font-size:24px">${p.emoji}</span></td>` : `<td><img class="prod-img" loading="lazy" src="${p.v2 ? escAttr(p.img) : 'img/' + p.art + '.webp'}" alt="" onerror="this.outerHTML='<span style=\\'font-size:24px\\'>${p.emoji}</span>'"></td>`)}
     <td><div class="prod-name-cell">${isAlias ? `<span class="alias-tag" title="Mismo artículo cargado en ${escAttr(fromBrand)}">↪ ${escHtml(fromBrand)}</span>` : ''}${alsoIn ? `<span class="alias-tag" title="Este artículo también aparece en: ${escAttr(alsoIn)}">＋ también en ${escHtml(alsoIn)}</span>` : ''}${p.destacado?'<span title="Incluido en Modo Visita">🤝 </span>':''}${p.name}</div></td>
     <td><span class="prod-cat">${escHtml(p.cat||"—")}</span></td>
     <td><span class="art-badge">${p.art}</span></td>
@@ -1989,6 +1990,89 @@ function ordenarPorPrecio(bid) {
   arr.sort((a, b) => (rank(a) - rank(b)) || ((+a.unit || 0) - (+b.unit || 0)) || (idx.get(a) - idx.get(b)));
 }
 
+// ── Foto automática desde el catálogo de marcas (pelsas-papeleria) ─────────────
+// Al poner un artículo en Básicos, busca su código en el catálogo de Papelería Marcas
+// y guarda en el artículo (p.foto) la página y la zona. No se sube ningún archivo.
+const FOTO_RAW = 'https://raw.githubusercontent.com/fdovat-cell/pelsas-papeleria/main/';
+const FOTO_SITE = 'https://pelsas-papeleria.pages.dev/';
+const FOTO_RATIO = 1.416;
+const FOTO_KEYS = ['pilot','staedtler','omega','keyroad','edding','kores','ibi','arte','varios'];
+let _fotoIdx = null;
+function toastMsg(t, ms) {
+  let el = document.getElementById('toast-msg');
+  if (!el) {
+    el = document.createElement('div'); el.id = 'toast-msg';
+    el.style.cssText = 'position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#1a1a18;color:#fff;padding:11px 18px;border-radius:10px;font-size:13px;z-index:99999;max-width:90%;text-align:center;box-shadow:0 6px 24px rgba(0,0,0,.25)';
+    document.body.appendChild(el);
+  }
+  el.textContent = t; el.style.display = 'block';
+  clearTimeout(el._t); el._t = setTimeout(() => { el.style.display = 'none'; }, ms || 4500);
+}
+async function fotoIndice() {
+  if (_fotoIdx) return _fotoIdx;
+  const get = async path => {
+    try { const r = await fetch(FOTO_RAW + path + '?t=' + Date.now()); return r.ok ? await r.json() : null; } catch (e) { return null; }
+  };
+  const cats = await get('data/categories.json');
+  const keys = Array.isArray(cats) && cats.length ? cats.map(c => c.key).filter(Boolean) : FOTO_KEYS;
+  const files = await Promise.all(keys.map(k => get('data/' + k + '.json')));
+  const idx = {}, tokens = [];
+  files.forEach(j => {
+    if (!j) return;
+    (j.paginas || []).forEach(pg => (pg.productos || []).forEach(q => {
+      const code = String(q.codigo || '').trim().toUpperCase();
+      if (!code || q.w == null || !pg.imagen) return;
+      const rec = { p: pg.imagen, x: q.x, y: q.y, w: q.w, h: q.h };
+      if (!idx[code]) idx[code] = rec;
+      code.split(/[\s,]+/).forEach(t => { if (t && t !== code) tokens.push([t, rec]); });
+    }));
+  });
+  tokens.forEach(([t, rec]) => { if (!idx[t]) idx[t] = rec; });
+  if (!Object.keys(idx).length) throw new Error('sin catálogo');
+  _fotoIdx = idx;
+  return idx;
+}
+async function fotoBuscar(art) {
+  const idx = await fotoIndice();
+  const k = String(art || '').trim().toUpperCase();
+  if (!k) return null;
+  const m = idx[k] || idx[k.replace(/\/\d+$/, '')]; // BP1RT/12 (caja) usa la foto de BP1RT
+  if (!m || !(m.w >= 20) || !(m.h >= 8)) return null;
+  const r2 = n => Math.round(n * 100) / 100;
+  return { p: m.p, x: r2(m.x), y: r2(m.y), w: r2(m.w), h: r2(m.h) };
+}
+const fotoDeBasicos = p => (p.extra || []).some(e => e.b === 'basicos');
+// 1 = foto guardada · 0 = no está en el catálogo · 2 = ya tiene foto propia · -1 = no pude consultar el catálogo
+async function fotoAuto(p) {
+  if (!p || !p.art) return 0;
+  if (p.img || p.foto) return 2;
+  try {
+    const f = await fotoBuscar(p.art);
+    if (!f) return 0;
+    p.foto = f; markUnsaved();
+    return 1;
+  } catch (e) { return -1; }
+}
+async function buscarFotosBasicos() {
+  const lista = [];
+  Object.keys(data.products).forEach(bid => (data.products[bid] || []).forEach(p => { if (fotoDeBasicos(p) && !p.img && !p.foto) lista.push(p); }));
+  if (!lista.length) { toastMsg('Todos los artículos de Básicos ya tienen foto o ya se buscó.'); return; }
+  toastMsg('Buscando fotos de ' + lista.length + ' artículos…', 8000);
+  let ok = 0; const sin = [];
+  for (const p of lista) {
+    const r = await fotoAuto(p);
+    if (r === -1) { toastMsg('No pude consultar el catálogo de marcas. Probá de nuevo en un rato.', 6000); return; }
+    if (r === 1) ok++; else if (r === 0) sin.push(p.art);
+  }
+  renderContent();
+  toastMsg('📷 ' + ok + ' fotos encontradas' + (sin.length ? ' · sin foto en el catálogo: ' + sin.slice(0, 8).join(', ') + (sin.length > 8 ? '…' : '') : ''), 9000);
+}
+function fotoThumb(f) {
+  const r = f.h * FOTO_RATIO / f.w;
+  const px = f.w >= 100 ? 0 : f.x / (100 - f.w) * 100, py = f.h >= 100 ? 0 : f.y / (100 - f.h) * 100;
+  return '<div style="width:' + Math.min(44, Math.round(44 / r)) + 'px"><div style="padding-bottom:' + (r * 100).toFixed(2) + '%;background-color:#fff;background-repeat:no-repeat;background-image:url(' + FOTO_SITE + f.p + ');background-size:' + (10000 / f.w).toFixed(2) + '% auto;background-position:' + px.toFixed(2) + '% ' + py.toFixed(2) + '%;border-radius:4px"></div></div>';
+}
+
 function saveProduct() {
   const name = document.getElementById('f-name').value.trim();
   const unit = parseFloat(document.getElementById('f-unit').value);
@@ -2009,14 +2093,17 @@ function saveProduct() {
   }
 
   let bidTocada = currentBrand;
+  let prodRef = null;
   if (editingId) {
     // Editar existente
     for (const bid of Object.keys(data.products)) {
       const p = data.products[bid].find(x => x.id === editingId);
       if (p) {
+        if (p.art !== art) delete p.foto; // si cambió el código, la foto vieja ya no corresponde
         Object.assign(p, { name, unit, caja, cat, art, present, emoji, venta, destacado, sintacc });
         if (extra.length) p.extra = extra; else delete p.extra;
         bidTocada = bid;
+        prodRef = p;
         break;
       }
     }
@@ -2028,6 +2115,7 @@ function saveProduct() {
     const np = { id: newId, name, unit, caja, cat, art, present, emoji, venta, destacado, sintacc, activo: true };
     if (extra.length) np.extra = extra;
     data.products[currentBrand].push(np);
+    prodRef = np;
   }
 
   ordenarPorPrecio(bidTocada);
@@ -2035,6 +2123,14 @@ function saveProduct() {
   closeModal();
   renderContent();
   renderSidebar();
+  // Artículo en Básicos sin foto: buscarla sola en el catálogo de marcas
+  if (prodRef && (fotoDeBasicos(prodRef) || bidTocada === 'basicos')) {
+    fotoAuto(prodRef).then(r => {
+      if (r === 1) { renderContent(); toastMsg('📷 Foto encontrada para ' + prodRef.art); }
+      else if (r === 0) toastMsg('Sin foto en el catálogo de marcas para ' + prodRef.art + ' (queda el ícono)', 6000);
+      else if (r === -1) toastMsg('No pude consultar el catálogo de marcas. Usá "Buscar fotos" más tarde.', 6000);
+    });
+  }
 }
 
 // ── Modal de elección ────────────────────────────────────────────────────────

@@ -29379,10 +29379,10 @@
         "cat": "Bolígrafos",
         "present": "Caja x 12 u.",
         "art": "BP1/12",
-        "unit": 189.93,
-        "caja": 189.93,
+        "unit": 189.9,
+        "caja": 2270,
         "emoji": "✏️",
-        "venta": 0,
+        "venta": 2,
         "destacado": false,
         "sintacc": false,
         "activo": true,
@@ -29392,7 +29392,14 @@
             "b": "basicos",
             "cat": "Escritura"
           }
-        ]
+        ],
+        "foto": {
+          "p": "img/pages/pilot/pagina-045.webp",
+          "x": 2.11,
+          "y": 9.6,
+          "w": 56.41,
+          "h": 23.83
+        }
       },
       {
         "id": "mapa_bp1rt_12",
@@ -29401,9 +29408,9 @@
         "present": "Caja x 12 u.",
         "art": "BP1RT/12",
         "unit": 264.25,
-        "caja": 264.25,
+        "caja": 3171.0,
         "emoji": "✏️",
-        "venta": 0,
+        "venta": 2,
         "destacado": false,
         "sintacc": false,
         "activo": true,
@@ -29413,7 +29420,14 @@
             "b": "basicos",
             "cat": "Escritura"
           }
-        ]
+        ],
+        "foto": {
+          "p": "img/pages/pilot/pagina-045.webp",
+          "x": 2.89,
+          "y": 34.98,
+          "w": 50.31,
+          "h": 17.66
+        }
       },
       {
         "id": "mapa_bpt_p_12",
@@ -29422,9 +29436,9 @@
         "present": "Caja x 12 u.",
         "art": "BPT-P/12",
         "unit": 146.99,
-        "caja": 146.99,
+        "caja": 1763.88,
         "emoji": "✏️",
-        "venta": 0,
+        "venta": 2,
         "destacado": false,
         "sintacc": false,
         "activo": true,
@@ -29434,7 +29448,14 @@
             "b": "basicos",
             "cat": "Escritura"
           }
-        ]
+        ],
+        "foto": {
+          "p": "img/pages/pilot/pagina-046.webp",
+          "x": 1.17,
+          "y": 72.39,
+          "w": 46.41,
+          "h": 22.62
+        }
       },
       {
         "id": "mapa_bpsgg",
@@ -29476,7 +29497,14 @@
             "b": "basicos",
             "cat": "Escritura"
           }
-        ]
+        ],
+        "foto": {
+          "p": "img/pages/pilot/pagina-043.webp",
+          "x": 3.36,
+          "y": 11.48,
+          "w": 46.41,
+          "h": 32.66
+        }
       },
       {
         "id": "mapa_v5",
@@ -29497,7 +29525,14 @@
             "b": "basicos",
             "cat": "Escritura"
           }
-        ]
+        ],
+        "foto": {
+          "p": "img/pages/pilot/pagina-049.webp",
+          "x": 1.92,
+          "y": 12.33,
+          "w": 50.85,
+          "h": 40.53
+        }
       },
       {
         "id": "mapa_por125",
@@ -29518,7 +29553,14 @@
             "b": "basicos",
             "cat": "Escritura"
           }
-        ]
+        ],
+        "foto": {
+          "p": "img/pages/pilot/pagina-052.webp",
+          "x": 2.73,
+          "y": 13.41,
+          "w": 38.59,
+          "h": 26.83
+        }
       },
       {
         "id": "mapa_lap120",
@@ -29539,7 +29581,14 @@
             "b": "basicos",
             "cat": "Escritura"
           }
-        ]
+        ],
+        "foto": {
+          "p": "img/pages/staedtler/pagina-035.webp",
+          "x": 0.0,
+          "y": 8.0,
+          "w": 100.0,
+          "h": 19.52
+        }
       },
       {
         "id": "mapa_526b30_30",
@@ -29547,10 +29596,10 @@
         "cat": "Goma De Borrar",
         "present": "Caja x 30 u.",
         "art": "526B30/30",
-        "unit": 949.66,
+        "unit": 31.66,
         "caja": 949.66,
         "emoji": "✏️",
-        "venta": 0,
+        "venta": 2,
         "destacado": false,
         "sintacc": false,
         "activo": true,
@@ -29560,7 +29609,14 @@
             "b": "basicos",
             "cat": "Escritura"
           }
-        ]
+        ],
+        "foto": {
+          "p": "img/pages/staedtler/pagina-036.webp",
+          "x": 0.0,
+          "y": 8.0,
+          "w": 47.0,
+          "h": 22.77
+        }
       },
       {
         "id": "mapa_970972_24",
@@ -29571,7 +29627,7 @@
         "unit": 528.5,
         "caja": 528.5,
         "emoji": "✏️",
-        "venta": 0,
+        "venta": 2,
         "destacado": false,
         "sintacc": false,
         "activo": true,
@@ -29581,7 +29637,14 @@
             "b": "basicos",
             "cat": "Escritura"
           }
-        ]
+        ],
+        "foto": {
+          "p": "img/pages/keyroad/pagina-012.webp",
+          "x": 0.0,
+          "y": 25.99,
+          "w": 100.0,
+          "h": 29.24
+        }
       },
       {
         "id": "mapa_sw_fl_s6",
@@ -29592,7 +29655,7 @@
         "unit": 330.31,
         "caja": 330.31,
         "emoji": "✏️",
-        "venta": 0,
+        "venta": 2,
         "destacado": false,
         "sintacc": false,
         "activo": true,
@@ -29602,7 +29665,14 @@
             "b": "basicos",
             "cat": "Correctores y resaltadores"
           }
-        ]
+        ],
+        "foto": {
+          "p": "img/pages/pilot/pagina-044.webp",
+          "x": 55.47,
+          "y": 38.31,
+          "w": 43.61,
+          "h": 29.09
+        }
       },
       {
         "id": "mapa_mar364",
@@ -29623,7 +29693,14 @@
             "b": "basicos",
             "cat": "Correctores y resaltadores"
           }
-        ]
+        ],
+        "foto": {
+          "p": "img/pages/staedtler/pagina-034.webp",
+          "x": 0.0,
+          "y": 8.0,
+          "w": 100.0,
+          "h": 85.7
+        }
       },
       {
         "id": "mapa_e_7410",
@@ -29665,7 +29742,14 @@
             "b": "basicos",
             "cat": "Marcadores y pizarra"
           }
-        ]
+        ],
+        "foto": {
+          "p": "img/pages/pilot/pagina-059.webp",
+          "x": 5.23,
+          "y": 10.48,
+          "w": 38.12,
+          "h": 29.68
+        }
       },
       {
         "id": "mapa_mar300",
@@ -29686,7 +29770,14 @@
             "b": "basicos",
             "cat": "Marcadores y pizarra"
           }
-        ]
+        ],
+        "foto": {
+          "p": "img/pages/edding/pagina-062.webp",
+          "x": 0.0,
+          "y": 72.75,
+          "w": 100.0,
+          "h": 20.38
+        }
       },
       {
         "id": "mapa_mar360",
@@ -29707,7 +29798,14 @@
             "b": "basicos",
             "cat": "Marcadores y pizarra"
           }
-        ]
+        ],
+        "foto": {
+          "p": "img/pages/edding/pagina-061.webp",
+          "x": 0.0,
+          "y": 46.9,
+          "w": 100.0,
+          "h": 26.24
+        }
       },
       {
         "id": "mapa_mar55",
@@ -29728,7 +29826,14 @@
             "b": "basicos",
             "cat": "Marcadores y pizarra"
           }
-        ]
+        ],
+        "foto": {
+          "p": "img/pages/edding/pagina-061.webp",
+          "x": 0.0,
+          "y": 8.0,
+          "w": 100.0,
+          "h": 36.62
+        }
       },
       {
         "id": "mapa_143c12",
@@ -29791,7 +29896,14 @@
             "b": "basicos",
             "cat": "Color y arte"
           }
-        ]
+        ],
+        "foto": {
+          "p": "img/pages/keyroad/pagina-016.webp",
+          "x": 36.5,
+          "y": 77.33,
+          "w": 63.5,
+          "h": 22.67
+        }
       },
       {
         "id": "mapa_gom8",
@@ -29812,7 +29924,14 @@
             "b": "basicos",
             "cat": "Pegar y cortar"
           }
-        ]
+        ],
+        "foto": {
+          "p": "img/pages/kores/pagina-066.webp",
+          "x": 0.0,
+          "y": 8.0,
+          "w": 50.25,
+          "h": 25.81
+        }
       },
       {
         "id": "mapa_gom20",
@@ -29833,7 +29952,14 @@
             "b": "basicos",
             "cat": "Pegar y cortar"
           }
-        ]
+        ],
+        "foto": {
+          "p": "img/pages/kores/pagina-066.webp",
+          "x": 50.25,
+          "y": 8.0,
+          "w": 49.75,
+          "h": 25.81
+        }
       },
       {
         "id": "mapa_gom9k_30",
@@ -29844,7 +29970,7 @@
         "unit": 591.81,
         "caja": 591.81,
         "emoji": "✏️",
-        "venta": 0,
+        "venta": 2,
         "destacado": false,
         "sintacc": false,
         "activo": true,
@@ -29854,7 +29980,14 @@
             "b": "basicos",
             "cat": "Pegar y cortar"
           }
-        ]
+        ],
+        "foto": {
+          "p": "img/pages/keyroad/pagina-003.webp",
+          "x": 0.0,
+          "y": 77.75,
+          "w": 100.0,
+          "h": 22.25
+        }
       },
       {
         "id": "mapa_jun30_24",
@@ -29865,7 +29998,7 @@
         "unit": 396.38,
         "caja": 396.38,
         "emoji": "✏️",
-        "venta": 0,
+        "venta": 2,
         "destacado": false,
         "sintacc": false,
         "activo": true,
@@ -29886,7 +30019,7 @@
         "unit": 525.75,
         "caja": 525.75,
         "emoji": "✏️",
-        "venta": 0,
+        "venta": 2,
         "destacado": false,
         "sintacc": false,
         "activo": true,
@@ -29907,7 +30040,7 @@
         "unit": 660.63,
         "caja": 660.63,
         "emoji": "✏️",
-        "venta": 0,
+        "venta": 2,
         "destacado": false,
         "sintacc": false,
         "activo": true,
@@ -29917,7 +30050,14 @@
             "b": "basicos",
             "cat": "Pegar y cortar"
           }
-        ]
+        ],
+        "foto": {
+          "p": "img/pages/omega/pagina-081.webp",
+          "x": 0.0,
+          "y": 39.28,
+          "w": 35.08,
+          "h": 24.83
+        }
       }
     ],
     "barquilandia": [
