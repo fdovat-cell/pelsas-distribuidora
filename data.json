@@ -494,7 +494,7 @@
       "emoji": "📦",
       "desc": "Juguetes y peluches",
       "logo": "img/logo-phiphitoys.webp",
-      "activo": true,
+      "activo": false,
       "sintacc": false,
       "sinfoto": false
     }
