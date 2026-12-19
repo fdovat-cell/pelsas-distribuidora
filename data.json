@@ -41570,6 +41570,21 @@
         "sintacc": false
       }
     ],
-    "basicos": []
+    "basicos": [
+      {
+        "id": "basicos_1797674342466",
+        "name": "Boligrafo Bic Cristal x 50u.",
+        "unit": 19.8,
+        "caja": 990,
+        "cat": "Escritura",
+        "art": "206",
+        "present": "Caja x 50u.",
+        "emoji": "📦",
+        "venta": 2,
+        "destacado": false,
+        "sintacc": false,
+        "activo": true
+      }
+    ]
   }
 }
