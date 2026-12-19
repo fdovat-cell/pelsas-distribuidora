@@ -42353,6 +42353,27 @@
           "w": 45.16,
           "h": 16.55
         }
+      },
+      {
+        "id": "basicos_1797713452173",
+        "name": "Pilot Rexgrip, Retráctil, 1.0 mm",
+        "unit": 70.19,
+        "caja": 842,
+        "cat": "PILOT",
+        "art": "BPRG",
+        "present": "Caja x 12 u.",
+        "emoji": "📦",
+        "venta": 2,
+        "destacado": false,
+        "sintacc": false,
+        "activo": true,
+        "foto": {
+          "p": "img/pages/pilot/pagina-046.webp",
+          "x": 1.8,
+          "y": 14.46,
+          "w": 51.09,
+          "h": 18.87
+        }
       }
     ]
   }
