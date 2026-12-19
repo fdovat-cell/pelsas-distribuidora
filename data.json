@@ -42395,6 +42395,48 @@
           "w": 51.09,
           "h": 22.73
         }
+      },
+      {
+        "id": "basicos_1797716864786",
+        "name": "Pilot Pop'lol, Retráctil, Tinta Gel, 0.7 mm, Colores Clásicos",
+        "unit": 68.82,
+        "caja": 825,
+        "cat": "PILOT",
+        "art": "BL-PL",
+        "present": "Caja x 12 u.",
+        "emoji": "📦",
+        "venta": 2,
+        "destacado": false,
+        "sintacc": false,
+        "activo": true,
+        "foto": {
+          "p": "img/pages/pilot/pagina-047.webp",
+          "x": 2.42,
+          "y": 18.21,
+          "w": 50.31,
+          "h": 34.87
+        }
+      },
+      {
+        "id": "basicos_1797716894251",
+        "name": "Pilot Pop'lol, Retráctil, Tinta Gel, 0.7 mm, Colores Pastel",
+        "unit": 68.82,
+        "caja": 825,
+        "cat": "PILOT",
+        "art": "BL-PLP",
+        "present": "Caja x 12 u.",
+        "emoji": "📦",
+        "venta": 2,
+        "destacado": false,
+        "sintacc": false,
+        "activo": true,
+        "foto": {
+          "p": "img/pages/pilot/pagina-047.webp",
+          "x": 53.52,
+          "y": 18.32,
+          "w": 44.53,
+          "h": 34.54
+        }
       }
     ]
   }
