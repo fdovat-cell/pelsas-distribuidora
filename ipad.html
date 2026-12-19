@@ -287,6 +287,7 @@ function viewBrand(id){
   var all=P[id],cats=[],cnt={};
   all.forEach(function(p){if(cnt[p.cat]===undefined){cnt[p.cat]=0;cats.push(p.cat)}cnt[p.cat]++});
   var list=UI.cat==='todos'?all:all.filter(function(p){return p.cat===UI.cat});
+  if(id==='basicos'){var oi={};all.forEach(function(p,i){oi[p.id+'|'+p.cat]=i});list=list.slice().sort(function(a,b){var x=a.unit>0?a.unit:1e12,y=b.unit>0?b.unit:1e12;return x-y||oi[a.id+'|'+a.cat]-oi[b.id+'|'+b.cat]})}
   var h='<a class="back" href="#">‹ Catálogo</a><h1>'+esc(b.name)+'</h1>';
   if(b.desc)h+='<p class="hint">'+esc(b.desc)+'</p>';
   if(cats.length>1){
