@@ -41584,6 +41584,27 @@
         "destacado": false,
         "sintacc": false,
         "activo": true
+      },
+      {
+        "id": "basicos_1797676010553",
+        "name": "PILOT TINTA LIQUIDA RECARGABLE CON CARTUCHO",
+        "unit": 112.86,
+        "caja": 1354,
+        "cat": "Escritura",
+        "art": "V5IC",
+        "present": "Caja x 12 u.",
+        "emoji": "📦",
+        "venta": 2,
+        "destacado": false,
+        "sintacc": false,
+        "activo": true,
+        "foto": {
+          "p": "img/pages/pilot/pagina-049.webp",
+          "x": 53.2,
+          "y": 12.33,
+          "w": 46.16,
+          "h": 24.68
+        }
       }
     ]
   }
