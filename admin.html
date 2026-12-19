@@ -259,10 +259,10 @@ body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--ink);m
   <div class="modal">
     <div class="modal-title" id="modal-title">Producto</div>
     <div class="form-row" id="f-buscar-wrap" style="display:none">
-      <label>Buscar producto de la app (código o descripción)</label>
+      <label>Buscar producto (código o descripción) · en la app y en el catálogo de marcas</label>
       <input type="text" id="f-buscar" placeholder="Ej: 4521 o lapicera azul" oninput="basBuscar(this.value)" autocomplete="off">
       <div id="f-buscar-res" style="max-height:230px;overflow-y:auto;margin-top:6px"></div>
-      <div class="extra-help">Al tocar un resultado elegís la subcategoría y se agrega a Básicos. Si no está en la app, completá la ficha de abajo.</div>
+      <div class="extra-help">Si ya está en la app, al tocarlo elegís la subcategoría y se agrega a Básicos. Si solo está en el catálogo de marcas, al tocarlo se completa la ficha de abajo (revisá el precio caja y la presentación). Si no aparece en ningún lado, completá la ficha a mano.</div>
     </div>
     <div class="form-row">
       <label>Nombre del producto</label>
@@ -2147,9 +2147,11 @@ function saveProduct() {
 // ── Modal de elección ────────────────────────────────────────────────────────
 // ── Buscador para sumar a Básicos un producto que ya está en la app ──────────
 const basNorm = s => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+let _basTok = 0, _catHits = [];
 function basBuscar(q) {
   const box = document.getElementById('f-buscar-res');
   const nq = basNorm(q).trim();
+  const tok = ++_basTok;
   if (nq.length < 2) { box.innerHTML = ''; return; }
   const ws = nq.split(/\s+/);
   const hits = [];
@@ -2160,16 +2162,107 @@ function basBuscar(q) {
       if (ws.every(w => txt.includes(w))) hits.push({ p, bid });
     });
   });
-  if (!hits.length) { box.innerHTML = '<div class="extra-help">No encontré nada en la app con eso.</div>'; return; }
-  const rows = hits.slice(0, 8).map(({ p, bid }) => {
-    const ya = (p.extra || []).some(e => e.b === 'basicos');
-    const marca = (data.brands.find(b => b.id === bid) || {}).name || bid;
-    const tag = (p.activo === false ? ' · inactivo' : '') + (ya ? ' · ya está en Básicos' : '');
-    return `<div ${ya ? '' : `onclick="basElegirSub('${escAttr(p.id)}')"`} style="padding:8px 10px;border-bottom:1px solid var(--border);font-size:13px;${ya ? 'opacity:.45' : 'cursor:pointer'}">
+  let rows = '<div class="extra-help">No encontré nada en la app con eso.</div>';
+  if (hits.length) {
+    rows = hits.slice(0, 8).map(({ p, bid }) => {
+      const ya = (p.extra || []).some(e => e.b === 'basicos');
+      const marca = (data.brands.find(b => b.id === bid) || {}).name || bid;
+      const tag = (p.activo === false ? ' · inactivo' : '') + (ya ? ' · ya está en Básicos' : '');
+      return `<div ${ya ? '' : `onclick="basElegirSub('${escAttr(p.id)}')"`} style="padding:8px 10px;border-bottom:1px solid var(--border);font-size:13px;${ya ? 'opacity:.45' : 'cursor:pointer'}">
       <strong>${escHtml(p.art || '')}</strong> ${escHtml(p.name || '')}
       <div class="extra-help">${escHtml(marca)} · $${escHtml(p.unit)}${tag}</div></div>`;
-  }).join('');
-  box.innerHTML = rows + (hits.length > 8 ? '<div class="extra-help">Hay más resultados, afiná la búsqueda.</div>' : '');
+    }).join('') + (hits.length > 8 ? '<div class="extra-help">Hay más resultados, afiná la búsqueda.</div>' : '');
+  }
+  box.innerHTML = rows + '<div id="f-buscar-cat" class="extra-help" style="padding:8px 10px">Buscando en el catálogo de marcas…</div>';
+  basBuscarCat(ws, tok);
+}
+
+// ── Búsqueda también en el catálogo de marcas (pelsas-papeleria.pages.dev) ─────
+// Lee los mismos datos que el sitio: data/<marca>.json (código, nombre) y data/precios.json
+// (precio vigente). Se usa la misma regla de precios que js/precios.js del sitio.
+const CAT_OVERRIDES = { 'VB5NGVB7NG': 'VB5NG', 'BP1': 'BP1/12', 'BP1RT': 'BP1RT/12', 'BPSGP': 'BPSGP05', 'BPT-P': 'BPT-P/12', 'SANP5': 'SNP5' };
+let _catLista = null, _catListaP = null;
+function catIndice() {
+  if (_catLista) return Promise.resolve(_catLista);
+  if (_catListaP) return _catListaP;
+  _catListaP = (async () => {
+    const get = async path => {
+      try { const r = await fetch(FOTO_RAW + path + '?t=' + Date.now()); return r.ok ? await r.json() : null; } catch (e) { return null; }
+    };
+    const cats = await get('data/categories.json');
+    const marcas = Array.isArray(cats) && cats.length
+      ? cats.filter(c => c && c.key).map(c => ({ key: c.key, nombre: c.nombre || c.key }))
+      : FOTO_KEYS.map(k => ({ key: k, nombre: k }));
+    const [precios, ...files] = await Promise.all([get('data/precios.json'), ...marcas.map(m => get('data/' + m.key + '.json'))]);
+    const mapa = new Map((Array.isArray(precios) ? precios : []).map(x => [String(x.c).trim().toUpperCase(), x.p]));
+    const precioDe = (cod, respaldo) => {
+      const c = String(cod || '').trim().toUpperCase();
+      if (CAT_OVERRIDES[c] && mapa.has(CAT_OVERRIDES[c])) return mapa.get(CAT_OVERRIDES[c]);
+      if (mapa.has(c)) return mapa.get(c);
+      for (const t of c.split(/[\s/]+/).filter(Boolean)) if (mapa.has(t)) return mapa.get(t);
+      return respaldo;
+    };
+    const out = [], vistos = new Set();
+    files.forEach((j, i) => {
+      if (!j) return;
+      (j.paginas || []).forEach(pg => (pg.productos || []).forEach(q => {
+        const art = String(q.codigo || '').trim();
+        const k = art.toUpperCase();
+        if (!art || vistos.has(k)) return;
+        vistos.add(k);
+        out.push({ art, nombre: String(q.nombre || ''), precio: precioDe(art, q.precio), marca: marcas[i].nombre, exhibidor: q.modalidad === 'exhibidor', txt: basNorm(art + ' ' + (q.nombre || '')) });
+      }));
+    });
+    if (!out.length) throw new Error('sin catálogo');
+    _catLista = out;
+    return out;
+  })().catch(e => { _catListaP = null; throw e; });
+  return _catListaP;
+}
+async function basBuscarCat(ws, tok) {
+  let lista = null;
+  try { lista = await catIndice(); } catch (e) { lista = null; }
+  if (tok !== _basTok) return;
+  const el = document.getElementById('f-buscar-cat');
+  if (!el) return;
+  if (!lista) { el.innerHTML = 'No pude consultar el catálogo de marcas (pelsas-papeleria). Probá de nuevo en un rato.'; return; }
+  const enApp = new Set();
+  Object.keys(data.products).forEach(bid => (data.products[bid] || []).forEach(p => { if (p.art) enApp.add(String(p.art).trim().toUpperCase()); }));
+  _catHits = lista.filter(it => {
+    const k = it.art.toUpperCase();
+    if (enApp.has(k)) return false;
+    if (CAT_OVERRIDES[k] && enApp.has(CAT_OVERRIDES[k])) return false;
+    return ws.every(w => it.txt.includes(w));
+  });
+  if (!_catHits.length) { el.innerHTML = 'No encontré nada nuevo en el catálogo de marcas con eso.'; return; }
+  const filas = _catHits.slice(0, 8).map((it, i) => `<div onclick="basCatElegir(${i})" style="padding:8px 10px;border-bottom:1px solid var(--border);font-size:13px;cursor:pointer">
+      <strong>${escHtml(it.art)}</strong> ${escHtml(it.nombre)}
+      <div class="extra-help">Catálogo ${escHtml(it.marca)}${it.precio != null ? ' · $' + escHtml(it.precio) : ' · sin precio'}${it.exhibidor ? ' · exhibidor' : ''}</div></div>`).join('');
+  el.style.padding = '0';
+  el.innerHTML = '<div style="padding:8px 10px;font-weight:600;font-size:12px;color:var(--mid)">En el catálogo de marcas (todavía no está en la app) — tocá uno para completar la ficha:</div>'
+    + filas + (_catHits.length > 8 ? '<div class="extra-help" style="padding:6px 10px">Hay más resultados, afiná la búsqueda.</div>' : '');
+}
+function catTitulo(t) {
+  const chicas = new Set(['de', 'del', 'con', 'para', 'por', 'y', 'e', 'o', 'a', 'en', 'el', 'la', 'los', 'las', 'x']);
+  const unidades = new Set(['mm', 'cm', 'ml', 'kg', 'gr', 'lt', 'mt', 'm']);
+  return String(t || '').toLowerCase().replace(/[^\s,.()/-]+/g, (w, off) => {
+    if (unidades.has(w)) return w;
+    if (off > 0 && chicas.has(w)) return w;
+    if (/^\d+([.,]\d+)?(mm|cm|ml|kg|gr|lt|mt|m|g)?$/.test(w)) return w;
+    if (/\d/.test(w)) return w.toUpperCase();
+    return w.charAt(0).toUpperCase() + w.slice(1);
+  });
+}
+function basCatElegir(i) {
+  const it = _catHits[i];
+  if (!it) return;
+  document.getElementById('f-name').value = catTitulo(it.nombre);
+  document.getElementById('f-art').value = it.art;
+  document.getElementById('f-unit').value = it.precio != null ? it.precio : '';
+  document.getElementById('f-caja').value = '';
+  document.getElementById('f-buscar-res').innerHTML =
+    `<div style="padding:8px 10px;font-size:13px"><strong>${escHtml(it.art)}</strong> ${escHtml(it.nombre)}<div class="extra-help">✅ Cargado del catálogo. Completá <strong>Precio caja</strong> y <strong>Presentación</strong>, revisá la subcategoría y guardá. La foto se busca sola al guardar.</div></div>`;
+  document.getElementById('f-caja').focus();
 }
 function basElegirSub(pid) {
   let p = null;
