@@ -42458,6 +42458,27 @@
           "w": 50,
           "h": 31.78
         }
+      },
+      {
+        "id": "basicos_1797717015989",
+        "name": "Pilot Pop'lol, Retráctil, Tinta Gel, 0.7 mm, Est.C/6 Un.,Col.Flúo",
+        "unit": 344,
+        "caja": 344,
+        "cat": "PILOT",
+        "art": "BL-PLF-S6",
+        "present": "por unidad",
+        "emoji": "📦",
+        "venta": 1,
+        "destacado": false,
+        "sintacc": false,
+        "activo": true,
+        "foto": {
+          "p": "img/pages/pilot/pagina-048.webp",
+          "x": 53.05,
+          "y": 12.47,
+          "w": 46.56,
+          "h": 38.07
+        }
       }
     ]
   }
