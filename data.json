@@ -325,8 +325,8 @@
       "sid": "fumadores",
       "name": "Básicos",
       "emoji": "⭐",
-      "desc": "Lo que más sale de papelería, para armar el pedido rápido.",
-      "logo": "",
+      "desc": "Armá tu pedido rápido.",
+      "logo": "img/placeholder.webp",
       "activo": true,
       "sintacc": false,
       "sinfoto": false,
@@ -339,7 +339,8 @@
         "Papeles y goma eva",
         "Pegar y cortar",
         "Cintas adhesivas y embalaje",
-        "Útiles y organización"
+        "Útiles y organización",
+        "PILOT"
       ]
     },
     {
@@ -7047,17 +7048,23 @@
         "id": "v2_90912",
         "name": "Goma liquida FOSKA 50ml precio por 36 $ 12",
         "unit": 22.25,
-        "caja": 22.25,
+        "caja": 801,
         "cat": "Cola/Goma De Pegar",
         "art": "90912",
-        "present": "por unidad",
+        "present": "Caja x 36u.",
         "emoji": "📎",
-        "venta": 1,
+        "venta": 2,
         "activo": true,
         "destacado": false,
         "sintacc": false,
         "v2": true,
-        "img": "https://xxlgsipmocwizhafinwr.supabase.co/storage/v1/object/public/fotos-productos/90912.webp"
+        "img": "https://xxlgsipmocwizhafinwr.supabase.co/storage/v1/object/public/fotos-productos/90912.webp",
+        "extra": [
+          {
+            "b": "basicos",
+            "cat": "Pegar y cortar"
+          }
+        ]
       },
       {
         "id": "v2_90296",
@@ -30192,7 +30199,7 @@
         "unit": 46.8,
         "caja": 561.6,
         "emoji": "✏️",
-        "venta": 1,
+        "venta": 2,
         "destacado": false,
         "sintacc": false,
         "activo": true,
@@ -30200,7 +30207,7 @@
         "extra": [
           {
             "b": "basicos",
-            "cat": "Escritura"
+            "cat": "PILOT"
           }
         ],
         "img": "https://xxlgsipmocwizhafinwr.supabase.co/storage/v1/object/public/fotos-productos/BPSGG.webp"
@@ -30222,7 +30229,7 @@
         "extra": [
           {
             "b": "basicos",
-            "cat": "Escritura"
+            "cat": "PILOT"
           }
         ],
         "foto": {
@@ -30250,7 +30257,7 @@
         "extra": [
           {
             "b": "basicos",
-            "cat": "Escritura"
+            "cat": "PILOT"
           }
         ],
         "foto": {
@@ -30278,7 +30285,7 @@
         "extra": [
           {
             "b": "basicos",
-            "cat": "Escritura"
+            "cat": "PILOT"
           }
         ],
         "foto": {
@@ -42310,7 +42317,7 @@
         "name": "PILOT TINTA LIQUIDA RECARGABLE CON CARTUCHO",
         "unit": 112.86,
         "caja": 1354,
-        "cat": "Escritura",
+        "cat": "PILOT",
         "art": "V5IC",
         "present": "Caja x 12 u.",
         "emoji": "📦",
@@ -42324,6 +42331,27 @@
           "y": 12.33,
           "w": 46.16,
           "h": 24.68
+        }
+      },
+      {
+        "id": "basicos_1797711879241",
+        "name": "PILOT TRAZO FINO 0.7 mm, PUNTA DE METAL",
+        "unit": 46.79,
+        "caja": 561,
+        "cat": "PILOT",
+        "art": "BPSF",
+        "present": "Caja x 12u.",
+        "emoji": "📦",
+        "venta": 2,
+        "destacado": false,
+        "sintacc": false,
+        "activo": true,
+        "foto": {
+          "p": "img/pages/pilot/pagina-045.webp",
+          "x": 52.89,
+          "y": 46.68,
+          "w": 45.16,
+          "h": 16.55
         }
       }
     ]
