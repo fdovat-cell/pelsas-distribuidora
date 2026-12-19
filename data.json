@@ -42374,6 +42374,27 @@
           "w": 51.09,
           "h": 18.87
         }
+      },
+      {
+        "id": "basicos_1797716450996",
+        "name": "Pilot Super Gel, Tinta Gel, 0.7 mm, Colores Clásicos",
+        "unit": 49.55,
+        "caja": 594.6,
+        "cat": "PILOT",
+        "art": "BL-SG",
+        "present": "Caja x 12 u.",
+        "emoji": "📦",
+        "venta": 2,
+        "destacado": false,
+        "sintacc": false,
+        "activo": true,
+        "foto": {
+          "p": "img/pages/pilot/pagina-046.webp",
+          "x": 48.05,
+          "y": 72.28,
+          "w": 51.09,
+          "h": 22.73
+        }
       }
     ]
   }
