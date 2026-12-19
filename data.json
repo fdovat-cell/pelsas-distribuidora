@@ -7057,7 +7057,13 @@
         "destacado": false,
         "sintacc": false,
         "v2": true,
-        "img": "https://xxlgsipmocwizhafinwr.supabase.co/storage/v1/object/public/fotos-productos/90912.webp"
+        "img": "https://xxlgsipmocwizhafinwr.supabase.co/storage/v1/object/public/fotos-productos/90912.webp",
+        "extra": [
+          {
+            "b": "basicos",
+            "cat": "Pegar y cortar"
+          }
+        ]
       },
       {
         "id": "v2_90296",
