@@ -1482,6 +1482,7 @@ const cardsFor=bid=>isSinFoto(bid)?renderCardsLista:renderCards;
 const WIDE_BRANDS=['bebes','peluches'];
 const gridCls=bid=>isSinFoto(bid)?'prod-grid lista':('prod-grid'+(WIDE_BRANDS.includes(bid)?' wide':''));
 function gridHtml(list,bid){
+  if(bid==='basicos')list=[...list].sort((a,b)=>(Number(a.unit)||Infinity)-(Number(b.unit)||Infinity));
   const fn=cardsFor(bid);
   if(brandManyCats(bid)){
     const q=((document.getElementById('sinput')||{}).value||'').trim();
