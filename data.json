@@ -11091,7 +11091,13 @@
         "destacado": false,
         "sintacc": false,
         "v2": true,
-        "img": ""
+        "img": "",
+        "extra": [
+          {
+            "b": "basicos",
+            "cat": "Escritura"
+          }
+        ]
       },
       {
         "id": "v2_10310",
