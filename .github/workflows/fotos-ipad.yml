@@ -1,0 +1,45 @@
+# Genera solo los JPG del iPad cada vez que cambia data.json (por ejemplo, al guardar en el admin).
+name: Fotos del iPad
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - data.json
+  workflow_dispatch:   # también se puede correr a mano desde la pestaña Actions
+
+permissions:
+  contents: write
+
+concurrency:
+  group: fotos-ipad
+  cancel-in-progress: false
+
+jobs:
+  fotos:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Instalar Pillow
+        run: pip install Pillow
+
+      - name: Crear los JPG que faltan
+        run: python3 fotos_basicos_ipad.py
+
+      - name: Guardar los JPG nuevos en el repo
+        run: |
+          git config user.name "fotos-ipad"
+          git config user.email "actions@users.noreply.github.com"
+          git add img-ipad/p
+          if git diff --cached --quiet; then
+            echo "No hay fotos nuevas."
+            exit 0
+          fi
+          git commit -m "Fotos del iPad: JPG nuevos"
+          git pull --rebase origin main
+          git push
