@@ -30199,7 +30199,7 @@
         "unit": 46.8,
         "caja": 561.6,
         "emoji": "✏️",
-        "venta": 1,
+        "venta": 2,
         "destacado": false,
         "sintacc": false,
         "activo": true,
@@ -30207,7 +30207,7 @@
         "extra": [
           {
             "b": "basicos",
-            "cat": "Escritura"
+            "cat": "PILOT"
           }
         ],
         "img": "https://xxlgsipmocwizhafinwr.supabase.co/storage/v1/object/public/fotos-productos/BPSGG.webp"
@@ -30229,7 +30229,7 @@
         "extra": [
           {
             "b": "basicos",
-            "cat": "Escritura"
+            "cat": "PILOT"
           }
         ],
         "foto": {
@@ -30257,7 +30257,7 @@
         "extra": [
           {
             "b": "basicos",
-            "cat": "Escritura"
+            "cat": "PILOT"
           }
         ],
         "foto": {
@@ -30285,7 +30285,7 @@
         "extra": [
           {
             "b": "basicos",
-            "cat": "Escritura"
+            "cat": "PILOT"
           }
         ],
         "foto": {
