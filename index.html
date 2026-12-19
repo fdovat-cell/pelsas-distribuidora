@@ -1562,7 +1562,7 @@ function renderCards(filtered,bid){
     const genImg=bid&&brandGenImg[bid]?brandGenImg[bid]:'';
     const esBasicos=bid==='basicos';
     const onerrorFallback=genImg?`this.onerror=function(){noPhoto(this)};this.src='${genImg}'`:`noPhoto(this)`;
-    const sinFotoV2=!!(p.v2&&!p.img);
+    const sinFotoV2=!!(p.v2&&!p.img&&!esBasicos);
     const precioMostrado=modo==='unit'?p.unit:p.caja;
     return`<div class="prod-card${isBaja?' baja-rot':''}" data-pid="${p.id}">
       ${isBaja?'<span class="baja-rot-tag">Consultar disponibilidad</span>':''}
