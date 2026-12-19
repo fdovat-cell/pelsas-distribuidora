@@ -1811,7 +1811,18 @@ function clearGS(){
   inp.focus();
 }
 function gsGo(bid,pid){
-  curBrand=bid;view='brand';activeFilter='todos';
+  curBrand=bid;view='brand';activeFilter='todos';catShown=PG_STEP;
+  /* Marcas con muchas subcategorías: sin filtro solo se ven las tarjetas de categoría, así que abrimos la del producto */
+  if(brandManyCats(bid)){
+    const arr=products[bid]||[];
+    const pr=arr.find(x=>x.id===pid&&!x._dup)||arr.find(x=>x.id===pid);
+    if(pr&&pr.cat){
+      activeFilter=pr.cat;
+      const lst=arr.filter(x=>x.activo!==false&&x.cat===pr.cat);
+      const i=lst.findIndex(x=>x.id===pid);
+      if(i>=catShown)catShown=Math.ceil((i+1)/PG_STEP)*PG_STEP;
+    }
+  }
   document.getElementById('gsinput').value='';
   document.getElementById('gsclear').classList.remove('visible');
   document.getElementById('gsresults').classList.remove('visible');
