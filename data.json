@@ -5831,7 +5831,13 @@
         "destacado": false,
         "sintacc": false,
         "v2": true,
-        "img": "https://xxlgsipmocwizhafinwr.supabase.co/storage/v1/object/public/fotos-productos/90607.webp"
+        "img": "https://xxlgsipmocwizhafinwr.supabase.co/storage/v1/object/public/fotos-productos/90607.webp",
+        "extra": [
+          {
+            "b": "basicos",
+            "cat": "Útiles y organización"
+          }
+        ]
       },
       {
         "id": "v2_90608",
@@ -5885,7 +5891,13 @@
         "destacado": false,
         "sintacc": false,
         "v2": true,
-        "img": "https://xxlgsipmocwizhafinwr.supabase.co/storage/v1/object/public/fotos-productos/90876.webp"
+        "img": "https://xxlgsipmocwizhafinwr.supabase.co/storage/v1/object/public/fotos-productos/90876.webp",
+        "extra": [
+          {
+            "b": "basicos",
+            "cat": "Color y arte"
+          }
+        ]
       },
       {
         "id": "v2_90020",
@@ -6169,7 +6181,13 @@
         "destacado": false,
         "sintacc": false,
         "v2": true,
-        "img": "https://xxlgsipmocwizhafinwr.supabase.co/storage/v1/object/public/fotos-productos/94036.webp"
+        "img": "https://xxlgsipmocwizhafinwr.supabase.co/storage/v1/object/public/fotos-productos/94036.webp",
+        "extra": [
+          {
+            "b": "basicos",
+            "cat": "Pegar y cortar"
+          }
+        ]
       },
       {
         "id": "v2_90301",
@@ -6395,7 +6413,13 @@
         "destacado": false,
         "sintacc": false,
         "v2": true,
-        "img": "https://xxlgsipmocwizhafinwr.supabase.co/storage/v1/object/public/fotos-productos/90018.webp"
+        "img": "https://xxlgsipmocwizhafinwr.supabase.co/storage/v1/object/public/fotos-productos/90018.webp",
+        "extra": [
+          {
+            "b": "basicos",
+            "cat": "Escritura"
+          }
+        ]
       },
       {
         "id": "v2_90078",
@@ -6443,7 +6467,13 @@
         "destacado": false,
         "sintacc": false,
         "v2": true,
-        "img": "https://xxlgsipmocwizhafinwr.supabase.co/storage/v1/object/public/fotos-productos/90339.webp"
+        "img": "https://xxlgsipmocwizhafinwr.supabase.co/storage/v1/object/public/fotos-productos/90339.webp",
+        "extra": [
+          {
+            "b": "basicos",
+            "cat": "Color y arte"
+          }
+        ]
       },
       {
         "id": "v2_90337",
@@ -6459,7 +6489,13 @@
         "destacado": false,
         "sintacc": false,
         "v2": true,
-        "img": "https://xxlgsipmocwizhafinwr.supabase.co/storage/v1/object/public/fotos-productos/90337.webp"
+        "img": "https://xxlgsipmocwizhafinwr.supabase.co/storage/v1/object/public/fotos-productos/90337.webp",
+        "extra": [
+          {
+            "b": "basicos",
+            "cat": "Color y arte"
+          }
+        ]
       },
       {
         "id": "v2_90336",
@@ -6507,7 +6543,13 @@
         "destacado": false,
         "sintacc": false,
         "v2": true,
-        "img": "https://xxlgsipmocwizhafinwr.supabase.co/storage/v1/object/public/fotos-productos/91530.webp"
+        "img": "https://xxlgsipmocwizhafinwr.supabase.co/storage/v1/object/public/fotos-productos/91530.webp",
+        "extra": [
+          {
+            "b": "basicos",
+            "cat": "Útiles y organización"
+          }
+        ]
       },
       {
         "id": "v2_90340",
@@ -6615,7 +6657,13 @@
         "destacado": false,
         "sintacc": false,
         "v2": true,
-        "img": "https://xxlgsipmocwizhafinwr.supabase.co/storage/v1/object/public/fotos-productos/90178.webp"
+        "img": "https://xxlgsipmocwizhafinwr.supabase.co/storage/v1/object/public/fotos-productos/90178.webp",
+        "extra": [
+          {
+            "b": "basicos",
+            "cat": "Útiles y organización"
+          }
+        ]
       },
       {
         "id": "v2_90170",
@@ -6765,7 +6813,13 @@
         "destacado": false,
         "sintacc": false,
         "v2": true,
-        "img": "https://xxlgsipmocwizhafinwr.supabase.co/storage/v1/object/public/fotos-productos/94000.webp"
+        "img": "https://xxlgsipmocwizhafinwr.supabase.co/storage/v1/object/public/fotos-productos/94000.webp",
+        "extra": [
+          {
+            "b": "basicos",
+            "cat": "Cintas adhesivas y embalaje"
+          }
+        ]
       },
       {
         "id": "v2_94005",
@@ -6781,7 +6835,13 @@
         "destacado": false,
         "sintacc": false,
         "v2": true,
-        "img": "https://xxlgsipmocwizhafinwr.supabase.co/storage/v1/object/public/fotos-productos/94005.webp"
+        "img": "https://xxlgsipmocwizhafinwr.supabase.co/storage/v1/object/public/fotos-productos/94005.webp",
+        "extra": [
+          {
+            "b": "basicos",
+            "cat": "Cintas adhesivas y embalaje"
+          }
+        ]
       },
       {
         "id": "v2_92901",
@@ -6899,7 +6959,13 @@
         "destacado": false,
         "sintacc": false,
         "v2": true,
-        "img": "https://xxlgsipmocwizhafinwr.supabase.co/storage/v1/object/public/fotos-productos/80020.webp"
+        "img": "https://xxlgsipmocwizhafinwr.supabase.co/storage/v1/object/public/fotos-productos/80020.webp",
+        "extra": [
+          {
+            "b": "basicos",
+            "cat": "Pegar y cortar"
+          }
+        ]
       },
       {
         "id": "v2_80021",
@@ -6915,7 +6981,13 @@
         "destacado": false,
         "sintacc": false,
         "v2": true,
-        "img": "https://xxlgsipmocwizhafinwr.supabase.co/storage/v1/object/public/fotos-productos/80021.webp"
+        "img": "https://xxlgsipmocwizhafinwr.supabase.co/storage/v1/object/public/fotos-productos/80021.webp",
+        "extra": [
+          {
+            "b": "basicos",
+            "cat": "Pegar y cortar"
+          }
+        ]
       },
       {
         "id": "v2_80022",
@@ -6931,7 +7003,13 @@
         "destacado": false,
         "sintacc": false,
         "v2": true,
-        "img": "https://xxlgsipmocwizhafinwr.supabase.co/storage/v1/object/public/fotos-productos/80022.webp"
+        "img": "https://xxlgsipmocwizhafinwr.supabase.co/storage/v1/object/public/fotos-productos/80022.webp",
+        "extra": [
+          {
+            "b": "basicos",
+            "cat": "Pegar y cortar"
+          }
+        ]
       },
       {
         "id": "v2_80023",
@@ -7125,7 +7203,13 @@
         "destacado": false,
         "sintacc": false,
         "v2": true,
-        "img": "https://xxlgsipmocwizhafinwr.supabase.co/storage/v1/object/public/fotos-productos/90325.webp"
+        "img": "https://xxlgsipmocwizhafinwr.supabase.co/storage/v1/object/public/fotos-productos/90325.webp",
+        "extra": [
+          {
+            "b": "basicos",
+            "cat": "Color y arte"
+          }
+        ]
       },
       {
         "id": "v2_90329",
@@ -7141,7 +7225,13 @@
         "destacado": false,
         "sintacc": false,
         "v2": true,
-        "img": "https://xxlgsipmocwizhafinwr.supabase.co/storage/v1/object/public/fotos-productos/90329.webp"
+        "img": "https://xxlgsipmocwizhafinwr.supabase.co/storage/v1/object/public/fotos-productos/90329.webp",
+        "extra": [
+          {
+            "b": "basicos",
+            "cat": "Color y arte"
+          }
+        ]
       },
       {
         "id": "v2_90334",
@@ -7879,7 +7969,13 @@
         "destacado": false,
         "sintacc": false,
         "v2": true,
-        "img": ""
+        "img": "",
+        "extra": [
+          {
+            "b": "basicos",
+            "cat": "Cuadernos y hojas"
+          }
+        ]
       },
       {
         "id": "v2_11158",
@@ -7895,7 +7991,13 @@
         "destacado": false,
         "sintacc": false,
         "v2": true,
-        "img": ""
+        "img": "",
+        "extra": [
+          {
+            "b": "basicos",
+            "cat": "Cuadernos y hojas"
+          }
+        ]
       },
       {
         "id": "v2_11157",
@@ -7911,7 +8013,13 @@
         "destacado": false,
         "sintacc": false,
         "v2": true,
-        "img": ""
+        "img": "",
+        "extra": [
+          {
+            "b": "basicos",
+            "cat": "Cuadernos y hojas"
+          }
+        ]
       },
       {
         "id": "v2_11156",
@@ -7927,7 +8035,13 @@
         "destacado": false,
         "sintacc": false,
         "v2": true,
-        "img": ""
+        "img": "",
+        "extra": [
+          {
+            "b": "basicos",
+            "cat": "Cuadernos y hojas"
+          }
+        ]
       },
       {
         "id": "v2_11155",
@@ -7943,7 +8057,13 @@
         "destacado": false,
         "sintacc": false,
         "v2": true,
-        "img": ""
+        "img": "",
+        "extra": [
+          {
+            "b": "basicos",
+            "cat": "Cuadernos y hojas"
+          }
+        ]
       },
       {
         "id": "v2_90118",
@@ -7975,7 +8095,13 @@
         "destacado": false,
         "sintacc": false,
         "v2": true,
-        "img": ""
+        "img": "",
+        "extra": [
+          {
+            "b": "basicos",
+            "cat": "Cuadernos y hojas"
+          }
+        ]
       },
       {
         "id": "v2_10056",
@@ -7991,7 +8117,13 @@
         "destacado": false,
         "sintacc": false,
         "v2": true,
-        "img": ""
+        "img": "",
+        "extra": [
+          {
+            "b": "basicos",
+            "cat": "Cuadernos y hojas"
+          }
+        ]
       },
       {
         "id": "v2_10055",
@@ -8007,7 +8139,13 @@
         "destacado": false,
         "sintacc": false,
         "v2": true,
-        "img": ""
+        "img": "",
+        "extra": [
+          {
+            "b": "basicos",
+            "cat": "Cuadernos y hojas"
+          }
+        ]
       },
       {
         "id": "v2_11796",
@@ -8039,7 +8177,13 @@
         "destacado": false,
         "sintacc": false,
         "v2": true,
-        "img": ""
+        "img": "",
+        "extra": [
+          {
+            "b": "basicos",
+            "cat": "Cuadernos y hojas"
+          }
+        ]
       },
       {
         "id": "v2_11596",
@@ -8071,7 +8215,13 @@
         "destacado": false,
         "sintacc": false,
         "v2": true,
-        "img": ""
+        "img": "",
+        "extra": [
+          {
+            "b": "basicos",
+            "cat": "Cuadernos y hojas"
+          }
+        ]
       },
       {
         "id": "v2_11256",
@@ -8087,7 +8237,13 @@
         "destacado": false,
         "sintacc": false,
         "v2": true,
-        "img": ""
+        "img": "",
+        "extra": [
+          {
+            "b": "basicos",
+            "cat": "Cuadernos y hojas"
+          }
+        ]
       },
       {
         "id": "v2_10043",
@@ -8103,7 +8259,13 @@
         "destacado": false,
         "sintacc": false,
         "v2": true,
-        "img": ""
+        "img": "",
+        "extra": [
+          {
+            "b": "basicos",
+            "cat": "Cuadernos y hojas"
+          }
+        ]
       },
       {
         "id": "v2_10042",
@@ -8119,7 +8281,13 @@
         "destacado": false,
         "sintacc": false,
         "v2": true,
-        "img": ""
+        "img": "",
+        "extra": [
+          {
+            "b": "basicos",
+            "cat": "Cuadernos y hojas"
+          }
+        ]
       },
       {
         "id": "v2_10041",
@@ -8135,7 +8303,13 @@
         "destacado": false,
         "sintacc": false,
         "v2": true,
-        "img": ""
+        "img": "",
+        "extra": [
+          {
+            "b": "basicos",
+            "cat": "Cuadernos y hojas"
+          }
+        ]
       },
       {
         "id": "v2_10040",
@@ -8151,7 +8325,13 @@
         "destacado": false,
         "sintacc": false,
         "v2": true,
-        "img": ""
+        "img": "",
+        "extra": [
+          {
+            "b": "basicos",
+            "cat": "Cuadernos y hojas"
+          }
+        ]
       },
       {
         "id": "v2_10058",
@@ -8167,7 +8347,13 @@
         "destacado": false,
         "sintacc": false,
         "v2": true,
-        "img": ""
+        "img": "",
+        "extra": [
+          {
+            "b": "basicos",
+            "cat": "Cuadernos y hojas"
+          }
+        ]
       },
       {
         "id": "v2_10057",
@@ -8183,7 +8369,13 @@
         "destacado": false,
         "sintacc": false,
         "v2": true,
-        "img": ""
+        "img": "",
+        "extra": [
+          {
+            "b": "basicos",
+            "cat": "Cuadernos y hojas"
+          }
+        ]
       },
       {
         "id": "v2_11160",
@@ -8279,7 +8471,13 @@
         "destacado": false,
         "sintacc": false,
         "v2": true,
-        "img": ""
+        "img": "",
+        "extra": [
+          {
+            "b": "basicos",
+            "cat": "Cuadernos y hojas"
+          }
+        ]
       },
       {
         "id": "v2_11056",
@@ -8295,7 +8493,13 @@
         "destacado": false,
         "sintacc": false,
         "v2": true,
-        "img": ""
+        "img": "",
+        "extra": [
+          {
+            "b": "basicos",
+            "cat": "Cuadernos y hojas"
+          }
+        ]
       },
       {
         "id": "v2_10044",
@@ -8311,7 +8515,13 @@
         "destacado": false,
         "sintacc": false,
         "v2": true,
-        "img": ""
+        "img": "",
+        "extra": [
+          {
+            "b": "basicos",
+            "cat": "Cuadernos y hojas"
+          }
+        ]
       },
       {
         "id": "v2_11177",
@@ -8327,7 +8537,13 @@
         "destacado": false,
         "sintacc": false,
         "v2": true,
-        "img": ""
+        "img": "",
+        "extra": [
+          {
+            "b": "basicos",
+            "cat": "Cuadernos y hojas"
+          }
+        ]
       },
       {
         "id": "v2_11171",
@@ -8343,7 +8559,13 @@
         "destacado": false,
         "sintacc": false,
         "v2": true,
-        "img": ""
+        "img": "",
+        "extra": [
+          {
+            "b": "basicos",
+            "cat": "Cuadernos y hojas"
+          }
+        ]
       },
       {
         "id": "v2_11170",
@@ -8359,7 +8581,13 @@
         "destacado": false,
         "sintacc": false,
         "v2": true,
-        "img": ""
+        "img": "",
+        "extra": [
+          {
+            "b": "basicos",
+            "cat": "Cuadernos y hojas"
+          }
+        ]
       },
       {
         "id": "v2_10750",
@@ -8621,7 +8849,13 @@
         "destacado": false,
         "sintacc": false,
         "v2": true,
-        "img": "https://xxlgsipmocwizhafinwr.supabase.co/storage/v1/object/public/fotos-productos/90048.webp"
+        "img": "https://xxlgsipmocwizhafinwr.supabase.co/storage/v1/object/public/fotos-productos/90048.webp",
+        "extra": [
+          {
+            "b": "basicos",
+            "cat": "Útiles y organización"
+          }
+        ]
       },
       {
         "id": "v2_90049",
@@ -8973,7 +9207,13 @@
         "destacado": false,
         "sintacc": false,
         "v2": true,
-        "img": ""
+        "img": "",
+        "extra": [
+          {
+            "b": "basicos",
+            "cat": "Útiles y organización"
+          }
+        ]
       },
       {
         "id": "v2_11211",
@@ -8989,7 +9229,13 @@
         "destacado": false,
         "sintacc": false,
         "v2": true,
-        "img": ""
+        "img": "",
+        "extra": [
+          {
+            "b": "basicos",
+            "cat": "Útiles y organización"
+          }
+        ]
       },
       {
         "id": "v2_90444",
@@ -10109,7 +10355,13 @@
         "destacado": false,
         "sintacc": false,
         "v2": true,
-        "img": ""
+        "img": "",
+        "extra": [
+          {
+            "b": "basicos",
+            "cat": "Cuadernos y hojas"
+          }
+        ]
       },
       {
         "id": "v2_10608",
@@ -10141,7 +10393,13 @@
         "destacado": false,
         "sintacc": false,
         "v2": true,
-        "img": ""
+        "img": "",
+        "extra": [
+          {
+            "b": "basicos",
+            "cat": "Cuadernos y hojas"
+          }
+        ]
       },
       {
         "id": "v2_11060",
@@ -10189,7 +10447,13 @@
         "destacado": false,
         "sintacc": false,
         "v2": true,
-        "img": ""
+        "img": "",
+        "extra": [
+          {
+            "b": "basicos",
+            "cat": "Cuadernos y hojas"
+          }
+        ]
       },
       {
         "id": "v2_12451",
@@ -10205,7 +10469,13 @@
         "destacado": false,
         "sintacc": false,
         "v2": true,
-        "img": ""
+        "img": "",
+        "extra": [
+          {
+            "b": "basicos",
+            "cat": "Cuadernos y hojas"
+          }
+        ]
       },
       {
         "id": "v2_11063",
@@ -10627,7 +10897,13 @@
         "destacado": false,
         "sintacc": false,
         "v2": true,
-        "img": "https://xxlgsipmocwizhafinwr.supabase.co/storage/v1/object/public/fotos-productos/90114.webp"
+        "img": "https://xxlgsipmocwizhafinwr.supabase.co/storage/v1/object/public/fotos-productos/90114.webp",
+        "extra": [
+          {
+            "b": "basicos",
+            "cat": "Cuadernos y hojas"
+          }
+        ]
       },
       {
         "id": "v2_90113",
@@ -10771,7 +11047,13 @@
         "destacado": false,
         "sintacc": false,
         "v2": true,
-        "img": ""
+        "img": "",
+        "extra": [
+          {
+            "b": "basicos",
+            "cat": "Cuadernos y hojas"
+          }
+        ]
       },
       {
         "id": "v2_10171",
@@ -10787,7 +11069,13 @@
         "destacado": false,
         "sintacc": false,
         "v2": true,
-        "img": ""
+        "img": "",
+        "extra": [
+          {
+            "b": "basicos",
+            "cat": "Cuadernos y hojas"
+          }
+        ]
       },
       {
         "id": "v2_19370",
@@ -10803,7 +11091,13 @@
         "destacado": false,
         "sintacc": false,
         "v2": true,
-        "img": ""
+        "img": "",
+        "extra": [
+          {
+            "b": "basicos",
+            "cat": "Cuadernos y hojas"
+          }
+        ]
       },
       {
         "id": "v2_1110",
@@ -11059,7 +11353,13 @@
         "destacado": false,
         "sintacc": false,
         "v2": true,
-        "img": ""
+        "img": "",
+        "extra": [
+          {
+            "b": "basicos",
+            "cat": "Cuadernos y hojas"
+          }
+        ]
       },
       {
         "id": "v2_10773",
@@ -12783,7 +13083,13 @@
         "destacado": false,
         "sintacc": false,
         "v2": true,
-        "img": ""
+        "img": "",
+        "extra": [
+          {
+            "b": "basicos",
+            "cat": "Útiles y organización"
+          }
+        ]
       },
       {
         "id": "v2_10175",
@@ -15211,7 +15517,13 @@
         "destacado": false,
         "sintacc": false,
         "v2": true,
-        "img": "https://xxlgsipmocwizhafinwr.supabase.co/storage/v1/object/public/fotos-productos/80104.webp"
+        "img": "https://xxlgsipmocwizhafinwr.supabase.co/storage/v1/object/public/fotos-productos/80104.webp",
+        "extra": [
+          {
+            "b": "basicos",
+            "cat": "Cintas adhesivas y embalaje"
+          }
+        ]
       },
       {
         "id": "v2_80105",
@@ -15249,7 +15561,13 @@
         "destacado": false,
         "sintacc": false,
         "v2": true,
-        "img": "https://xxlgsipmocwizhafinwr.supabase.co/storage/v1/object/public/fotos-productos/80106.webp"
+        "img": "https://xxlgsipmocwizhafinwr.supabase.co/storage/v1/object/public/fotos-productos/80106.webp",
+        "extra": [
+          {
+            "b": "basicos",
+            "cat": "Cintas adhesivas y embalaje"
+          }
+        ]
       },
       {
         "id": "v2_80207",
@@ -15757,7 +16075,13 @@
         "destacado": false,
         "sintacc": false,
         "v2": true,
-        "img": "https://xxlgsipmocwizhafinwr.supabase.co/storage/v1/object/public/fotos-productos/85252.webp"
+        "img": "https://xxlgsipmocwizhafinwr.supabase.co/storage/v1/object/public/fotos-productos/85252.webp",
+        "extra": [
+          {
+            "b": "basicos",
+            "cat": "Correctores y resaltadores"
+          }
+        ]
       },
       {
         "id": "v2_10308",
@@ -15789,7 +16113,13 @@
         "destacado": false,
         "sintacc": false,
         "v2": true,
-        "img": ""
+        "img": "",
+        "extra": [
+          {
+            "b": "basicos",
+            "cat": "Correctores y resaltadores"
+          }
+        ]
       },
       {
         "id": "v2_10252",
@@ -15965,7 +16295,13 @@
         "destacado": false,
         "sintacc": false,
         "v2": true,
-        "img": ""
+        "img": "",
+        "extra": [
+          {
+            "b": "basicos",
+            "cat": "Color y arte"
+          }
+        ]
       },
       {
         "id": "v2_90326",
@@ -15981,7 +16317,13 @@
         "destacado": false,
         "sintacc": false,
         "v2": true,
-        "img": "https://xxlgsipmocwizhafinwr.supabase.co/storage/v1/object/public/fotos-productos/90326.webp"
+        "img": "https://xxlgsipmocwizhafinwr.supabase.co/storage/v1/object/public/fotos-productos/90326.webp",
+        "extra": [
+          {
+            "b": "basicos",
+            "cat": "Color y arte"
+          }
+        ]
       },
       {
         "id": "v2_90324",
@@ -15997,7 +16339,13 @@
         "destacado": false,
         "sintacc": false,
         "v2": true,
-        "img": "https://xxlgsipmocwizhafinwr.supabase.co/storage/v1/object/public/fotos-productos/90324.webp"
+        "img": "https://xxlgsipmocwizhafinwr.supabase.co/storage/v1/object/public/fotos-productos/90324.webp",
+        "extra": [
+          {
+            "b": "basicos",
+            "cat": "Color y arte"
+          }
+        ]
       },
       {
         "id": "v2_696_3",
@@ -16045,7 +16393,13 @@
         "destacado": false,
         "sintacc": false,
         "v2": true,
-        "img": ""
+        "img": "",
+        "extra": [
+          {
+            "b": "basicos",
+            "cat": "Cuadernos y hojas"
+          }
+        ]
       },
       {
         "id": "v2_84752",
@@ -16093,7 +16447,13 @@
         "destacado": false,
         "sintacc": false,
         "v2": true,
-        "img": ""
+        "img": "",
+        "extra": [
+          {
+            "b": "basicos",
+            "cat": "Cuadernos y hojas"
+          }
+        ]
       },
       {
         "id": "v2_84530",
@@ -16125,7 +16485,13 @@
         "destacado": false,
         "sintacc": false,
         "v2": true,
-        "img": ""
+        "img": "",
+        "extra": [
+          {
+            "b": "basicos",
+            "cat": "Cuadernos y hojas"
+          }
+        ]
       },
       {
         "id": "v2_84540",
@@ -16141,7 +16507,13 @@
         "destacado": false,
         "sintacc": false,
         "v2": true,
-        "img": ""
+        "img": "",
+        "extra": [
+          {
+            "b": "basicos",
+            "cat": "Cuadernos y hojas"
+          }
+        ]
       },
       {
         "id": "v2_84550",
@@ -16173,7 +16545,13 @@
         "destacado": false,
         "sintacc": false,
         "v2": true,
-        "img": ""
+        "img": "",
+        "extra": [
+          {
+            "b": "basicos",
+            "cat": "Cuadernos y hojas"
+          }
+        ]
       },
       {
         "id": "v2_84700",
@@ -16237,7 +16615,13 @@
         "destacado": false,
         "sintacc": false,
         "v2": true,
-        "img": ""
+        "img": "",
+        "extra": [
+          {
+            "b": "basicos",
+            "cat": "Cuadernos y hojas"
+          }
+        ]
       },
       {
         "id": "v2_84001",
@@ -16253,7 +16637,13 @@
         "destacado": false,
         "sintacc": false,
         "v2": true,
-        "img": ""
+        "img": "",
+        "extra": [
+          {
+            "b": "basicos",
+            "cat": "Cuadernos y hojas"
+          }
+        ]
       },
       {
         "id": "v2_84012",
@@ -18403,7 +18793,13 @@
         "destacado": false,
         "sintacc": false,
         "v2": true,
-        "img": ""
+        "img": "",
+        "extra": [
+          {
+            "b": "basicos",
+            "cat": "Escritura"
+          }
+        ]
       },
       {
         "id": "v2_12473",
@@ -18419,7 +18815,13 @@
         "destacado": false,
         "sintacc": false,
         "v2": true,
-        "img": ""
+        "img": "",
+        "extra": [
+          {
+            "b": "basicos",
+            "cat": "Escritura"
+          }
+        ]
       },
       {
         "id": "v2_90401",
@@ -20023,7 +20425,13 @@
         "destacado": false,
         "sintacc": false,
         "v2": true,
-        "img": "https://xxlgsipmocwizhafinwr.supabase.co/storage/v1/object/public/fotos-productos/90472.webp"
+        "img": "https://xxlgsipmocwizhafinwr.supabase.co/storage/v1/object/public/fotos-productos/90472.webp",
+        "extra": [
+          {
+            "b": "basicos",
+            "cat": "Color y arte"
+          }
+        ]
       },
       {
         "id": "v2_90473",
@@ -20039,7 +20447,13 @@
         "destacado": false,
         "sintacc": false,
         "v2": true,
-        "img": "https://xxlgsipmocwizhafinwr.supabase.co/storage/v1/object/public/fotos-productos/90473.webp"
+        "img": "https://xxlgsipmocwizhafinwr.supabase.co/storage/v1/object/public/fotos-productos/90473.webp",
+        "extra": [
+          {
+            "b": "basicos",
+            "cat": "Color y arte"
+          }
+        ]
       },
       {
         "id": "v2_90480",
@@ -20077,7 +20491,13 @@
         "destacado": false,
         "sintacc": false,
         "v2": true,
-        "img": "https://xxlgsipmocwizhafinwr.supabase.co/storage/v1/object/public/fotos-productos/90481.webp"
+        "img": "https://xxlgsipmocwizhafinwr.supabase.co/storage/v1/object/public/fotos-productos/90481.webp",
+        "extra": [
+          {
+            "b": "basicos",
+            "cat": "Escritura"
+          }
+        ]
       },
       {
         "id": "v2_90484",
@@ -20093,7 +20513,13 @@
         "destacado": false,
         "sintacc": false,
         "v2": true,
-        "img": "https://xxlgsipmocwizhafinwr.supabase.co/storage/v1/object/public/fotos-productos/90484.webp"
+        "img": "https://xxlgsipmocwizhafinwr.supabase.co/storage/v1/object/public/fotos-productos/90484.webp",
+        "extra": [
+          {
+            "b": "basicos",
+            "cat": "Escritura"
+          }
+        ]
       },
       {
         "id": "v2_90471",
@@ -20109,7 +20535,13 @@
         "destacado": false,
         "sintacc": false,
         "v2": true,
-        "img": ""
+        "img": "",
+        "extra": [
+          {
+            "b": "basicos",
+            "cat": "Color y arte"
+          }
+        ]
       },
       {
         "id": "v2_90482",
@@ -20147,7 +20579,13 @@
         "destacado": false,
         "sintacc": false,
         "v2": true,
-        "img": "https://xxlgsipmocwizhafinwr.supabase.co/storage/v1/object/public/fotos-productos/90483.webp"
+        "img": "https://xxlgsipmocwizhafinwr.supabase.co/storage/v1/object/public/fotos-productos/90483.webp",
+        "extra": [
+          {
+            "b": "basicos",
+            "cat": "Color y arte"
+          }
+        ]
       },
       {
         "id": "v2_90485",
@@ -20185,7 +20623,13 @@
         "destacado": false,
         "sintacc": false,
         "v2": true,
-        "img": ""
+        "img": "",
+        "extra": [
+          {
+            "b": "basicos",
+            "cat": "Color y arte"
+          }
+        ]
       },
       {
         "id": "v2_90489",
@@ -20201,7 +20645,13 @@
         "destacado": false,
         "sintacc": false,
         "v2": true,
-        "img": ""
+        "img": "",
+        "extra": [
+          {
+            "b": "basicos",
+            "cat": "Color y arte"
+          }
+        ]
       },
       {
         "id": "v2_90490",
@@ -20217,7 +20667,13 @@
         "destacado": false,
         "sintacc": false,
         "v2": true,
-        "img": "https://xxlgsipmocwizhafinwr.supabase.co/storage/v1/object/public/fotos-productos/90490.webp"
+        "img": "https://xxlgsipmocwizhafinwr.supabase.co/storage/v1/object/public/fotos-productos/90490.webp",
+        "extra": [
+          {
+            "b": "basicos",
+            "cat": "Color y arte"
+          }
+        ]
       },
       {
         "id": "v2_91524",
@@ -20233,7 +20689,13 @@
         "destacado": false,
         "sintacc": false,
         "v2": true,
-        "img": "https://xxlgsipmocwizhafinwr.supabase.co/storage/v1/object/public/fotos-productos/91524.webp"
+        "img": "https://xxlgsipmocwizhafinwr.supabase.co/storage/v1/object/public/fotos-productos/91524.webp",
+        "extra": [
+          {
+            "b": "basicos",
+            "cat": "Color y arte"
+          }
+        ]
       },
       {
         "id": "v2_11470",
@@ -20281,7 +20743,13 @@
         "destacado": false,
         "sintacc": false,
         "v2": true,
-        "img": ""
+        "img": "",
+        "extra": [
+          {
+            "b": "basicos",
+            "cat": "Escritura"
+          }
+        ]
       },
       {
         "id": "v2_11469",
@@ -20297,7 +20765,13 @@
         "destacado": false,
         "sintacc": false,
         "v2": true,
-        "img": ""
+        "img": "",
+        "extra": [
+          {
+            "b": "basicos",
+            "cat": "Escritura"
+          }
+        ]
       },
       {
         "id": "v2_10470",
@@ -20313,7 +20787,13 @@
         "destacado": false,
         "sintacc": false,
         "v2": true,
-        "img": ""
+        "img": "",
+        "extra": [
+          {
+            "b": "basicos",
+            "cat": "Color y arte"
+          }
+        ]
       },
       {
         "id": "v2_10471",
@@ -20329,7 +20809,13 @@
         "destacado": false,
         "sintacc": false,
         "v2": true,
-        "img": ""
+        "img": "",
+        "extra": [
+          {
+            "b": "basicos",
+            "cat": "Color y arte"
+          }
+        ]
       },
       {
         "id": "v2_10472",
@@ -20345,7 +20831,13 @@
         "destacado": false,
         "sintacc": false,
         "v2": true,
-        "img": ""
+        "img": "",
+        "extra": [
+          {
+            "b": "basicos",
+            "cat": "Color y arte"
+          }
+        ]
       },
       {
         "id": "v2_10475",
@@ -20361,7 +20853,13 @@
         "destacado": false,
         "sintacc": false,
         "v2": true,
-        "img": ""
+        "img": "",
+        "extra": [
+          {
+            "b": "basicos",
+            "cat": "Color y arte"
+          }
+        ]
       },
       {
         "id": "v2_10473",
@@ -20377,7 +20875,13 @@
         "destacado": false,
         "sintacc": false,
         "v2": true,
-        "img": ""
+        "img": "",
+        "extra": [
+          {
+            "b": "basicos",
+            "cat": "Color y arte"
+          }
+        ]
       },
       {
         "id": "v2_10474",
@@ -20393,7 +20897,13 @@
         "destacado": false,
         "sintacc": false,
         "v2": true,
-        "img": ""
+        "img": "",
+        "extra": [
+          {
+            "b": "basicos",
+            "cat": "Color y arte"
+          }
+        ]
       },
       {
         "id": "v2_10451",
@@ -20409,7 +20919,13 @@
         "destacado": false,
         "sintacc": false,
         "v2": true,
-        "img": ""
+        "img": "",
+        "extra": [
+          {
+            "b": "basicos",
+            "cat": "Color y arte"
+          }
+        ]
       },
       {
         "id": "v2_10510",
@@ -20425,7 +20941,13 @@
         "destacado": false,
         "sintacc": false,
         "v2": true,
-        "img": ""
+        "img": "",
+        "extra": [
+          {
+            "b": "basicos",
+            "cat": "Color y arte"
+          }
+        ]
       },
       {
         "id": "v2_10522",
@@ -20441,7 +20963,13 @@
         "destacado": false,
         "sintacc": false,
         "v2": true,
-        "img": ""
+        "img": "",
+        "extra": [
+          {
+            "b": "basicos",
+            "cat": "Color y arte"
+          }
+        ]
       },
       {
         "id": "v2_14207",
@@ -20457,7 +20985,13 @@
         "destacado": false,
         "sintacc": false,
         "v2": true,
-        "img": ""
+        "img": "",
+        "extra": [
+          {
+            "b": "basicos",
+            "cat": "Color y arte"
+          }
+        ]
       },
       {
         "id": "v2_14208",
@@ -20473,7 +21007,13 @@
         "destacado": false,
         "sintacc": false,
         "v2": true,
-        "img": ""
+        "img": "",
+        "extra": [
+          {
+            "b": "basicos",
+            "cat": "Color y arte"
+          }
+        ]
       },
       {
         "id": "v2_11614",
@@ -21243,7 +21783,13 @@
         "destacado": false,
         "sintacc": false,
         "v2": true,
-        "img": "https://xxlgsipmocwizhafinwr.supabase.co/storage/v1/object/public/fotos-productos/90011.webp"
+        "img": "https://xxlgsipmocwizhafinwr.supabase.co/storage/v1/object/public/fotos-productos/90011.webp",
+        "extra": [
+          {
+            "b": "basicos",
+            "cat": "Marcadores y pizarra"
+          }
+        ]
       },
       {
         "id": "v2_85032",
@@ -21307,7 +21853,13 @@
         "destacado": false,
         "sintacc": false,
         "v2": true,
-        "img": "https://xxlgsipmocwizhafinwr.supabase.co/storage/v1/object/public/fotos-productos/85533.webp"
+        "img": "https://xxlgsipmocwizhafinwr.supabase.co/storage/v1/object/public/fotos-productos/85533.webp",
+        "extra": [
+          {
+            "b": "basicos",
+            "cat": "Marcadores y pizarra"
+          }
+        ]
       },
       {
         "id": "v2_85534",
@@ -21345,7 +21897,13 @@
         "destacado": false,
         "sintacc": false,
         "v2": true,
-        "img": ""
+        "img": "",
+        "extra": [
+          {
+            "b": "basicos",
+            "cat": "Marcadores y pizarra"
+          }
+        ]
       },
       {
         "id": "v2_85536",
@@ -21361,7 +21919,13 @@
         "destacado": false,
         "sintacc": false,
         "v2": true,
-        "img": ""
+        "img": "",
+        "extra": [
+          {
+            "b": "basicos",
+            "cat": "Marcadores y pizarra"
+          }
+        ]
       },
       {
         "id": "v2_85553",
@@ -21377,7 +21941,13 @@
         "destacado": false,
         "sintacc": false,
         "v2": true,
-        "img": ""
+        "img": "",
+        "extra": [
+          {
+            "b": "basicos",
+            "cat": "Marcadores y pizarra"
+          }
+        ]
       },
       {
         "id": "v2_85539",
@@ -21441,7 +22011,13 @@
         "destacado": false,
         "sintacc": false,
         "v2": true,
-        "img": "https://xxlgsipmocwizhafinwr.supabase.co/storage/v1/object/public/fotos-productos/90491.webp"
+        "img": "https://xxlgsipmocwizhafinwr.supabase.co/storage/v1/object/public/fotos-productos/90491.webp",
+        "extra": [
+          {
+            "b": "basicos",
+            "cat": "Marcadores y pizarra"
+          }
+        ]
       },
       {
         "id": "v2_90492",
@@ -21457,7 +22033,13 @@
         "destacado": false,
         "sintacc": false,
         "v2": true,
-        "img": "https://xxlgsipmocwizhafinwr.supabase.co/storage/v1/object/public/fotos-productos/90492.webp"
+        "img": "https://xxlgsipmocwizhafinwr.supabase.co/storage/v1/object/public/fotos-productos/90492.webp",
+        "extra": [
+          {
+            "b": "basicos",
+            "cat": "Marcadores y pizarra"
+          }
+        ]
       },
       {
         "id": "v2_90493",
@@ -21473,7 +22055,13 @@
         "destacado": false,
         "sintacc": false,
         "v2": true,
-        "img": "https://xxlgsipmocwizhafinwr.supabase.co/storage/v1/object/public/fotos-productos/90493.webp"
+        "img": "https://xxlgsipmocwizhafinwr.supabase.co/storage/v1/object/public/fotos-productos/90493.webp",
+        "extra": [
+          {
+            "b": "basicos",
+            "cat": "Marcadores y pizarra"
+          }
+        ]
       },
       {
         "id": "v2_99501",
@@ -21713,7 +22301,13 @@
         "destacado": false,
         "sintacc": false,
         "v2": true,
-        "img": ""
+        "img": "",
+        "extra": [
+          {
+            "b": "basicos",
+            "cat": "Marcadores y pizarra"
+          }
+        ]
       },
       {
         "id": "v2_11611",
@@ -21729,7 +22323,13 @@
         "destacado": false,
         "sintacc": false,
         "v2": true,
-        "img": ""
+        "img": "",
+        "extra": [
+          {
+            "b": "basicos",
+            "cat": "Marcadores y pizarra"
+          }
+        ]
       },
       {
         "id": "v2_11612",
@@ -21745,7 +22345,13 @@
         "destacado": false,
         "sintacc": false,
         "v2": true,
-        "img": ""
+        "img": "",
+        "extra": [
+          {
+            "b": "basicos",
+            "cat": "Marcadores y pizarra"
+          }
+        ]
       },
       {
         "id": "v2_11613",
@@ -21761,7 +22367,13 @@
         "destacado": false,
         "sintacc": false,
         "v2": true,
-        "img": ""
+        "img": "",
+        "extra": [
+          {
+            "b": "basicos",
+            "cat": "Marcadores y pizarra"
+          }
+        ]
       },
       {
         "id": "v2_85013",
@@ -21793,7 +22405,13 @@
         "destacado": false,
         "sintacc": false,
         "v2": true,
-        "img": "https://xxlgsipmocwizhafinwr.supabase.co/storage/v1/object/public/fotos-productos/85545.webp"
+        "img": "https://xxlgsipmocwizhafinwr.supabase.co/storage/v1/object/public/fotos-productos/85545.webp",
+        "extra": [
+          {
+            "b": "basicos",
+            "cat": "Marcadores y pizarra"
+          }
+        ]
       },
       {
         "id": "v2_85546",
@@ -21809,7 +22427,13 @@
         "destacado": false,
         "sintacc": false,
         "v2": true,
-        "img": "https://xxlgsipmocwizhafinwr.supabase.co/storage/v1/object/public/fotos-productos/85546.webp"
+        "img": "https://xxlgsipmocwizhafinwr.supabase.co/storage/v1/object/public/fotos-productos/85546.webp",
+        "extra": [
+          {
+            "b": "basicos",
+            "cat": "Marcadores y pizarra"
+          }
+        ]
       },
       {
         "id": "v2_85560",
@@ -21905,7 +22529,13 @@
         "destacado": false,
         "sintacc": false,
         "v2": true,
-        "img": "https://xxlgsipmocwizhafinwr.supabase.co/storage/v1/object/public/fotos-productos/85541.webp"
+        "img": "https://xxlgsipmocwizhafinwr.supabase.co/storage/v1/object/public/fotos-productos/85541.webp",
+        "extra": [
+          {
+            "b": "basicos",
+            "cat": "Marcadores y pizarra"
+          }
+        ]
       },
       {
         "id": "v2_85547",
@@ -21921,7 +22551,13 @@
         "destacado": false,
         "sintacc": false,
         "v2": true,
-        "img": "https://xxlgsipmocwizhafinwr.supabase.co/storage/v1/object/public/fotos-productos/85547.webp"
+        "img": "https://xxlgsipmocwizhafinwr.supabase.co/storage/v1/object/public/fotos-productos/85547.webp",
+        "extra": [
+          {
+            "b": "basicos",
+            "cat": "Marcadores y pizarra"
+          }
+        ]
       },
       {
         "id": "v2_85540",
@@ -21985,7 +22621,13 @@
         "destacado": false,
         "sintacc": false,
         "v2": true,
-        "img": "https://xxlgsipmocwizhafinwr.supabase.co/storage/v1/object/public/fotos-productos/85130.webp"
+        "img": "https://xxlgsipmocwizhafinwr.supabase.co/storage/v1/object/public/fotos-productos/85130.webp",
+        "extra": [
+          {
+            "b": "basicos",
+            "cat": "Marcadores y pizarra"
+          }
+        ]
       },
       {
         "id": "v2_10130",
@@ -22017,7 +22659,13 @@
         "destacado": false,
         "sintacc": false,
         "v2": true,
-        "img": "https://xxlgsipmocwizhafinwr.supabase.co/storage/v1/object/public/fotos-productos/90074.webp"
+        "img": "https://xxlgsipmocwizhafinwr.supabase.co/storage/v1/object/public/fotos-productos/90074.webp",
+        "extra": [
+          {
+            "b": "basicos",
+            "cat": "Marcadores y pizarra"
+          }
+        ]
       },
       {
         "id": "v2_85009",
@@ -22049,7 +22697,13 @@
         "destacado": false,
         "sintacc": false,
         "v2": true,
-        "img": "https://xxlgsipmocwizhafinwr.supabase.co/storage/v1/object/public/fotos-productos/85537.webp"
+        "img": "https://xxlgsipmocwizhafinwr.supabase.co/storage/v1/object/public/fotos-productos/85537.webp",
+        "extra": [
+          {
+            "b": "basicos",
+            "cat": "Marcadores y pizarra"
+          }
+        ]
       },
       {
         "id": "v2_85557",
@@ -22065,7 +22719,13 @@
         "destacado": false,
         "sintacc": false,
         "v2": true,
-        "img": "https://xxlgsipmocwizhafinwr.supabase.co/storage/v1/object/public/fotos-productos/85557.webp"
+        "img": "https://xxlgsipmocwizhafinwr.supabase.co/storage/v1/object/public/fotos-productos/85557.webp",
+        "extra": [
+          {
+            "b": "basicos",
+            "cat": "Marcadores y pizarra"
+          }
+        ]
       },
       {
         "id": "v2_90189",
@@ -26559,7 +27219,13 @@
         "destacado": false,
         "sintacc": false,
         "v2": true,
-        "img": ""
+        "img": "",
+        "extra": [
+          {
+            "b": "basicos",
+            "cat": "Escritura"
+          }
+        ]
       },
       {
         "id": "v2_93016",
@@ -26575,7 +27241,13 @@
         "destacado": false,
         "sintacc": false,
         "v2": true,
-        "img": ""
+        "img": "",
+        "extra": [
+          {
+            "b": "basicos",
+            "cat": "Escritura"
+          }
+        ]
       },
       {
         "id": "v2_10645",
@@ -26945,7 +27617,13 @@
         "destacado": false,
         "sintacc": false,
         "v2": true,
-        "img": "https://xxlgsipmocwizhafinwr.supabase.co/storage/v1/object/public/fotos-productos/85007.webp"
+        "img": "https://xxlgsipmocwizhafinwr.supabase.co/storage/v1/object/public/fotos-productos/85007.webp",
+        "extra": [
+          {
+            "b": "basicos",
+            "cat": "Correctores y resaltadores"
+          }
+        ]
       },
       {
         "id": "v2_85010",
@@ -26961,7 +27639,13 @@
         "destacado": false,
         "sintacc": false,
         "v2": true,
-        "img": "https://xxlgsipmocwizhafinwr.supabase.co/storage/v1/object/public/fotos-productos/85010.webp"
+        "img": "https://xxlgsipmocwizhafinwr.supabase.co/storage/v1/object/public/fotos-productos/85010.webp",
+        "extra": [
+          {
+            "b": "basicos",
+            "cat": "Correctores y resaltadores"
+          }
+        ]
       },
       {
         "id": "v2_85040",
@@ -26977,7 +27661,13 @@
         "destacado": false,
         "sintacc": false,
         "v2": true,
-        "img": "https://xxlgsipmocwizhafinwr.supabase.co/storage/v1/object/public/fotos-productos/85040.webp"
+        "img": "https://xxlgsipmocwizhafinwr.supabase.co/storage/v1/object/public/fotos-productos/85040.webp",
+        "extra": [
+          {
+            "b": "basicos",
+            "cat": "Correctores y resaltadores"
+          }
+        ]
       },
       {
         "id": "v2_85128",
@@ -26993,7 +27683,13 @@
         "destacado": false,
         "sintacc": false,
         "v2": true,
-        "img": "https://xxlgsipmocwizhafinwr.supabase.co/storage/v1/object/public/fotos-productos/85128.webp"
+        "img": "https://xxlgsipmocwizhafinwr.supabase.co/storage/v1/object/public/fotos-productos/85128.webp",
+        "extra": [
+          {
+            "b": "basicos",
+            "cat": "Correctores y resaltadores"
+          }
+        ]
       },
       {
         "id": "v2_85129",
@@ -27009,7 +27705,13 @@
         "destacado": false,
         "sintacc": false,
         "v2": true,
-        "img": "https://xxlgsipmocwizhafinwr.supabase.co/storage/v1/object/public/fotos-productos/85129.webp"
+        "img": "https://xxlgsipmocwizhafinwr.supabase.co/storage/v1/object/public/fotos-productos/85129.webp",
+        "extra": [
+          {
+            "b": "basicos",
+            "cat": "Correctores y resaltadores"
+          }
+        ]
       },
       {
         "id": "v2_85548",
@@ -27025,7 +27727,13 @@
         "destacado": false,
         "sintacc": false,
         "v2": true,
-        "img": "https://xxlgsipmocwizhafinwr.supabase.co/storage/v1/object/public/fotos-productos/85548.webp"
+        "img": "https://xxlgsipmocwizhafinwr.supabase.co/storage/v1/object/public/fotos-productos/85548.webp",
+        "extra": [
+          {
+            "b": "basicos",
+            "cat": "Correctores y resaltadores"
+          }
+        ]
       },
       {
         "id": "v2_85572",
@@ -27041,7 +27749,13 @@
         "destacado": false,
         "sintacc": false,
         "v2": true,
-        "img": ""
+        "img": "",
+        "extra": [
+          {
+            "b": "basicos",
+            "cat": "Correctores y resaltadores"
+          }
+        ]
       },
       {
         "id": "v2_91236",
@@ -29488,7 +30202,8 @@
             "b": "basicos",
             "cat": "Escritura"
           }
-        ]
+        ],
+        "img": "https://xxlgsipmocwizhafinwr.supabase.co/storage/v1/object/public/fotos-productos/BPSGG.webp"
       },
       {
         "id": "mapa_bl_fr7",
@@ -29733,7 +30448,8 @@
             "b": "basicos",
             "cat": "Correctores y resaltadores"
           }
-        ]
+        ],
+        "img": "https://xxlgsipmocwizhafinwr.supabase.co/storage/v1/object/public/fotos-productos/E-7410.webp"
       },
       {
         "id": "mapa_marma",
@@ -29866,7 +30582,8 @@
             "b": "basicos",
             "cat": "Color y arte"
           }
-        ]
+        ],
+        "img": "https://xxlgsipmocwizhafinwr.supabase.co/storage/v1/object/public/fotos-productos/143C12.webp"
       },
       {
         "id": "mapa_143c24",
@@ -29887,7 +30604,8 @@
             "b": "basicos",
             "cat": "Color y arte"
           }
-        ]
+        ],
+        "img": "https://xxlgsipmocwizhafinwr.supabase.co/storage/v1/object/public/fotos-productos/143C24.webp"
       },
       {
         "id": "mapa_972397",
@@ -30020,7 +30738,8 @@
             "b": "basicos",
             "cat": "Pegar y cortar"
           }
-        ]
+        ],
+        "img": "https://xxlgsipmocwizhafinwr.supabase.co/storage/v1/object/public/fotos-productos/JUN30-24.webp"
       },
       {
         "id": "mapa_jun60_24",
@@ -30041,7 +30760,8 @@
             "b": "basicos",
             "cat": "Pegar y cortar"
           }
-        ]
+        ],
+        "img": "https://xxlgsipmocwizhafinwr.supabase.co/storage/v1/object/public/fotos-productos/JUN60-24.webp"
       },
       {
         "id": "mapa_sil30_24",
