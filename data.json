@@ -7317,13 +7317,7 @@
         "destacado": false,
         "sintacc": false,
         "v2": true,
-        "img": "",
-        "extra": [
-          {
-            "b": "basicos",
-            "cat": "Cuadernos y hojas"
-          }
-        ]
+        "img": ""
       },
       {
         "id": "v2_1721DES",
@@ -18767,7 +18761,7 @@
         "present": "por unidad",
         "emoji": "📎",
         "venta": 1,
-        "activo": true,
+        "activo": false,
         "destacado": false,
         "sintacc": false,
         "v2": true,
@@ -18789,7 +18783,7 @@
         "present": "por unidad",
         "emoji": "📎",
         "venta": 1,
-        "activo": true,
+        "activo": false,
         "destacado": false,
         "sintacc": false,
         "v2": true,
@@ -18811,7 +18805,7 @@
         "present": "por unidad",
         "emoji": "📎",
         "venta": 1,
-        "activo": true,
+        "activo": false,
         "destacado": false,
         "sintacc": false,
         "v2": true,
@@ -18825,19 +18819,25 @@
       },
       {
         "id": "v2_90401",
-        "name": "ERASER Plastica Grande Ah9927*24 Por Caja",
+        "name": "Goma ERASER Plastica Grande Ah9927*24 Por Caja",
         "unit": 527.04,
         "caja": 527.04,
         "cat": "Goma De Borrar",
         "art": "90401",
-        "present": "por unidad",
+        "present": "Caja x 24u.",
         "emoji": "📎",
-        "venta": 1,
+        "venta": 2,
         "activo": true,
         "destacado": false,
         "sintacc": false,
         "v2": true,
-        "img": "https://xxlgsipmocwizhafinwr.supabase.co/storage/v1/object/public/fotos-productos/90401.webp"
+        "img": "https://xxlgsipmocwizhafinwr.supabase.co/storage/v1/object/public/fotos-productos/90401.webp",
+        "extra": [
+          {
+            "b": "basicos",
+            "cat": "Escritura"
+          }
+        ]
       },
       {
         "id": "v2_90403",
@@ -18849,7 +18849,7 @@
         "present": "por unidad",
         "emoji": "📎",
         "venta": 1,
-        "activo": true,
+        "activo": false,
         "destacado": false,
         "sintacc": false,
         "v2": true,
@@ -27215,7 +27215,7 @@
         "present": "por unidad",
         "emoji": "📎",
         "venta": 1,
-        "activo": true,
+        "activo": false,
         "destacado": false,
         "sintacc": false,
         "v2": true,
