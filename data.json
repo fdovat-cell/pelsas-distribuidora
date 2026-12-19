@@ -42479,6 +42479,27 @@
           "w": 46.56,
           "h": 38.07
         }
+      },
+      {
+        "id": "basicos_1797717073835",
+        "name": "Pilot Synergy Point Retráctil, 0.5mm",
+        "unit": 148.64,
+        "caja": 1776,
+        "cat": "PILOT",
+        "art": "SANP5",
+        "present": "Caja x 12u.",
+        "emoji": "📦",
+        "venta": 2,
+        "destacado": false,
+        "sintacc": false,
+        "activo": true,
+        "foto": {
+          "p": "img/pages/pilot/pagina-050.webp",
+          "x": 42.58,
+          "y": 12.91,
+          "w": 56.56,
+          "h": 16.99
+        }
       }
     ]
   }
