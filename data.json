@@ -339,7 +339,8 @@
         "Papeles y goma eva",
         "Pegar y cortar",
         "Cintas adhesivas y embalaje",
-        "Útiles y organización"
+        "Útiles y organización",
+        "PILOT"
       ]
     },
     {
@@ -42330,6 +42331,27 @@
           "y": 12.33,
           "w": 46.16,
           "h": 24.68
+        }
+      },
+      {
+        "id": "basicos_1797711879241",
+        "name": "PILOT TRAZO FINO 0.7 mm, PUNTA DE METAL",
+        "unit": 46.79,
+        "caja": 561,
+        "cat": "PILOT",
+        "art": "BPSF",
+        "present": "Caja x 12u.",
+        "emoji": "📦",
+        "venta": 2,
+        "destacado": false,
+        "sintacc": false,
+        "activo": true,
+        "foto": {
+          "p": "img/pages/pilot/pagina-045.webp",
+          "x": 52.89,
+          "y": 46.68,
+          "w": 45.16,
+          "h": 16.55
         }
       }
     ]
