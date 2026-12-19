@@ -29397,7 +29397,7 @@
         "venta": 2,
         "destacado": false,
         "sintacc": false,
-        "activo": true,
+        "activo": false,
         "v2": true,
         "extra": [
           {
@@ -29425,7 +29425,7 @@
         "venta": 2,
         "destacado": false,
         "sintacc": false,
-        "activo": true,
+        "activo": false,
         "v2": true,
         "extra": [
           {
