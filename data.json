@@ -42626,6 +42626,27 @@
           "w": 100,
           "h": 80.16
         }
+      },
+      {
+        "id": "basicos_1797772483583",
+        "name": "Keyroad, Set en Estuche Paleta de 10 Tubos de 10ml de Témpera y Pincel",
+        "unit": 272.5,
+        "caja": 272.5,
+        "cat": "Color y arte",
+        "art": "972246",
+        "present": "",
+        "emoji": "📦",
+        "venta": 1,
+        "destacado": false,
+        "sintacc": false,
+        "activo": true,
+        "foto": {
+          "p": "img/pages/keyroad/pagina-008.webp",
+          "x": 0,
+          "y": 35.52,
+          "w": 100,
+          "h": 64.48
+        }
       }
     ]
   }
