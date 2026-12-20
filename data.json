@@ -42710,6 +42710,27 @@
           "w": 100,
           "h": 17.94
         }
+      },
+      {
+        "id": "basicos_1797772756393",
+        "name": "Keyroad Tec-Eraser, Exh. C/20 Un.",
+        "unit": 9.65,
+        "caja": 193,
+        "cat": "Escritura",
+        "art": "970980/20",
+        "present": "Caja x 20u.",
+        "emoji": "📦",
+        "venta": 2,
+        "destacado": false,
+        "sintacc": false,
+        "activo": true,
+        "foto": {
+          "p": "img/pages/keyroad/pagina-014.webp",
+          "x": 0,
+          "y": 0,
+          "w": 100,
+          "h": 39.9
+        }
       }
     ]
   }
