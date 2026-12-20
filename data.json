@@ -42794,6 +42794,27 @@
           "w": 100,
           "h": 56.29
         }
+      },
+      {
+        "id": "basicos_1797773042287",
+        "name": "Resaltador Omega 202, 6 Colores. Caja C/12 Un.",
+        "unit": 196.9,
+        "caja": 196.9,
+        "cat": "Correctores y resaltadores",
+        "art": "MF202/12",
+        "present": "",
+        "emoji": "📦",
+        "venta": 1,
+        "destacado": false,
+        "sintacc": false,
+        "activo": true,
+        "foto": {
+          "p": "img/pages/omega/pagina-071.webp",
+          "x": 0,
+          "y": 8,
+          "w": 100,
+          "h": 44.45
+        }
       }
     ]
   }
