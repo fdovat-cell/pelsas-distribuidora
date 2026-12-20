@@ -43067,6 +43067,27 @@
           "w": 100,
           "h": 25.89
         }
+      },
+      {
+        "id": "basicos_1797773797669",
+        "name": "Lápiz Corrector Liky 3ml, Exh. 12 Un.",
+        "unit": 13.75,
+        "caja": 165,
+        "cat": "Correctores y resaltadores",
+        "art": "LC/12COL",
+        "present": "Caja x 12 u.",
+        "emoji": "📦",
+        "venta": 2,
+        "destacado": false,
+        "sintacc": false,
+        "activo": true,
+        "foto": {
+          "p": "img/pages/omega/pagina-081.webp",
+          "x": 0,
+          "y": 8,
+          "w": 65.05,
+          "h": 28.28
+        }
       }
     ]
   }
