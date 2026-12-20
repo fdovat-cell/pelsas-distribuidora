@@ -42647,6 +42647,48 @@
           "w": 100,
           "h": 64.48
         }
+      },
+      {
+        "id": "basicos_1797772526214",
+        "name": "Caja de 6 Plastilinas Infantiles Keyroad, Colores Pastel, 180 Grs.",
+        "unit": 81.2,
+        "caja": 81.2,
+        "cat": "Color y arte",
+        "art": "972525",
+        "present": "",
+        "emoji": "📦",
+        "venta": 1,
+        "destacado": false,
+        "sintacc": false,
+        "activo": true,
+        "foto": {
+          "p": "img/pages/keyroad/pagina-010.webp",
+          "x": 0,
+          "y": 37.5,
+          "w": 100,
+          "h": 62.5
+        }
+      },
+      {
+        "id": "basicos_1797772585773",
+        "name": "Keyroad, Triangular C/Grip, Negro, Caja de 50 Un.",
+        "unit": 12.24,
+        "caja": 612,
+        "cat": "Escritura",
+        "art": "971787/50",
+        "present": "Caja x 50u.",
+        "emoji": "📦",
+        "venta": 2,
+        "destacado": false,
+        "sintacc": false,
+        "activo": true,
+        "foto": {
+          "p": "img/pages/keyroad/pagina-011.webp",
+          "x": 0,
+          "y": 46.61,
+          "w": 100,
+          "h": 53.39
+        }
       }
     ]
   }
