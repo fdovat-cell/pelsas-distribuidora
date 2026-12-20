@@ -42878,6 +42878,27 @@
           "w": 100,
           "h": 37.12
         }
+      },
+      {
+        "id": "basicos_1797773228286",
+        "name": "Trazo Grueso. Estuche C/6 Colores",
+        "unit": 94.9,
+        "caja": 94.9,
+        "cat": "Marcadores y pizarra",
+        "art": "6MC",
+        "present": "",
+        "emoji": "📦",
+        "venta": 1,
+        "destacado": false,
+        "sintacc": false,
+        "activo": true,
+        "foto": {
+          "p": "img/pages/omega/pagina-074.webp",
+          "x": 0,
+          "y": 8,
+          "w": 49.05,
+          "h": 42.97
+        }
       }
     ]
   }
