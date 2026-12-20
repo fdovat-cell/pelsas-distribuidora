@@ -42752,6 +42752,27 @@
           "w": 100,
           "h": 31.57
         }
+      },
+      {
+        "id": "basicos_1797772883213",
+        "name": "Keyroad Finos, Estuche C/12 Colores",
+        "unit": 82.58,
+        "caja": 82.58,
+        "cat": "Marcadores y pizarra",
+        "art": "971587",
+        "present": "",
+        "emoji": "📦",
+        "venta": 1,
+        "destacado": false,
+        "sintacc": false,
+        "activo": true,
+        "foto": {
+          "p": "img/pages/keyroad/pagina-018.webp",
+          "x": 0,
+          "y": 38.14,
+          "w": 55.8,
+          "h": 15.33
+        }
       }
     ]
   }
