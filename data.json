@@ -42962,6 +42962,27 @@
           "w": 51.98,
           "h": 40.78
         }
+      },
+      {
+        "id": "basicos_1797773434957",
+        "name": "Omega, Permanente, 4 Colores, Caja C/12 Un.",
+        "unit": 206.5,
+        "caja": 206.5,
+        "cat": "Marcadores y pizarra",
+        "art": "PM404/12",
+        "present": "",
+        "emoji": "📦",
+        "venta": 1,
+        "destacado": false,
+        "sintacc": false,
+        "activo": true,
+        "foto": {
+          "p": "img/pages/omega/pagina-077.webp",
+          "x": 51.98,
+          "y": 8,
+          "w": 48.03,
+          "h": 40.78
+        }
       }
     ]
   }
