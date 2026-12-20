@@ -433,6 +433,8 @@ let editingId = null;
 let showInactive = false;
 let hasUnsaved = false;
 let searchQ = '';
+let searchRaw = '';
+let _searchT = null;
 let subFilter = 'todos';
 let modSearchQ = '';
 let modFilter = 'todos';
@@ -643,6 +645,7 @@ function selectBrand(bid) {
   currentBrand = bid;
   view = 'brand';
   searchQ = '';
+  searchRaw = '';
   subFilter = 'todos';
   renderSidebar();
   renderContent();
@@ -681,7 +684,7 @@ function renderContent() {
     <div class="content-hdr">
       <div class="content-title">${brand.emoji} ${brand.name}</div>
       <div class="hdr-actions">
-        <input type="text" class="search-box" placeholder="Buscar producto…" value="${searchQ}" oninput="onSearch(this.value)">
+        <input type="text" class="search-box" id="prod-search" placeholder="Buscar producto…" value="${escAttr(searchRaw)}" oninput="onSearch(this.value)" autocomplete="off">
         <button class="toggle-inactive-btn${showInactive?' on':''}" onclick="toggleInactive()">
           ${showInactive ? 'Ocultar inactivos' : 'Ver inactivos'}
         </button>
@@ -1667,10 +1670,24 @@ function deleteProduct(pid) {
   renderSidebar();
 }
 
+/* El render reemplaza todo #content (incluido este campo): se espera un instante
+   y después se devuelve el foco y el cursor al campo nuevo para poder seguir escribiendo. */
 function onSearch(q) {
-  rowLimit = 100;
-  searchQ = q.toLowerCase().trim();
-  renderContent();
+  searchRaw = q;
+  clearTimeout(_searchT);
+  _searchT = setTimeout(() => {
+    const old = document.getElementById('prod-search');
+    const pos = old && old.selectionStart != null ? old.selectionStart : null;
+    rowLimit = 100;
+    searchQ = searchRaw.toLowerCase().trim();
+    renderContent();
+    const i = document.getElementById('prod-search');
+    if (i) {
+      i.focus({ preventScroll: true });
+      const n = pos == null ? i.value.length : pos;
+      try { i.setSelectionRange(n, n); } catch (e) {}
+    }
+  }, 150);
 }
 
 function toggleInactive() {
