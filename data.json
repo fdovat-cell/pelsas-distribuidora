@@ -43025,6 +43025,27 @@
           "w": 51.65,
           "h": 24.55
         }
+      },
+      {
+        "id": "basicos_1797773666383",
+        "name": "Omega Extra, Plástica, 58X22MM, Caja de 20 Un.",
+        "unit": 13.75,
+        "caja": 275,
+        "cat": "Escritura",
+        "art": "EXTRA/20",
+        "present": "Caja x 20u.",
+        "emoji": "📦",
+        "venta": 2,
+        "destacado": false,
+        "sintacc": false,
+        "activo": true,
+        "foto": {
+          "p": "img/pages/omega/pagina-080.webp",
+          "x": 0,
+          "y": 8,
+          "w": 100,
+          "h": 22.99
+        }
       }
     ]
   }
