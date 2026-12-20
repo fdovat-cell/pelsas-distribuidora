@@ -42920,6 +42920,27 @@
           "w": 100,
           "h": 39.1
         }
+      },
+      {
+        "id": "basicos_1797773344384",
+        "name": "Omega, P/Vidrio y Pizarra. Pta. Biselada 10 mm. 8 Colores Brillantes",
+        "unit": 96.5,
+        "caja": 1158,
+        "cat": "Marcadores y pizarra",
+        "art": "MARWIN10",
+        "present": "Caja x 12u.",
+        "emoji": "📦",
+        "venta": 2,
+        "destacado": false,
+        "sintacc": false,
+        "activo": true,
+        "foto": {
+          "p": "img/pages/omega/pagina-076.webp",
+          "x": 0,
+          "y": 40.34,
+          "w": 100,
+          "h": 28.5
+        }
       }
     ]
   }
