@@ -43046,6 +43046,27 @@
           "w": 100,
           "h": 22.99
         }
+      },
+      {
+        "id": "basicos_1797773737701",
+        "name": "Omega Oval, Miga de Pan, 63X28MM, Caja de 20 Un.",
+        "unit": 11,
+        "caja": 220,
+        "cat": "Escritura",
+        "art": "O20/20",
+        "present": "Caja x 20u.",
+        "emoji": "📦",
+        "venta": 2,
+        "destacado": false,
+        "sintacc": false,
+        "activo": true,
+        "foto": {
+          "p": "img/pages/omega/pagina-080.webp",
+          "x": 0,
+          "y": 33.35,
+          "w": 100,
+          "h": 25.89
+        }
       }
     ]
   }
