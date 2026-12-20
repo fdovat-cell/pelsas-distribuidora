@@ -43004,6 +43004,27 @@
           "w": 100,
           "h": 29.55
         }
+      },
+      {
+        "id": "basicos_1797773581339",
+        "name": "Omega, Punta de Metal, Trazo Medio, Cuerpo Triangular, Caja de 50 Un.",
+        "unit": 8.12,
+        "caja": 406,
+        "cat": "Escritura",
+        "art": "T03/50",
+        "present": "Caja x 50u.",
+        "emoji": "📦",
+        "venta": 2,
+        "destacado": false,
+        "sintacc": false,
+        "activo": true,
+        "foto": {
+          "p": "img/pages/omega/pagina-078.webp",
+          "x": 0,
+          "y": 68.87,
+          "w": 51.65,
+          "h": 24.55
+        }
       }
     ]
   }
