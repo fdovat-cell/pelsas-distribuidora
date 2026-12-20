@@ -42563,6 +42563,48 @@
           "w": 47,
           "h": 22.77
         }
+      },
+      {
+        "id": "basicos_1797772251649",
+        "name": "Keyroad Goma de Pegar Líquida 50ml, Exhibidor 24 Un.",
+        "unit": 24.08,
+        "caja": 578,
+        "cat": "Pegar y cortar",
+        "art": "971448/24",
+        "present": "Caja x 24u.",
+        "emoji": "📦",
+        "venta": 2,
+        "destacado": false,
+        "sintacc": false,
+        "activo": true,
+        "foto": {
+          "p": "img/pages/keyroad/pagina-003.webp",
+          "x": 0,
+          "y": 0,
+          "w": 50.8,
+          "h": 43.15
+        }
+      },
+      {
+        "id": "basicos_1797772334648",
+        "name": "Keyroad, Pegamento C/Brillantina, Exh. C/24 Frascos de 30GRS.",
+        "unit": 31.5,
+        "caja": 756,
+        "cat": "Pegar y cortar",
+        "art": "972298/24",
+        "present": "Caja x 24u.",
+        "emoji": "📦",
+        "venta": 2,
+        "destacado": false,
+        "sintacc": false,
+        "activo": true,
+        "foto": {
+          "p": "img/pages/keyroad/pagina-004.webp",
+          "x": 0,
+          "y": 30.65,
+          "w": 100,
+          "h": 69.35
+        }
       }
     ]
   }
