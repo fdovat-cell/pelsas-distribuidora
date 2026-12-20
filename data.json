@@ -42941,6 +42941,27 @@
           "w": 100,
           "h": 28.5
         }
+      },
+      {
+        "id": "basicos_1797773389282",
+        "name": "Omega, P/Pizarra, 6 Colores, Caja C/12 Un.",
+        "unit": 229.84,
+        "caja": 229.84,
+        "cat": "Marcadores y pizarra",
+        "art": "WB303/12",
+        "present": "",
+        "emoji": "📦",
+        "venta": 1,
+        "destacado": false,
+        "sintacc": false,
+        "activo": true,
+        "foto": {
+          "p": "img/pages/omega/pagina-077.webp",
+          "x": 0,
+          "y": 8,
+          "w": 51.98,
+          "h": 40.78
+        }
       }
     ]
   }
