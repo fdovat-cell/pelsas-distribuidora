@@ -42689,6 +42689,27 @@
           "w": 100,
           "h": 53.39
         }
+      },
+      {
+        "id": "basicos_1797772685962",
+        "name": "Keyroad Metálico, Exhibidor C/36 Un.",
+        "unit": 15.84,
+        "caja": 792,
+        "cat": "Escritura",
+        "art": "971682/36",
+        "present": "Caja x 36u.",
+        "emoji": "📦",
+        "venta": 2,
+        "destacado": false,
+        "sintacc": false,
+        "activo": true,
+        "foto": {
+          "p": "img/pages/keyroad/pagina-012.webp",
+          "x": 0,
+          "y": 55.23,
+          "w": 100,
+          "h": 17.94
+        }
       }
     ]
   }
