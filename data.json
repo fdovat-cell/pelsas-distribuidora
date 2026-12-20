@@ -43144,6 +43144,27 @@
         "destacado": false,
         "sintacc": false,
         "activo": true
+      },
+      {
+        "id": "basicos_1797774126788",
+        "name": "Común, Col.Surtidos, Paq. C/10 Un.",
+        "unit": 60.56,
+        "caja": 60.56,
+        "cat": "Papeles y goma eva",
+        "art": "EVAA4/10",
+        "present": "",
+        "emoji": "📦",
+        "venta": 1,
+        "destacado": false,
+        "sintacc": false,
+        "activo": true,
+        "foto": {
+          "p": "img/pages/omega/pagina-102.webp",
+          "x": 52.2,
+          "y": 8,
+          "w": 47.8,
+          "h": 25.74
+        }
       }
     ]
   }
