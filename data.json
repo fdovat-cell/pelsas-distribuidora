@@ -42815,6 +42815,27 @@
           "w": 100,
           "h": 44.45
         }
+      },
+      {
+        "id": "basicos_1797773081131",
+        "name": "Resaltador Omega Pastel, 6 Colores. Caja C/12 Un.",
+        "unit": 295,
+        "caja": 295,
+        "cat": "Correctores y resaltadores",
+        "art": "MARFP/12",
+        "present": "",
+        "emoji": "📦",
+        "venta": 1,
+        "destacado": false,
+        "sintacc": false,
+        "activo": true,
+        "foto": {
+          "p": "img/pages/omega/pagina-071.webp",
+          "x": 36.05,
+          "y": 63.36,
+          "w": 63.95,
+          "h": 28.22
+        }
       }
     ]
   }
