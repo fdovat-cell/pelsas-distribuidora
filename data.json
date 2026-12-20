@@ -42836,6 +42836,27 @@
           "w": 63.95,
           "h": 28.22
         }
+      },
+      {
+        "id": "basicos_1797773153986",
+        "name": "Trazo Fino. Estuche C/6 Colores",
+        "unit": 60.5,
+        "caja": 60.5,
+        "cat": "Marcadores y pizarra",
+        "art": "6-TRIO",
+        "present": "",
+        "emoji": "📦",
+        "venta": 1,
+        "destacado": false,
+        "sintacc": false,
+        "activo": true,
+        "foto": {
+          "p": "img/pages/omega/pagina-073.webp",
+          "x": 0,
+          "y": 8,
+          "w": 33.9,
+          "h": 43.61
+        }
       }
     ]
   }
