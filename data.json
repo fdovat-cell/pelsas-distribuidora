@@ -43109,6 +43109,27 @@
           "w": 100,
           "h": 36.12
         }
+      },
+      {
+        "id": "basicos_1797773950637",
+        "name": "Omega Flúo, Bloc Cartulina A4, 210GRS., C/20 Hojas, Colores Surt.",
+        "unit": 227,
+        "caja": 227,
+        "cat": "Papeles y goma eva",
+        "art": "BLOFLUO/20",
+        "present": "",
+        "emoji": "📦",
+        "venta": 1,
+        "destacado": false,
+        "sintacc": false,
+        "activo": true,
+        "foto": {
+          "p": "img/pages/omega/pagina-099.webp",
+          "x": 0,
+          "y": 8,
+          "w": 41.43,
+          "h": 22.07
+        }
       }
     ]
   }
