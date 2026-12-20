@@ -42983,6 +42983,27 @@
           "w": 48.03,
           "h": 40.78
         }
+      },
+      {
+        "id": "basicos_1797773529869",
+        "name": "Omega, Punta de Metal, Trazo Medio, C/Grip, Caja de 50 Un.",
+        "unit": 10.86,
+        "caja": 543,
+        "cat": "Escritura",
+        "art": "B04G/50",
+        "present": "Caja x 50u.",
+        "emoji": "📦",
+        "venta": 2,
+        "destacado": false,
+        "sintacc": false,
+        "activo": true,
+        "foto": {
+          "p": "img/pages/omega/pagina-078.webp",
+          "x": 0,
+          "y": 8,
+          "w": 100,
+          "h": 29.55
+        }
       }
     ]
   }
