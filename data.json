@@ -43130,6 +43130,20 @@
           "w": 41.43,
           "h": 22.07
         }
+      },
+      {
+        "id": "basicos_1797774053390",
+        "name": "50 x 200 cm Azul Francia-39, Paq. C/10 Pliegos",
+        "unit": 15,
+        "caja": 150,
+        "cat": "Papeles y goma eva",
+        "art": "CREPE-AZF/10",
+        "present": "Pack x 10u",
+        "emoji": "📦",
+        "venta": 2,
+        "destacado": false,
+        "sintacc": false,
+        "activo": true
       }
     ]
   }
