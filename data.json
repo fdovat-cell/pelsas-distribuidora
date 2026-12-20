@@ -21900,7 +21900,7 @@
         "present": "por unidad",
         "emoji": "📎",
         "venta": 1,
-        "activo": true,
+        "activo": false,
         "destacado": false,
         "sintacc": false,
         "v2": true,
