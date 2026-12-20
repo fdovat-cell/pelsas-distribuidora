@@ -42605,6 +42605,27 @@
           "w": 100,
           "h": 69.35
         }
+      },
+      {
+        "id": "basicos_1797772406987",
+        "name": "Keyroad, Crayón de Silky Gel, Estuche C/12 Colores",
+        "unit": 33.5,
+        "caja": 399,
+        "cat": "Escritura",
+        "art": "972534",
+        "present": "Caja x 24u.",
+        "emoji": "📦",
+        "venta": 2,
+        "destacado": false,
+        "sintacc": false,
+        "activo": true,
+        "foto": {
+          "p": "img/pages/keyroad/pagina-005.webp",
+          "x": 0,
+          "y": 19.85,
+          "w": 100,
+          "h": 80.16
+        }
       }
     ]
   }
