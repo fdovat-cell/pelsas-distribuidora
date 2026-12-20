@@ -42542,6 +42542,27 @@
           "w": 35.4,
           "h": 41.42
         }
+      },
+      {
+        "id": "basicos_1797727654030",
+        "name": "Staedtler Rasoplast 40X18MM",
+        "unit": 31.66,
+        "caja": 949,
+        "cat": "Escritura",
+        "art": "526B30",
+        "present": "cAJA X 30U",
+        "emoji": "📦",
+        "venta": 2,
+        "destacado": false,
+        "sintacc": false,
+        "activo": true,
+        "foto": {
+          "p": "img/pages/staedtler/pagina-036.webp",
+          "x": 0,
+          "y": 8,
+          "w": 47,
+          "h": 22.77
+        }
       }
     ]
   }
