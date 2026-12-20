@@ -42731,6 +42731,27 @@
           "w": 100,
           "h": 39.9
         }
+      },
+      {
+        "id": "basicos_1797772805527",
+        "name": "Keyroad, 12 Colores, Triangulares, Estuche de Metal",
+        "unit": 156.9,
+        "caja": 156.9,
+        "cat": "Color y arte",
+        "art": "971450",
+        "present": "",
+        "emoji": "📦",
+        "venta": 1,
+        "destacado": false,
+        "sintacc": false,
+        "activo": true,
+        "foto": {
+          "p": "img/pages/keyroad/pagina-016.webp",
+          "x": 0,
+          "y": 0,
+          "w": 100,
+          "h": 31.57
+        }
       }
     ]
   }
