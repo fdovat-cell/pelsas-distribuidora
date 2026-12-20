@@ -42773,6 +42773,27 @@
           "w": 55.8,
           "h": 15.33
         }
+      },
+      {
+        "id": "basicos_1797772973088",
+        "name": "Keyroad Neón, Estuche C/6 Resaltadores, 6 Colores",
+        "unit": 140.38,
+        "caja": 140.38,
+        "cat": "Correctores y resaltadores",
+        "art": "MFKR/6",
+        "present": "",
+        "emoji": "📦",
+        "venta": 1,
+        "destacado": false,
+        "sintacc": false,
+        "activo": true,
+        "foto": {
+          "p": "img/pages/keyroad/pagina-022.webp",
+          "x": 0,
+          "y": 0,
+          "w": 100,
+          "h": 56.29
+        }
       }
     ]
   }
