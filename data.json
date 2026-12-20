@@ -42857,6 +42857,27 @@
           "w": 33.9,
           "h": 43.61
         }
+      },
+      {
+        "id": "basicos_1797773191014",
+        "name": "Omega \"brush\", Marcadores Punta de Pincel, Estuche C/12 Colores",
+        "unit": 215,
+        "caja": 215,
+        "cat": "Marcadores y pizarra",
+        "art": "BP12",
+        "present": "",
+        "emoji": "📦",
+        "venta": 1,
+        "destacado": false,
+        "sintacc": false,
+        "activo": true,
+        "foto": {
+          "p": "img/pages/omega/pagina-073.webp",
+          "x": 0,
+          "y": 54.67,
+          "w": 100,
+          "h": 37.12
+        }
       }
     ]
   }
