@@ -42500,6 +42500,48 @@
           "w": 56.56,
           "h": 16.99
         }
+      },
+      {
+        "id": "basicos_1797727182893",
+        "name": "Permanente, Punta Redonda, Recargable. 1.5 - 3 mm",
+        "unit": 99.09,
+        "caja": 1188,
+        "cat": "Marcadores y pizarra",
+        "art": "MAR2000",
+        "present": "Caja x 12u.",
+        "emoji": "📦",
+        "venta": 2,
+        "destacado": false,
+        "sintacc": false,
+        "activo": true,
+        "foto": {
+          "p": "img/pages/edding/pagina-062.webp",
+          "x": 0,
+          "y": 8,
+          "w": 100,
+          "h": 23.48
+        }
+      },
+      {
+        "id": "basicos_1797727557082",
+        "name": "Staedtler Tradition de Grado, 3H Al 8B",
+        "unit": 52.3,
+        "caja": 627,
+        "cat": "Escritura",
+        "art": "LAP110",
+        "present": "Caja x 12u.",
+        "emoji": "📦",
+        "venta": 2,
+        "destacado": false,
+        "sintacc": false,
+        "activo": true,
+        "foto": {
+          "p": "img/pages/staedtler/pagina-032.webp",
+          "x": 0,
+          "y": 8,
+          "w": 35.4,
+          "h": 41.42
+        }
       }
     ]
   }
