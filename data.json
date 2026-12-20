@@ -43088,6 +43088,27 @@
           "w": 65.05,
           "h": 28.28
         }
+      },
+      {
+        "id": "basicos_1797773900126",
+        "name": "Omega, 21 cm, Hoja de Titanium, P/Oficina",
+        "unit": 117,
+        "caja": 117,
+        "cat": "Pegar y cortar",
+        "art": "TIJT8",
+        "present": "",
+        "emoji": "📦",
+        "venta": 1,
+        "destacado": false,
+        "sintacc": false,
+        "activo": true,
+        "foto": {
+          "p": "img/pages/omega/pagina-082.webp",
+          "x": 0,
+          "y": 8,
+          "w": 100,
+          "h": 36.12
+        }
       }
     ]
   }
