@@ -43192,6 +43192,20 @@
         "destacado": false,
         "sintacc": false,
         "activo": true
+      },
+      {
+        "id": "fantoche_1798287176115",
+        "name": "Alfajor Fantoche mini XS. Nieve",
+        "unit": 21.4,
+        "caja": 428,
+        "cat": "",
+        "art": "33815",
+        "present": "Caja x 20u.",
+        "emoji": "📦",
+        "venta": 2,
+        "destacado": false,
+        "sintacc": false,
+        "activo": true
       }
     ]
   }
