@@ -43206,6 +43206,20 @@
         "destacado": false,
         "sintacc": false,
         "activo": true
+      },
+      {
+        "id": "fantoche_1798287387993",
+        "name": "Bocadito Fantoche Dulce de leche",
+        "unit": 21.3,
+        "caja": 426,
+        "cat": "",
+        "art": "33818",
+        "present": "Caja x 20u.",
+        "emoji": "📦",
+        "venta": 2,
+        "destacado": false,
+        "sintacc": false,
+        "activo": true
       }
     ]
   }
