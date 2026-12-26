@@ -507,6 +507,17 @@
       "activo": false,
       "sintacc": false,
       "sinfoto": false
+    },
+    {
+      "id": "fantoche",
+      "sid": "alimentos",
+      "name": "Fantoche",
+      "emoji": "📦",
+      "desc": "Alfajores y bocaditos",
+      "logo": "img/logo-fantoche.webp",
+      "activo": true,
+      "sintacc": false,
+      "sinfoto": false
     }
   ],
   "products": {
@@ -43166,6 +43177,7 @@
           "h": 25.74
         }
       }
-    ]
+    ],
+    "fantoche": []
   }
 }
