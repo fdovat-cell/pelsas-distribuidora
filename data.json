@@ -75,6 +75,17 @@
       "activo": true
     },
     {
+      "id": "fantoche",
+      "sid": "alimentos",
+      "name": "Fantoche",
+      "emoji": "📦",
+      "desc": "Alfajores y bocaditos",
+      "logo": "img/logo-fantoche.webp",
+      "activo": true,
+      "sintacc": false,
+      "sinfoto": false
+    },
+    {
       "id": "golosinas",
       "sid": "alimentos",
       "name": "Golosinas",
@@ -505,17 +516,6 @@
       "desc": "Juguetes y peluches",
       "logo": "img/logo-phiphitoys.webp",
       "activo": false,
-      "sintacc": false,
-      "sinfoto": false
-    },
-    {
-      "id": "fantoche",
-      "sid": "alimentos",
-      "name": "Fantoche",
-      "emoji": "📦",
-      "desc": "Alfajores y bocaditos",
-      "logo": "img/logo-fantoche.webp",
-      "activo": true,
       "sintacc": false,
       "sinfoto": false
     }
@@ -43178,6 +43178,21 @@
         }
       }
     ],
-    "fantoche": []
+    "fantoche": [
+      {
+        "id": "fantoche_1798284404152",
+        "name": "Alfajor Fantoche mini XS Chocolate",
+        "unit": 21.4,
+        "caja": 428,
+        "cat": "",
+        "art": "33816",
+        "present": "Caja x 20 u.",
+        "emoji": "📦",
+        "venta": 2,
+        "destacado": false,
+        "sintacc": false,
+        "activo": true
+      }
+    ]
   }
 }
