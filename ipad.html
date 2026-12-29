@@ -100,10 +100,11 @@ label{display:block;font-weight:bold;margin:4px 0 6px}
   <input id="sq" type="search" placeholder="Buscar producto, marca o código" autocomplete="off" autocorrect="off" autocapitalize="off">
   <a id="pb" href="#pedido">Mi pedido</a>
 </div>
-<div id="app"><div id="view"><p>Cargando catálogo…</p></div></div>
+<div id="app"><a id="lbtn" href="javascript:LISTA.abrir()">📖 Lista de Precios</a><div id="view"><p>Cargando catálogo…</p></div></div>
 <div id="bar"></div>
 <div id="zoom"><button id="zx" aria-label="Cerrar">×</button><img id="zimg" alt=""><p id="zcap"></p></div>
 
+<script src="lista.js?v=1"></script>
 <script>
 (function(){
 /* ===== CONFIGURACION ===== */
@@ -230,6 +231,7 @@ function stepper(id,q){
     '<button class="plus" data-act="plus" data-id="'+esc(id)+'">+</button></div>';
 }
 function photo(p){
+  if(p._l)return '';
   return '<button class="ph" data-zoom="'+esc(p.art)+'" data-name="'+esc(p.name)+'"><img src="'+IMG+seguro(p.art)+'.jpg'+imgv(p.art)+'" alt="" onerror="phErr(this)"></button>';
 }
 function subline(p){
@@ -541,6 +543,8 @@ document.addEventListener('input',function(e){
 });
 window.addEventListener('hashchange',function(){route()});
 
+window.PEL={qty:qtyOf,set:setQty,lines:lines,fmt:fmt,esc:esc,norm:norm,refresh:function(){route(true)}};
+
 /* ---------- arranque ---------- */
 load();
 get('data.json?t='+new Date().getTime(),function(err,d){
@@ -548,7 +552,11 @@ get('data.json?t='+new Date().getTime(),function(err,d){
     $('view').innerHTML='<div class="msg err">No se pudo cargar el catálogo. Revisá la conexión wifi.</div><a class="btn" href="javascript:location.reload()">Reintentar</a>';
     return;
   }
-  build(d);route();
+  build(d);
+  get('lista.json?t='+new Date().getTime(),function(e2,l){
+    if(!e2&&window.LISTA)LISTA.cargar(l,BYID);
+    route();
+  });
 });
 })();
 </script>
