@@ -1,0 +1,26 @@
+name: Lista de Precios
+on:
+  push:
+    branches: [main]
+    paths: [Lista_Precios_Funda.xlsx, convertir_lista.py]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  lista:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install openpyxl
+      - run: python3 convertir_lista.py
+      - run: |
+          git config user.name "lista"
+          git config user.email "actions@users.noreply.github.com"
+          git add lista.json lista_avisos.txt
+          git diff --cached --quiet && exit 0
+          git commit -m "Lista de precios actualizada"
+          git pull --rebase origin main
+          git push
