@@ -87,7 +87,7 @@ function cambiar(r,n){
   r.querySelector('input').value=n;r.className='li'+(n?' in':'');pie();
 }
 function crear(){
-  var s=document.createElement('style');s.innerHTML=css;document.head.appendChild(s);
+  
   el=document.createElement('div');el.id='lista';
   el.innerHTML='<div id="lh"><div><b>Lista de Precios</b><button id="lidx">Índice</button><button id="lx">Volver al catálogo</button></div><input id="lq" type="search" placeholder="Buscar por nombre o código" autocomplete="off" autocorrect="off" autocapitalize="off"></div><div id="lb"></div><div id="lf"><button id="lprev">‹ Anterior</button><span id="lt"></span><button id="lnext">Siguiente ›</button></div>';
   document.body.appendChild(el);body=$('lb');inp=$('lq');
@@ -113,6 +113,7 @@ function crear(){
   body.addEventListener('touchstart',function(e){x0=e.touches[0].clientX;y0=e.touches[0].clientY});
   body.addEventListener('touchend',function(e){var dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;if(Math.abs(dx)>80&&Math.abs(dx)>2*Math.abs(dy)){if(dx<0)pasar(1);else if(page&&page[1]===0)volver();else pasar(-1)}});
 }
+var st=document.createElement('style');st.innerHTML=css;document.head.appendChild(st);
 window.LISTA={
   cargar:function(d,byid){
     P=window.PEL;var C={},S={};fecha=d.fecha;sin=d.sin||[];

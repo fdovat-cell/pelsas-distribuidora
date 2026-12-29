@@ -100,11 +100,12 @@ label{display:block;font-weight:bold;margin:4px 0 6px}
   <input id="sq" type="search" placeholder="Buscar producto, marca o código" autocomplete="off" autocorrect="off" autocapitalize="off">
   <a id="pb" href="#pedido">Mi pedido</a>
 </div>
-<div id="app"><a id="lbtn" href="javascript:LISTA.abrir()">📖 Lista de Precios</a><div id="view"><p>Cargando catálogo…</p></div></div>
+<div id="app"><a id="lbtn" style="display:none" href="javascript:LISTA.abrir()">📖 Lista de Precios</a><div id="view"><p>Cargando catálogo…</p></div></div>
 <div id="bar"></div>
 <div id="zoom"><button id="zx" aria-label="Cerrar">×</button><img id="zimg" alt=""><p id="zcap"></p></div>
 
-<script src="lista.js?v=1"></script>
+<script src="cripto.js?v=1"></script>
+<script src="lista.js?v=2"></script>
 <script>
 (function(){
 /* ===== CONFIGURACION ===== */
@@ -545,6 +546,37 @@ window.addEventListener('hashchange',function(){route()});
 
 window.PEL={qty:qtyOf,set:setQty,lines:lines,fmt:fmt,esc:esc,norm:norm,refresh:function(){route(true)}};
 
+/* ---------- lista privada (solo en el equipo que tiene la clave) ---------- */
+var CLAVE='pelsas_clave_lista';
+function leerClave(){try{return localStorage.getItem(CLAVE)||''}catch(e){return ''}}
+function cargarLista(byid){
+  var k=leerClave();if(!k||!window.LISTA||!window.CryptoJS)return;
+  var x=new XMLHttpRequest();
+  x.open('GET','lista.cif?t='+new Date().getTime(),true);
+  x.onreadystatechange=function(){
+    if(x.readyState!==4||x.status!==200)return;
+    var d;
+    try{
+      var p=x.responseText.replace(/\s/g,'').split(':'),C=CryptoJS;
+      var plano=C.AES.decrypt({ciphertext:C.enc.Base64.parse(p[1])},C.SHA256(k),{iv:C.enc.Hex.parse(p[0])});
+      d=JSON.parse(plano.toString(C.enc.Utf8));
+    }catch(e){alert('No se pudo abrir la lista. Tocá 5 veces PelSAS y poné la clave de nuevo.');return}
+    LISTA.cargar(d,byid);$('lbtn').style.display='block';route(true);
+  };
+  x.send();
+}
+var toques=0,ultimo=0;
+document.querySelector('.logo').addEventListener('click',function(){
+  var t=new Date().getTime();toques=t-ultimo<1500?toques+1:1;ultimo=t;
+  if(toques<5)return;
+  toques=0;
+  var k=prompt('Clave de la lista (escribí borrar para quitar el acceso)');
+  if(!k)return;
+  k=k.toLowerCase().replace(/\s/g,'');
+  try{if(k==='borrar')localStorage.removeItem(CLAVE);else localStorage.setItem(CLAVE,k)}catch(e){alert('Este equipo no permite guardar la clave (¿pestaña privada?)');return}
+  location.reload();
+});
+
 /* ---------- arranque ---------- */
 load();
 get('data.json?t='+new Date().getTime(),function(err,d){
@@ -553,10 +585,8 @@ get('data.json?t='+new Date().getTime(),function(err,d){
     return;
   }
   build(d);
-  get('lista.json?t='+new Date().getTime(),function(e2,l){
-    if(!e2&&window.LISTA)LISTA.cargar(l,BYID);
-    route();
-  });
+  route();
+  cargarLista(BYID);
 });
 })();
 </script>
